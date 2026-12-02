@@ -3253,47 +3253,41 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
             caridiagnosa.addWindowListener(new java.awt.event.WindowAdapter() {
                 @Override
                 public void windowClosed(java.awt.event.WindowEvent e) {
-                    if (caridiagnosa.getTable().getRowCount() > 0) {
-                        KodeDiagnosaUtama.setText(""); DiagnosaUtama.setText("");
-                        KodeDiagnosaSekunder1.setText(""); DiagnosaSekunder1.setText("");
-                        KodeDiagnosaSekunder2.setText(""); DiagnosaSekunder2.setText("");
-                        KodeDiagnosaSekunder3.setText(""); DiagnosaSekunder3.setText("");
-                        KodeDiagnosaSekunder4.setText(""); DiagnosaSekunder4.setText("");
+                    // [FIX-POPUP] Ambil baris yang dicentang, urutkan menurut kolom "Urut" (urutan klik).
+                    // Baris tercentang tanpa nilai Urut ditaruh di belakang sesuai urutan tabel.
+                    // Form hanya dikosongkan bila ada yang dicentang (dulu: tutup popup tanpa centang = diagnosa terhapus).
+                    javax.swing.JTable tb = caridiagnosa.getTable();
+                    java.util.List<String[]> dipilih = new java.util.ArrayList<>();
+                    for (int r = 0; r < tb.getRowCount(); r++) {
+                        if (Boolean.TRUE.equals(tb.getValueAt(r, 0))) {
+                            Object u = tb.getValueAt(r, 4);
+                            String urut = (u == null || u.toString().trim().equals("")) ? "999" : u.toString().trim();
+                            dipilih.add(new String[]{urut, String.valueOf(tb.getValueAt(r, 1)), String.valueOf(tb.getValueAt(r, 2))});
+                        }
+                    }
+                    if (dipilih.isEmpty()) return;
+                    dipilih.sort((a, b) -> {
+                        int x, y;
+                        try { x = Integer.parseInt(a[0]); } catch (Exception ex) { x = 999; }
+                        try { y = Integer.parseInt(b[0]); } catch (Exception ex) { y = 999; }
+                        return Integer.compare(x, y);
+                    });
 
-                        for (int i = 0; i < caridiagnosa.getTable().getRowCount(); i++) {
-                            if (Boolean.TRUE.equals(caridiagnosa.getTable().getValueAt(i, 0))) {
+                    KodeDiagnosaUtama.setText(""); DiagnosaUtama.setText("");
+                    KodeDiagnosaSekunder1.setText(""); DiagnosaSekunder1.setText("");
+                    KodeDiagnosaSekunder2.setText(""); DiagnosaSekunder2.setText("");
+                    KodeDiagnosaSekunder3.setText(""); DiagnosaSekunder3.setText("");
+                    KodeDiagnosaSekunder4.setText(""); DiagnosaSekunder4.setText("");
 
-                                Object nilaiUrutObj = caridiagnosa.getTable().getValueAt(i, 4);
-                                String kodePenyakit = (String) caridiagnosa.getTable().getValueAt(i, 1);
-                                String namaPenyakit = (String) caridiagnosa.getTable().getValueAt(i, 2);
-
-                                if(nilaiUrutObj != null && !nilaiUrutObj.toString().equals("")){
-                                    String noUrut = nilaiUrutObj.toString();
-
-                                    switch(noUrut){
-                                        case "1":
-                                        KodeDiagnosaUtama.setText(kodePenyakit);
-                                        DiagnosaUtama.setText(namaPenyakit);
-                                        break;
-                                        case "2":
-                                        KodeDiagnosaSekunder1.setText(kodePenyakit);
-                                        DiagnosaSekunder1.setText(namaPenyakit);
-                                        break;
-                                        case "3":
-                                        KodeDiagnosaSekunder2.setText(kodePenyakit);
-                                        DiagnosaSekunder2.setText(namaPenyakit);
-                                        break;
-                                        case "4":
-                                        KodeDiagnosaSekunder3.setText(kodePenyakit);
-                                        DiagnosaSekunder3.setText(namaPenyakit);
-                                        break;
-                                        case "5":
-                                        KodeDiagnosaSekunder4.setText(kodePenyakit);
-                                        DiagnosaSekunder4.setText(namaPenyakit);
-                                        break;
-                                    }
-                                }
-                            }
+                    for (int slot = 1; slot <= dipilih.size() && slot <= 5; slot++) {
+                        String kode = dipilih.get(slot - 1)[1];
+                        String nama = dipilih.get(slot - 1)[2];
+                        switch (slot) {
+                            case 1: KodeDiagnosaUtama.setText(kode); DiagnosaUtama.setText(nama); break;
+                            case 2: KodeDiagnosaSekunder1.setText(kode); DiagnosaSekunder1.setText(nama); break;
+                            case 3: KodeDiagnosaSekunder2.setText(kode); DiagnosaSekunder2.setText(nama); break;
+                            case 4: KodeDiagnosaSekunder3.setText(kode); DiagnosaSekunder3.setText(nama); break;
+                            case 5: KodeDiagnosaSekunder4.setText(kode); DiagnosaSekunder4.setText(nama); break;
                         }
                     }
                 }
@@ -3848,31 +3842,24 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
             try {
                 ps.setString(1,norwt);
                 rs=ps.executeQuery();
-                while(rs.next()){
-                    if(rs.getInt("prioritas")==1){
-                        KodeDiagnosaUtama.setText(rs.getString("kd_penyakit"));
-                        DiagnosaUtama.setText(rs.getString("nm_penyakit"));
+                // [FIX-DIAGNOSA] Isi slot berdasarkan URUTAN baris, bukan nilai prioritas.
+                // Sebelumnya: jika beberapa diagnosa punya prioritas sama (mis. semua = 1),
+                // semuanya menimpa Diagnosa Utama dan Sekunder 1-4 tetap kosong.
+                KodeDiagnosaUtama.setText("");DiagnosaUtama.setText("");
+                KodeDiagnosaSekunder1.setText("");DiagnosaSekunder1.setText("");
+                KodeDiagnosaSekunder2.setText("");DiagnosaSekunder2.setText("");
+                KodeDiagnosaSekunder3.setText("");DiagnosaSekunder3.setText("");
+                KodeDiagnosaSekunder4.setText("");DiagnosaSekunder4.setText("");
+                int urutDx=1;
+                while(rs.next()&&urutDx<=5){
+                    switch(urutDx){
+                        case 1: KodeDiagnosaUtama.setText(rs.getString("kd_penyakit"));DiagnosaUtama.setText(rs.getString("nm_penyakit"));break;
+                        case 2: KodeDiagnosaSekunder1.setText(rs.getString("kd_penyakit"));DiagnosaSekunder1.setText(rs.getString("nm_penyakit"));break;
+                        case 3: KodeDiagnosaSekunder2.setText(rs.getString("kd_penyakit"));DiagnosaSekunder2.setText(rs.getString("nm_penyakit"));break;
+                        case 4: KodeDiagnosaSekunder3.setText(rs.getString("kd_penyakit"));DiagnosaSekunder3.setText(rs.getString("nm_penyakit"));break;
+                        case 5: KodeDiagnosaSekunder4.setText(rs.getString("kd_penyakit"));DiagnosaSekunder4.setText(rs.getString("nm_penyakit"));break;
                     }
-                    
-                    if(rs.getInt("prioritas")==2){
-                        KodeDiagnosaSekunder1.setText(rs.getString("kd_penyakit"));
-                        DiagnosaSekunder1.setText(rs.getString("nm_penyakit"));
-                    }
-                    
-                    if(rs.getInt("prioritas")==3){
-                        KodeDiagnosaSekunder2.setText(rs.getString("kd_penyakit"));
-                        DiagnosaSekunder2.setText(rs.getString("nm_penyakit"));
-                    }
-                    
-                    if(rs.getInt("prioritas")==4){
-                        KodeDiagnosaSekunder3.setText(rs.getString("kd_penyakit"));
-                        DiagnosaSekunder3.setText(rs.getString("nm_penyakit"));
-                    }
-                    
-                    if(rs.getInt("prioritas")==5){
-                        KodeDiagnosaSekunder4.setText(rs.getString("kd_penyakit"));
-                        DiagnosaSekunder4.setText(rs.getString("nm_penyakit"));
-                    }
+                    urutDx++;
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
@@ -3896,26 +3883,20 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
             try {
                 ps.setString(1,norwt);
                 rs=ps.executeQuery();
-                while(rs.next()){
-                    if(rs.getInt("prioritas")==1){
-                        KodeProsedurUtama.setText(rs.getString("kode"));
-                        ProsedurUtama.setText(rs.getString("deskripsi_panjang"));
+                // [FIX-PROSEDUR] Sama seperti diagnosa: isi berdasarkan urutan baris, bukan nilai prioritas.
+                KodeProsedurUtama.setText("");ProsedurUtama.setText("");
+                KodeProsedurSekunder1.setText("");ProsedurSekunder1.setText("");
+                KodeProsedurSekunder2.setText("");ProsedurSekunder2.setText("");
+                KodeProsedurSekunder3.setText("");ProsedurSekunder3.setText("");
+                int urutPx=1;
+                while(rs.next()&&urutPx<=4){
+                    switch(urutPx){
+                        case 1: KodeProsedurUtama.setText(rs.getString("kode"));ProsedurUtama.setText(rs.getString("deskripsi_panjang"));break;
+                        case 2: KodeProsedurSekunder1.setText(rs.getString("kode"));ProsedurSekunder1.setText(rs.getString("deskripsi_panjang"));break;
+                        case 3: KodeProsedurSekunder2.setText(rs.getString("kode"));ProsedurSekunder2.setText(rs.getString("deskripsi_panjang"));break;
+                        case 4: KodeProsedurSekunder3.setText(rs.getString("kode"));ProsedurSekunder3.setText(rs.getString("deskripsi_panjang"));break;
                     }
-                    
-                    if(rs.getInt("prioritas")==2){
-                        KodeProsedurSekunder1.setText(rs.getString("kode"));
-                        ProsedurSekunder1.setText(rs.getString("deskripsi_panjang"));
-                    }
-                    
-                    if(rs.getInt("prioritas")==3){
-                        KodeProsedurSekunder2.setText(rs.getString("kode"));
-                        ProsedurSekunder2.setText(rs.getString("deskripsi_panjang"));
-                    }
-                    
-                    if(rs.getInt("prioritas")==4){
-                        KodeProsedurSekunder3.setText(rs.getString("kode"));
-                        ProsedurSekunder3.setText(rs.getString("deskripsi_panjang"));
-                    }
+                    urutPx++;
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);

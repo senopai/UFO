@@ -413,25 +413,22 @@ public final class RMCariDiagnosa1 extends javax.swing.JDialog {
                 return;
             }
 
+            // [FIX-SUMBER] Sebelumnya popup membaca dari resume_pasien_ranap (resume yang SUDAH disimpan),
+            // jadi hanya muncul diagnosa yang sudah ada di resume (1 baris, bisa data lama/tidak cocok).
+            // Sekarang membaca dari diagnosa_pasien = diagnosa yang diinput di menu Input Diagnosa.
             ps = koneksi.prepareStatement(
-                "select kd_diagnosa_utama, diagnosa_utama, " +
-                "kd_diagnosa_sekunder, diagnosa_sekunder, " +
-                "kd_diagnosa_sekunder2, diagnosa_sekunder2, " +
-                "kd_diagnosa_sekunder3, diagnosa_sekunder3, " +
-                "kd_diagnosa_sekunder4, diagnosa_sekunder4 " +
-                "from resume_pasien_ranap where no_rawat=?");
+                "select diagnosa_pasien.kd_penyakit, penyakit.nm_penyakit, diagnosa_pasien.status " +
+                "from diagnosa_pasien inner join penyakit on diagnosa_pasien.kd_penyakit=penyakit.kd_penyakit " +
+                "where diagnosa_pasien.no_rawat=? " +
+                "order by (diagnosa_pasien.status='Ranap') desc, diagnosa_pasien.prioritas asc");
 
             try {
                 ps.setString(1, norawat);
                 rs = ps.executeQuery();
                 nomorUrut = 1;
 
-                if (rs.next()) {
-                    addDiagnosaToRow(rs.getString("kd_diagnosa_utama"), rs.getString("diagnosa_utama"), "Diagnosa Utama");
-                    addDiagnosaToRow(rs.getString("kd_diagnosa_sekunder"), rs.getString("diagnosa_sekunder"), "Diagnosa Sekunder 1");
-                    addDiagnosaToRow(rs.getString("kd_diagnosa_sekunder2"), rs.getString("diagnosa_sekunder2"), "Diagnosa Sekunder 2");
-                    addDiagnosaToRow(rs.getString("kd_diagnosa_sekunder3"), rs.getString("diagnosa_sekunder3"), "Diagnosa Sekunder 3");
-                    addDiagnosaToRow(rs.getString("kd_diagnosa_sekunder4"), rs.getString("diagnosa_sekunder4"), "Diagnosa Sekunder 4");
+                while (rs.next()) {
+                    addDiagnosaToRow(rs.getString("kd_penyakit"), rs.getString("nm_penyakit"), rs.getString("status"));
                 }
             } catch (Exception ex) {
                 System.out.println("Error Query: " + ex);

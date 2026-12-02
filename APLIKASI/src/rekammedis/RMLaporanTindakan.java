@@ -42,6 +42,12 @@ import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
 import kepegawaian.DlgCariDokter;
 import kepegawaian.DlgCariPetugas;
+import org.apache.commons.io.FileUtils;
+import org.apache.http.client.HttpClient;
+import org.apache.http.entity.mime.HttpMultipartMode;
+import org.apache.http.entity.mime.MultipartEntity;
+import org.apache.http.entity.mime.content.ByteArrayBody;
+import org.apache.http.impl.client.DefaultHttpClient;
 
 
 /**
@@ -61,7 +67,7 @@ public final class RMLaporanTindakan extends javax.swing.JDialog {
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private StringBuilder htmlContent;
-    private String finger="";
+    private String finger="",FileName = "",kodeberkas="";
     private String TANGGALMUNDUR="yes";
     
     /** Creates new form DlgRujuk
@@ -193,6 +199,7 @@ public final class RMLaporanTindakan extends javax.swing.JDialog {
         LoadHTML = new widget.editorpane();
         jPopupMenu1 = new javax.swing.JPopupMenu();
         MnPenilaianMedis = new javax.swing.JMenuItem();
+        UploadTindakanMedis = new javax.swing.JMenuItem();
         TanggalRegistrasi = new widget.TextBox();
         internalFrame1 = new widget.InternalFrame();
         panelGlass8 = new widget.panelisi();
@@ -299,6 +306,23 @@ public final class RMLaporanTindakan extends javax.swing.JDialog {
             }
         });
         jPopupMenu1.add(MnPenilaianMedis);
+
+        UploadTindakanMedis.setBackground(new java.awt.Color(255, 255, 254));
+        UploadTindakanMedis.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        UploadTindakanMedis.setForeground(new java.awt.Color(50, 50, 50));
+        UploadTindakanMedis.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        UploadTindakanMedis.setText("Upload Tindakan Medis");
+        UploadTindakanMedis.setToolTipText("");
+        UploadTindakanMedis.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        UploadTindakanMedis.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        UploadTindakanMedis.setName("UploadTindakanMedis"); // NOI18N
+        UploadTindakanMedis.setPreferredSize(new java.awt.Dimension(250, 26));
+        UploadTindakanMedis.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                UploadTindakanMedisBtnPrintActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(UploadTindakanMedis);
 
         TanggalRegistrasi.setHighlighter(null);
         TanggalRegistrasi.setName("TanggalRegistrasi"); // NOI18N
@@ -1577,6 +1601,14 @@ public final class RMLaporanTindakan extends javax.swing.JDialog {
         template.setVisible(true);
     }//GEN-LAST:event_btnTemplateActionPerformed
 
+    private void UploadTindakanMedisBtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UploadTindakanMedisBtnPrintActionPerformed
+        FileName = "LAPORANTINDAKAN_" + tbObat.getValueAt(tbObat.getSelectedRow(), 0).toString().replaceAll("/", "") + "_" + tbObat.getValueAt(tbObat.getSelectedRow(), 1).toString().trim() + "_" + tbObat.getValueAt(tbObat.getSelectedRow(), 2).toString().trim().replaceAll("[^A-Za-z0-9]+", "_");
+        CreatePDF(FileName);
+        String filePath = "tmpPDF/" + FileName;
+        UploadPDF(FileName, "berkasrawat/pages/upload/");
+        HapusPDF();
+    }//GEN-LAST:event_UploadTindakanMedisBtnPrintActionPerformed
+
     /**
     * @param args the command line arguments
     */
@@ -1638,6 +1670,7 @@ public final class RMLaporanTindakan extends javax.swing.JDialog {
     private widget.Tanggal TglAsuhan;
     private widget.TextBox TglLahir;
     private widget.TextArea TindakanMedis;
+    private javax.swing.JMenuItem UploadTindakanMedis;
     private widget.TextArea UraianTindakan;
     private widget.Button btnTemplate;
     private widget.InternalFrame internalFrame1;
@@ -2032,5 +2065,84 @@ public final class RMLaporanTindakan extends javax.swing.JDialog {
     public void dispose() {
         executor.shutdownNow();
         super.dispose();
+    }
+    
+    private void CreatePDF(String FileName) {
+        if (tbObat.getSelectedRow() != -1) {
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            Map<String, Object> param = new HashMap<>();    
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());   
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+            finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
+            param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),5).toString():finger)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),20).toString().equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),9).toString():tbObat.getValueAt(tbObat.getSelectedRow(),20).toString())); 
+            Valid.MyReportPDFqryUpload("rptCetakLaporanTindakan.jasper","report","::[ Laporan Tindakan Medis ]::",
+                        "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,laporan_tindakan.tanggal,"+
+                        "laporan_tindakan.nip,petugas.nama,laporan_tindakan.kd_dokter,dokter.nm_dokter,laporan_tindakan.diagnosa_pra_tindakan,laporan_tindakan.diagnosa_pasca_tindakan,"+
+                        "laporan_tindakan.tindakan_medik,laporan_tindakan.uraian,laporan_tindakan.hasil,laporan_tindakan.kesimpulan,kelurahan.nm_kel,kecamatan.nm_kec,kabupaten.nm_kab,"+
+                        "propinsi.nm_prop,poliklinik.nm_poli,pasien.alamat,"+
+                        "laporan_tindakan.tanggal_selesai,laporan_tindakan.nip2,petugas2.nama as nama_petugas2,laporan_tindakan.nip3,petugas3.nama as nama_petugas3,"+
+                        "laporan_tindakan.cairan_masuk,laporan_tindakan.cairan_keluar,laporan_tindakan.nomor_implan "+
+                        "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                        "inner join kelurahan on kelurahan.kd_kel=pasien.kd_kel inner join kecamatan on kecamatan.kd_kec=pasien.kd_kec "+
+                        "inner join kabupaten on kabupaten.kd_kab=pasien.kd_kab inner join propinsi on propinsi.kd_prop=pasien.kd_prop "+
+                        "inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli inner join laporan_tindakan on reg_periksa.no_rawat=laporan_tindakan.no_rawat "+
+                        "inner join dokter on laporan_tindakan.kd_dokter=dokter.kd_dokter inner join petugas on laporan_tindakan.nip=petugas.nip "+
+                        "left join petugas as petugas2 on laporan_tindakan.nip2=petugas2.nip left join petugas as petugas3 on laporan_tindakan.nip3=petugas3.nip where "+
+                        "laporan_tindakan.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"' and laporan_tindakan.tanggal='"+tbObat.getValueAt(tbObat.getSelectedRow(),9).toString()+"' ",FileName,param);
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+    }
+    
+    private void UploadPDF(String FileName, String docpath) {
+        try {
+            File file = new File("tmpPDF/" + FileName + ".pdf");
+            byte[] data = FileUtils.readFileToByteArray(file);
+            HttpClient httpClient = new DefaultHttpClient();
+            org.apache.http.client.methods.HttpPost postRequest = new org.apache.http.client.methods.HttpPost("http://" + koneksiDB.HOSTHYBRIDWEB() + ":" + koneksiDB.PORTWEB() + "/" + koneksiDB.HYBRIDWEB() + "/upload.php?doc=" + docpath);
+            ByteArrayBody fileData = new ByteArrayBody(data, FileName + ".pdf");
+            MultipartEntity reqEntity = new MultipartEntity(HttpMultipartMode.BROWSER_COMPATIBLE);
+            reqEntity.addPart("file", fileData);
+            postRequest.setEntity(reqEntity);
+            httpClient.execute(postRequest);
+
+            boolean uploadSuccess = false;
+            kodeberkas = Sequel.cariIsi("SELECT kode FROM master_berkas_digital WHERE nama LIKE '%TINDAKAN%'");
+            if (Sequel.cariInteger("SELECT COUNT(no_rawat) AS jumlah FROM berkas_digital_perawatan WHERE lokasi_file='pages/upload/" + FileName + ".pdf'") > 0) {
+                uploadSuccess = Sequel.mengedittf("berkas_digital_perawatan", "lokasi_file=?","no_rawat=?,kode=?, lokasi_file=?", 4, new String[]{
+                    tbObat.getValueAt(tbObat.getSelectedRow(), 0).toString().trim(),kodeberkas,"pages/upload/" + FileName + ".pdf", "pages/upload/" + FileName + ".pdf"
+                });
+            } else {
+                uploadSuccess = Sequel.menyimpantf("berkas_digital_perawatan", "?,?,?", "No.Rawat", 3, new String[]{
+                    tbObat.getValueAt(tbObat.getSelectedRow(), 0).toString().trim(), kodeberkas, "pages/upload/" + FileName + ".pdf"
+                });
+            }
+
+            // Menampilkan notifikasi
+            if (uploadSuccess) {
+                JOptionPane.showMessageDialog(null, "Upload berhasil!", "Informasi", JOptionPane.INFORMATION_MESSAGE);
+            } else {
+                JOptionPane.showMessageDialog(null, "Upload gagal disimpan ke database.", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            }
+        } catch (Exception e) {
+            System.out.println("Upload error: " + e);
+            JOptionPane.showMessageDialog(null, "Terjadi kesalahan saat upload: " + e.getMessage(), "Kesalahan", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void HapusPDF() {
+        File file = new File("tmpPDF");
+        String[] myFiles;
+        if (file.isDirectory()) {
+            myFiles = file.list();
+            for (int i = 0; i < myFiles.length; i++) {
+                File myFile = new File(file, myFiles[i]);
+                myFile.delete();
+            }
+        }
     }
 }
