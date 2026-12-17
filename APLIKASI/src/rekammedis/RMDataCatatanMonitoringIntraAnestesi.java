@@ -269,6 +269,18 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
         CairanMasuk = new widget.TextBox();
         jLabel40 = new widget.Label();
         Catatan = new widget.TextBox();
+        jLabel13 = new widget.Label();
+        Savolurane = new widget.TextBox();
+        jLabel30 = new widget.Label();
+        jLabel14 = new widget.Label();
+        Isoflurane = new widget.TextBox();
+        jLabel31 = new widget.Label();
+        jLabel15 = new widget.Label();
+        N20 = new widget.TextBox();
+        jLabel32 = new widget.Label();
+        O2 = new widget.TextBox();
+        jLabel33 = new widget.Label();
+        jLabel16 = new widget.Label();
         ChkInput = new widget.CekBox();
 
         jPopupMenu1.setName("jPopupMenu1"); // NOI18N
@@ -466,10 +478,9 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "28-09-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "15-12-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
-        DTPCari1.setOpaque(false);
         DTPCari1.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass9.add(DTPCari1);
 
@@ -480,10 +491,9 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "28-09-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "15-12-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
-        DTPCari2.setOpaque(false);
         DTPCari2.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass9.add(DTPCari2);
 
@@ -546,7 +556,7 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
 
         FormInput.setBackground(new java.awt.Color(250, 255, 245));
         FormInput.setName("FormInput"); // NOI18N
-        FormInput.setPreferredSize(new java.awt.Dimension(900, 140));
+        FormInput.setPreferredSize(new java.awt.Dimension(900, 180));
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
@@ -634,10 +644,10 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
         FormInput.add(TglLahir);
         TglLahir.setBounds(689, 10, 100, 23);
 
-        jLabel12.setText("Nadi");
+        jLabel12.setText("Nadi :");
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
-        jLabel12.setBounds(-20, 70, 80, 23);
+        jLabel12.setBounds(0, 70, 60, 23);
 
         Nadi.setFocusTraversalPolicyProvider(true);
         Nadi.setName("Nadi"); // NOI18N
@@ -663,17 +673,17 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
             }
         });
         FormInput.add(HR);
-        HR.setBounds(339, 70, 40, 23);
+        HR.setBounds(380, 70, 60, 23);
 
-        jLabel20.setText("HR :");
+        jLabel20.setText("Diastol :");
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
-        jLabel20.setBounds(295, 70, 40, 23);
+        jLabel20.setBounds(340, 70, 40, 23);
 
         jLabel22.setText("Suhu :");
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
-        jLabel22.setBounds(570, 70, 40, 23);
+        jLabel22.setBounds(660, 70, 40, 23);
 
         Suhu.setFocusTraversalPolicyProvider(true);
         Suhu.setName("Suhu"); // NOI18N
@@ -683,12 +693,12 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
             }
         });
         FormInput.add(Suhu);
-        Suhu.setBounds(614, 70, 40, 23);
+        Suhu.setBounds(700, 70, 40, 23);
 
-        jLabel23.setText("TD :");
+        jLabel23.setText("Sistol :");
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
-        jLabel23.setBounds(138, 70, 40, 23);
+        jLabel23.setBounds(158, 70, 50, 23);
 
         TD.setFocusTraversalPolicyProvider(true);
         TD.setName("TD"); // NOI18N
@@ -698,25 +708,25 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
             }
         });
         FormInput.add(TD);
-        TD.setBounds(182, 70, 70, 23);
+        TD.setBounds(210, 70, 70, 23);
 
         jLabel26.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel26.setText("°C");
         jLabel26.setName("jLabel26"); // NOI18N
         FormInput.add(jLabel26);
-        jLabel26.setBounds(657, 70, 30, 23);
+        jLabel26.setBounds(740, 70, 30, 23);
 
         jLabel27.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel27.setText("mmHg");
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
-        jLabel27.setBounds(255, 70, 40, 23);
+        jLabel27.setBounds(290, 70, 40, 23);
 
         jLabel25.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel25.setText("x/menit");
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
-        jLabel25.setBounds(517, 70, 50, 23);
+        jLabel25.setBounds(610, 70, 50, 23);
 
         RR.setFocusTraversalPolicyProvider(true);
         RR.setName("RR"); // NOI18N
@@ -726,17 +736,17 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
             }
         });
         FormInput.add(RR);
-        RR.setBounds(474, 70, 40, 23);
+        RR.setBounds(540, 70, 60, 23);
 
         jLabel28.setText("RR :");
         jLabel28.setName("jLabel28"); // NOI18N
         FormInput.add(jLabel28);
-        jLabel28.setBounds(430, 70, 40, 23);
+        jLabel28.setBounds(500, 70, 40, 23);
 
         jLabel29.setText("SpO2 :");
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput.add(jLabel29);
-        jLabel29.setBounds(686, 70, 40, 23);
+        jLabel29.setBounds(760, 70, 40, 23);
 
         SPO.setFocusTraversalPolicyProvider(true);
         SPO.setName("SPO"); // NOI18N
@@ -746,25 +756,24 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
             }
         });
         FormInput.add(SPO);
-        SPO.setBounds(730, 70, 40, 23);
+        SPO.setBounds(800, 70, 40, 23);
 
         jLabel35.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel35.setText("%");
         jLabel35.setName("jLabel35"); // NOI18N
         FormInput.add(jLabel35);
-        jLabel35.setBounds(773, 70, 30, 23);
+        jLabel35.setBounds(840, 70, 30, 23);
 
         jLabel24.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel24.setText("x/menit");
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
-        jLabel24.setBounds(382, 70, 50, 23);
+        jLabel24.setBounds(450, 70, 50, 23);
 
         DTPTgl.setForeground(new java.awt.Color(50, 70, 50));
-        DTPTgl.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "28-09-2026" }));
+        DTPTgl.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "15-12-2026" }));
         DTPTgl.setDisplayFormat("dd-MM-yyyy");
         DTPTgl.setName("DTPTgl"); // NOI18N
-        DTPTgl.setOpaque(false);
         DTPTgl.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 DTPTglKeyPressed(evt);
@@ -852,7 +861,7 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
         jLabel38.setText("Obat Masuk :");
         jLabel38.setName("jLabel38"); // NOI18N
         FormInput.add(jLabel38);
-        jLabel38.setBounds(20, 100, 70, 23);
+        jLabel38.setBounds(20, 130, 70, 23);
 
         ObatMasuk.setHighlighter(null);
         ObatMasuk.setName("ObatMasuk"); // NOI18N
@@ -862,12 +871,12 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
             }
         });
         FormInput.add(ObatMasuk);
-        ObatMasuk.setBounds(90, 100, 280, 23);
+        ObatMasuk.setBounds(90, 130, 280, 22);
 
         jLabel39.setText("Cairan Masuk :");
         jLabel39.setName("jLabel39"); // NOI18N
         FormInput.add(jLabel39);
-        jLabel39.setBounds(390, 100, 71, 23);
+        jLabel39.setBounds(390, 130, 71, 23);
 
         CairanMasuk.setHighlighter(null);
         CairanMasuk.setName("CairanMasuk"); // NOI18N
@@ -877,12 +886,12 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
             }
         });
         FormInput.add(CairanMasuk);
-        CairanMasuk.setBounds(460, 100, 210, 23);
+        CairanMasuk.setBounds(460, 130, 210, 23);
 
         jLabel40.setText("Catatan :");
         jLabel40.setName("jLabel40"); // NOI18N
         FormInput.add(jLabel40);
-        jLabel40.setBounds(680, 100, 50, 23);
+        jLabel40.setBounds(680, 130, 50, 23);
 
         Catatan.setHighlighter(null);
         Catatan.setName("Catatan"); // NOI18N
@@ -892,7 +901,91 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
             }
         });
         FormInput.add(Catatan);
-        Catatan.setBounds(730, 100, 270, 23);
+        Catatan.setBounds(730, 130, 270, 23);
+
+        jLabel13.setText("Savolurane :");
+        jLabel13.setName("jLabel13"); // NOI18N
+        FormInput.add(jLabel13);
+        jLabel13.setBounds(0, 100, 90, 23);
+
+        Savolurane.setFocusTraversalPolicyProvider(true);
+        Savolurane.setName("Savolurane"); // NOI18N
+        Savolurane.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                SavoluraneKeyPressed(evt);
+            }
+        });
+        FormInput.add(Savolurane);
+        Savolurane.setBounds(100, 100, 60, 23);
+
+        jLabel30.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel30.setText("x/menit");
+        jLabel30.setName("jLabel30"); // NOI18N
+        FormInput.add(jLabel30);
+        jLabel30.setBounds(170, 100, 50, 23);
+
+        jLabel14.setText("Isoflurane :");
+        jLabel14.setName("jLabel14"); // NOI18N
+        FormInput.add(jLabel14);
+        jLabel14.setBounds(210, 100, 90, 23);
+
+        Isoflurane.setFocusTraversalPolicyProvider(true);
+        Isoflurane.setName("Isoflurane"); // NOI18N
+        Isoflurane.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                IsofluraneKeyPressed(evt);
+            }
+        });
+        FormInput.add(Isoflurane);
+        Isoflurane.setBounds(310, 100, 60, 23);
+
+        jLabel31.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel31.setText("x/menit");
+        jLabel31.setName("jLabel31"); // NOI18N
+        FormInput.add(jLabel31);
+        jLabel31.setBounds(380, 100, 50, 23);
+
+        jLabel15.setText("N2O :");
+        jLabel15.setName("jLabel15"); // NOI18N
+        FormInput.add(jLabel15);
+        jLabel15.setBounds(430, 100, 60, 23);
+
+        N20.setFocusTraversalPolicyProvider(true);
+        N20.setName("N20"); // NOI18N
+        N20.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                N20KeyPressed(evt);
+            }
+        });
+        FormInput.add(N20);
+        N20.setBounds(500, 100, 60, 23);
+
+        jLabel32.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel32.setText("x/menit");
+        jLabel32.setName("jLabel32"); // NOI18N
+        FormInput.add(jLabel32);
+        jLabel32.setBounds(570, 100, 50, 23);
+
+        O2.setFocusTraversalPolicyProvider(true);
+        O2.setName("O2"); // NOI18N
+        O2.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                O2KeyPressed(evt);
+            }
+        });
+        FormInput.add(O2);
+        O2.setBounds(660, 100, 80, 23);
+
+        jLabel33.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel33.setText("x/menit");
+        jLabel33.setName("jLabel33"); // NOI18N
+        FormInput.add(jLabel33);
+        jLabel33.setBounds(750, 100, 50, 23);
+
+        jLabel16.setText("O2 :");
+        jLabel16.setName("jLabel16"); // NOI18N
+        FormInput.add(jLabel16);
+        jLabel16.setBounds(620, 100, 30, 23);
 
         PanelInput.add(FormInput, java.awt.BorderLayout.CENTER);
 
@@ -1280,6 +1373,22 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
         Valid.pindah(evt,CairanMasuk,BtnSimpan);
     }//GEN-LAST:event_CatatanKeyPressed
 
+    private void SavoluraneKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SavoluraneKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_SavoluraneKeyPressed
+
+    private void IsofluraneKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_IsofluraneKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_IsofluraneKeyPressed
+
+    private void N20KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_N20KeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_N20KeyPressed
+
+    private void O2KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_O2KeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_O2KeyPressed
+
     /**
     * @param args the command line arguments
     */
@@ -1315,6 +1424,7 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
     private widget.ComboBox DetikSelesai;
     private widget.PanelBiasa FormInput;
     private widget.TextBox HR;
+    private widget.TextBox Isoflurane;
     private widget.TextBox JK;
     private widget.ComboBox JamMulai;
     private widget.ComboBox JamSelesai;
@@ -1322,13 +1432,16 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
     private widget.ComboBox MenitMulai;
     private widget.ComboBox MenitSelesai;
     private javax.swing.JMenuItem MnIntraAnes;
+    private widget.TextBox N20;
     private widget.TextBox NIP;
     private widget.TextBox Nadi;
     private widget.TextBox NamaPetugas;
+    private widget.TextBox O2;
     private widget.TextBox ObatMasuk;
     private javax.swing.JPanel PanelInput;
     private widget.TextBox RR;
     private widget.TextBox SPO;
+    private widget.TextBox Savolurane;
     private widget.ScrollPane Scroll;
     private widget.TextBox Suhu;
     private widget.TextBox TCari;
@@ -1343,6 +1456,10 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
     private widget.InternalFrame internalFrame1;
     private widget.Label jLabel10;
     private widget.Label jLabel12;
+    private widget.Label jLabel13;
+    private widget.Label jLabel14;
+    private widget.Label jLabel15;
+    private widget.Label jLabel16;
     private widget.Label jLabel17;
     private widget.Label jLabel18;
     private widget.Label jLabel19;
@@ -1356,6 +1473,10 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
     private widget.Label jLabel27;
     private widget.Label jLabel28;
     private widget.Label jLabel29;
+    private widget.Label jLabel30;
+    private widget.Label jLabel31;
+    private widget.Label jLabel32;
+    private widget.Label jLabel33;
     private widget.Label jLabel35;
     private widget.Label jLabel36;
     private widget.Label jLabel37;
@@ -1528,7 +1649,7 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
     private void isForm(){
         if(ChkInput.isSelected()==true){
             ChkInput.setVisible(false);
-            PanelInput.setPreferredSize(new Dimension(WIDTH,150));
+            PanelInput.setPreferredSize(new Dimension(WIDTH,180));
             FormInput.setVisible(true);      
             ChkInput.setVisible(true);
         }else if(ChkInput.isSelected()==false){           

@@ -235,24 +235,24 @@ public class DlgBookingOperasi extends javax.swing.JDialog {
         BtnKamarInap = new widget.Button();
         BtnPermintaanLab = new widget.Button();
         BtnRiwayatPasien = new widget.Button();
+        BtnPreAnastesi = new widget.Button();
         BtnPenilaianPreInduksi = new widget.Button();
-        BtnChecklistPreOperasi = new widget.Button();
         BtnSignInSebelumAnestesi = new widget.Button();
+        BtnCatatanAnastesiSedasi = new widget.Button();
+        BtnMonitoringAnes = new widget.Button();
+        BtnMonitoringPascaAnes = new widget.Button();
+        BtnSkorAldrettePascaAnestesi = new widget.Button();
+        BtnSkorStewardPascaAnestesi = new widget.Button();
+        BtnSkorBromagePascaAnestesi = new widget.Button();
+        BtnChecklistPreOperasi = new widget.Button();
         BtnTimeOutSebelumInsisi = new widget.Button();
         BtnSignOutSebelumMenutupLuka = new widget.Button();
         BtnChecklistPostOperasi = new widget.Button();
         BtnPreOperasi = new widget.Button();
-        BtnCatatanAnastesiSedasi = new widget.Button();
-        BtnPreAnastesi = new widget.Button();
         BtnTagihanOperasi = new widget.Button();
         BtnObatBhp = new widget.Button();
         BtnTransferAntarRuang = new widget.Button();
-        BtnSkorAldrettePascaAnestesi = new widget.Button();
-        BtnSkorStewardPascaAnestesi = new widget.Button();
-        BtnSkorBromagePascaAnestesi = new widget.Button();
         BtnPengkajianPaskaOperasi = new widget.Button();
-        BtnMonitoringAnes = new widget.Button();
-        BtnMonitoringPascaAnes = new widget.Button();
         BtnCatatanObservasiRuangOperasi = new widget.Button();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -492,7 +492,7 @@ public class DlgBookingOperasi extends javax.swing.JDialog {
         R2.setPreferredSize(new java.awt.Dimension(90, 23));
         panelCari.add(R2);
 
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "26-10-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "15-12-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -514,7 +514,7 @@ public class DlgBookingOperasi extends javax.swing.JDialog {
         jLabel22.setPreferredSize(new java.awt.Dimension(30, 23));
         panelCari.add(jLabel22);
 
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "26-10-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "15-12-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -548,7 +548,7 @@ public class DlgBookingOperasi extends javax.swing.JDialog {
         R3.setPreferredSize(new java.awt.Dimension(75, 23));
         panelCari.add(R3);
 
-        DTPCari3.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "26-10-2026" }));
+        DTPCari3.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "15-12-2026" }));
         DTPCari3.setDisplayFormat("dd-MM-yyyy");
         DTPCari3.setName("DTPCari3"); // NOI18N
         DTPCari3.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -570,7 +570,7 @@ public class DlgBookingOperasi extends javax.swing.JDialog {
         jLabel25.setPreferredSize(new java.awt.Dimension(30, 23));
         panelCari.add(jLabel25);
 
-        DTPCari4.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "26-10-2026" }));
+        DTPCari4.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "15-12-2026" }));
         DTPCari4.setDisplayFormat("dd-MM-yyyy");
         DTPCari4.setName("DTPCari4"); // NOI18N
         DTPCari4.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -652,7 +652,7 @@ public class DlgBookingOperasi extends javax.swing.JDialog {
         TPasien.setBounds(195, 10, 208, 23);
 
         DTPTgl.setForeground(new java.awt.Color(50, 70, 50));
-        DTPTgl.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "26-10-2026" }));
+        DTPTgl.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "15-12-2026" }));
         DTPTgl.setDisplayFormat("dd-MM-yyyy");
         DTPTgl.setName("DTPTgl"); // NOI18N
         DTPTgl.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -939,6 +939,23 @@ public class DlgBookingOperasi extends javax.swing.JDialog {
         });
         FormMenu.add(BtnRiwayatPasien);
 
+        BtnPreAnastesi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
+        BtnPreAnastesi.setText("Penilaian Pre Anestesi");
+        BtnPreAnastesi.setFocusPainted(false);
+        BtnPreAnastesi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        BtnPreAnastesi.setGlassColor(new java.awt.Color(255, 255, 255));
+        BtnPreAnastesi.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        BtnPreAnastesi.setMargin(new java.awt.Insets(1, 1, 1, 1));
+        BtnPreAnastesi.setName("BtnPreAnastesi"); // NOI18N
+        BtnPreAnastesi.setPreferredSize(new java.awt.Dimension(190, 23));
+        BtnPreAnastesi.setRoundRect(false);
+        BtnPreAnastesi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnPreAnastesiActionPerformed(evt);
+            }
+        });
+        FormMenu.add(BtnPreAnastesi);
+
         BtnPenilaianPreInduksi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
         BtnPenilaianPreInduksi.setText("Penilaian Pre Induksi");
         BtnPenilaianPreInduksi.setFocusPainted(false);
@@ -956,23 +973,6 @@ public class DlgBookingOperasi extends javax.swing.JDialog {
         });
         FormMenu.add(BtnPenilaianPreInduksi);
 
-        BtnChecklistPreOperasi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
-        BtnChecklistPreOperasi.setText("Check List Pre Operasi");
-        BtnChecklistPreOperasi.setFocusPainted(false);
-        BtnChecklistPreOperasi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        BtnChecklistPreOperasi.setGlassColor(new java.awt.Color(255, 255, 255));
-        BtnChecklistPreOperasi.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        BtnChecklistPreOperasi.setMargin(new java.awt.Insets(1, 1, 1, 1));
-        BtnChecklistPreOperasi.setName("BtnChecklistPreOperasi"); // NOI18N
-        BtnChecklistPreOperasi.setPreferredSize(new java.awt.Dimension(190, 23));
-        BtnChecklistPreOperasi.setRoundRect(false);
-        BtnChecklistPreOperasi.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnChecklistPreOperasiActionPerformed(evt);
-            }
-        });
-        FormMenu.add(BtnChecklistPreOperasi);
-
         BtnSignInSebelumAnestesi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
         BtnSignInSebelumAnestesi.setText("Sign-In Sebelum Anestesi");
         BtnSignInSebelumAnestesi.setFocusPainted(false);
@@ -989,6 +989,125 @@ public class DlgBookingOperasi extends javax.swing.JDialog {
             }
         });
         FormMenu.add(BtnSignInSebelumAnestesi);
+
+        BtnCatatanAnastesiSedasi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
+        BtnCatatanAnastesiSedasi.setText("Catatan Anestesi-Sedasi");
+        BtnCatatanAnastesiSedasi.setFocusPainted(false);
+        BtnCatatanAnastesiSedasi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        BtnCatatanAnastesiSedasi.setGlassColor(new java.awt.Color(255, 255, 255));
+        BtnCatatanAnastesiSedasi.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        BtnCatatanAnastesiSedasi.setMargin(new java.awt.Insets(1, 1, 1, 1));
+        BtnCatatanAnastesiSedasi.setName("BtnCatatanAnastesiSedasi"); // NOI18N
+        BtnCatatanAnastesiSedasi.setPreferredSize(new java.awt.Dimension(190, 23));
+        BtnCatatanAnastesiSedasi.setRoundRect(false);
+        BtnCatatanAnastesiSedasi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnCatatanAnastesiSedasiActionPerformed(evt);
+            }
+        });
+        FormMenu.add(BtnCatatanAnastesiSedasi);
+
+        BtnMonitoringAnes.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
+        BtnMonitoringAnes.setText("Monitoring Intra Anestesi");
+        BtnMonitoringAnes.setFocusPainted(false);
+        BtnMonitoringAnes.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        BtnMonitoringAnes.setGlassColor(new java.awt.Color(255, 255, 255));
+        BtnMonitoringAnes.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        BtnMonitoringAnes.setMargin(new java.awt.Insets(1, 1, 1, 1));
+        BtnMonitoringAnes.setName("BtnMonitoringAnes"); // NOI18N
+        BtnMonitoringAnes.setPreferredSize(new java.awt.Dimension(190, 23));
+        BtnMonitoringAnes.setRoundRect(false);
+        BtnMonitoringAnes.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnMonitoringAnesActionPerformed(evt);
+            }
+        });
+        FormMenu.add(BtnMonitoringAnes);
+
+        BtnMonitoringPascaAnes.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
+        BtnMonitoringPascaAnes.setText("Monitoring Pasca Anestesi");
+        BtnMonitoringPascaAnes.setFocusPainted(false);
+        BtnMonitoringPascaAnes.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        BtnMonitoringPascaAnes.setGlassColor(new java.awt.Color(255, 255, 255));
+        BtnMonitoringPascaAnes.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        BtnMonitoringPascaAnes.setMargin(new java.awt.Insets(1, 1, 1, 1));
+        BtnMonitoringPascaAnes.setName("BtnMonitoringPascaAnes"); // NOI18N
+        BtnMonitoringPascaAnes.setPreferredSize(new java.awt.Dimension(190, 23));
+        BtnMonitoringPascaAnes.setRoundRect(false);
+        BtnMonitoringPascaAnes.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnMonitoringPascaAnesActionPerformed(evt);
+            }
+        });
+        FormMenu.add(BtnMonitoringPascaAnes);
+
+        BtnSkorAldrettePascaAnestesi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
+        BtnSkorAldrettePascaAnestesi.setText("Skor Aldrette Pasca Anestesi");
+        BtnSkorAldrettePascaAnestesi.setFocusPainted(false);
+        BtnSkorAldrettePascaAnestesi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        BtnSkorAldrettePascaAnestesi.setGlassColor(new java.awt.Color(255, 255, 255));
+        BtnSkorAldrettePascaAnestesi.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        BtnSkorAldrettePascaAnestesi.setMargin(new java.awt.Insets(1, 1, 1, 1));
+        BtnSkorAldrettePascaAnestesi.setName("BtnSkorAldrettePascaAnestesi"); // NOI18N
+        BtnSkorAldrettePascaAnestesi.setPreferredSize(new java.awt.Dimension(190, 23));
+        BtnSkorAldrettePascaAnestesi.setRoundRect(false);
+        BtnSkorAldrettePascaAnestesi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnSkorAldrettePascaAnestesiActionPerformed(evt);
+            }
+        });
+        FormMenu.add(BtnSkorAldrettePascaAnestesi);
+
+        BtnSkorStewardPascaAnestesi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
+        BtnSkorStewardPascaAnestesi.setText("Skor Steward Pasca Anestesi");
+        BtnSkorStewardPascaAnestesi.setFocusPainted(false);
+        BtnSkorStewardPascaAnestesi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        BtnSkorStewardPascaAnestesi.setGlassColor(new java.awt.Color(255, 255, 255));
+        BtnSkorStewardPascaAnestesi.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        BtnSkorStewardPascaAnestesi.setMargin(new java.awt.Insets(1, 1, 1, 1));
+        BtnSkorStewardPascaAnestesi.setName("BtnSkorStewardPascaAnestesi"); // NOI18N
+        BtnSkorStewardPascaAnestesi.setPreferredSize(new java.awt.Dimension(190, 23));
+        BtnSkorStewardPascaAnestesi.setRoundRect(false);
+        BtnSkorStewardPascaAnestesi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnSkorStewardPascaAnestesiActionPerformed(evt);
+            }
+        });
+        FormMenu.add(BtnSkorStewardPascaAnestesi);
+
+        BtnSkorBromagePascaAnestesi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
+        BtnSkorBromagePascaAnestesi.setText("Skor Bromage Pasca Anestesi");
+        BtnSkorBromagePascaAnestesi.setFocusPainted(false);
+        BtnSkorBromagePascaAnestesi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        BtnSkorBromagePascaAnestesi.setGlassColor(new java.awt.Color(255, 255, 255));
+        BtnSkorBromagePascaAnestesi.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        BtnSkorBromagePascaAnestesi.setMargin(new java.awt.Insets(1, 1, 1, 1));
+        BtnSkorBromagePascaAnestesi.setName("BtnSkorBromagePascaAnestesi"); // NOI18N
+        BtnSkorBromagePascaAnestesi.setPreferredSize(new java.awt.Dimension(190, 23));
+        BtnSkorBromagePascaAnestesi.setRoundRect(false);
+        BtnSkorBromagePascaAnestesi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnSkorBromagePascaAnestesiActionPerformed(evt);
+            }
+        });
+        FormMenu.add(BtnSkorBromagePascaAnestesi);
+
+        BtnChecklistPreOperasi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
+        BtnChecklistPreOperasi.setText("Check List Pre Operasi");
+        BtnChecklistPreOperasi.setFocusPainted(false);
+        BtnChecklistPreOperasi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        BtnChecklistPreOperasi.setGlassColor(new java.awt.Color(255, 255, 255));
+        BtnChecklistPreOperasi.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        BtnChecklistPreOperasi.setMargin(new java.awt.Insets(1, 1, 1, 1));
+        BtnChecklistPreOperasi.setName("BtnChecklistPreOperasi"); // NOI18N
+        BtnChecklistPreOperasi.setPreferredSize(new java.awt.Dimension(190, 23));
+        BtnChecklistPreOperasi.setRoundRect(false);
+        BtnChecklistPreOperasi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnChecklistPreOperasiActionPerformed(evt);
+            }
+        });
+        FormMenu.add(BtnChecklistPreOperasi);
 
         BtnTimeOutSebelumInsisi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
         BtnTimeOutSebelumInsisi.setText("Time-Out Sebelum Insisi");
@@ -1058,40 +1177,6 @@ public class DlgBookingOperasi extends javax.swing.JDialog {
         });
         FormMenu.add(BtnPreOperasi);
 
-        BtnCatatanAnastesiSedasi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
-        BtnCatatanAnastesiSedasi.setText("Catatan Anestesi-Sedasi");
-        BtnCatatanAnastesiSedasi.setFocusPainted(false);
-        BtnCatatanAnastesiSedasi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        BtnCatatanAnastesiSedasi.setGlassColor(new java.awt.Color(255, 255, 255));
-        BtnCatatanAnastesiSedasi.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        BtnCatatanAnastesiSedasi.setMargin(new java.awt.Insets(1, 1, 1, 1));
-        BtnCatatanAnastesiSedasi.setName("BtnCatatanAnastesiSedasi"); // NOI18N
-        BtnCatatanAnastesiSedasi.setPreferredSize(new java.awt.Dimension(190, 23));
-        BtnCatatanAnastesiSedasi.setRoundRect(false);
-        BtnCatatanAnastesiSedasi.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnCatatanAnastesiSedasiActionPerformed(evt);
-            }
-        });
-        FormMenu.add(BtnCatatanAnastesiSedasi);
-
-        BtnPreAnastesi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
-        BtnPreAnastesi.setText("Penilaian Pre Anestesi");
-        BtnPreAnastesi.setFocusPainted(false);
-        BtnPreAnastesi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        BtnPreAnastesi.setGlassColor(new java.awt.Color(255, 255, 255));
-        BtnPreAnastesi.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        BtnPreAnastesi.setMargin(new java.awt.Insets(1, 1, 1, 1));
-        BtnPreAnastesi.setName("BtnPreAnastesi"); // NOI18N
-        BtnPreAnastesi.setPreferredSize(new java.awt.Dimension(190, 23));
-        BtnPreAnastesi.setRoundRect(false);
-        BtnPreAnastesi.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnPreAnastesiActionPerformed(evt);
-            }
-        });
-        FormMenu.add(BtnPreAnastesi);
-
         BtnTagihanOperasi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
         BtnTagihanOperasi.setText("Tagihan Operasi/VK");
         BtnTagihanOperasi.setFocusPainted(false);
@@ -1143,57 +1228,6 @@ public class DlgBookingOperasi extends javax.swing.JDialog {
         });
         FormMenu.add(BtnTransferAntarRuang);
 
-        BtnSkorAldrettePascaAnestesi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
-        BtnSkorAldrettePascaAnestesi.setText("Skor Aldrette Pasca Anestesi");
-        BtnSkorAldrettePascaAnestesi.setFocusPainted(false);
-        BtnSkorAldrettePascaAnestesi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        BtnSkorAldrettePascaAnestesi.setGlassColor(new java.awt.Color(255, 255, 255));
-        BtnSkorAldrettePascaAnestesi.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        BtnSkorAldrettePascaAnestesi.setMargin(new java.awt.Insets(1, 1, 1, 1));
-        BtnSkorAldrettePascaAnestesi.setName("BtnSkorAldrettePascaAnestesi"); // NOI18N
-        BtnSkorAldrettePascaAnestesi.setPreferredSize(new java.awt.Dimension(190, 23));
-        BtnSkorAldrettePascaAnestesi.setRoundRect(false);
-        BtnSkorAldrettePascaAnestesi.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnSkorAldrettePascaAnestesiActionPerformed(evt);
-            }
-        });
-        FormMenu.add(BtnSkorAldrettePascaAnestesi);
-
-        BtnSkorStewardPascaAnestesi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
-        BtnSkorStewardPascaAnestesi.setText("Skor Steward Pasca Anestesi");
-        BtnSkorStewardPascaAnestesi.setFocusPainted(false);
-        BtnSkorStewardPascaAnestesi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        BtnSkorStewardPascaAnestesi.setGlassColor(new java.awt.Color(255, 255, 255));
-        BtnSkorStewardPascaAnestesi.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        BtnSkorStewardPascaAnestesi.setMargin(new java.awt.Insets(1, 1, 1, 1));
-        BtnSkorStewardPascaAnestesi.setName("BtnSkorStewardPascaAnestesi"); // NOI18N
-        BtnSkorStewardPascaAnestesi.setPreferredSize(new java.awt.Dimension(190, 23));
-        BtnSkorStewardPascaAnestesi.setRoundRect(false);
-        BtnSkorStewardPascaAnestesi.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnSkorStewardPascaAnestesiActionPerformed(evt);
-            }
-        });
-        FormMenu.add(BtnSkorStewardPascaAnestesi);
-
-        BtnSkorBromagePascaAnestesi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
-        BtnSkorBromagePascaAnestesi.setText("Skor Bromage Pasca Anestesi");
-        BtnSkorBromagePascaAnestesi.setFocusPainted(false);
-        BtnSkorBromagePascaAnestesi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        BtnSkorBromagePascaAnestesi.setGlassColor(new java.awt.Color(255, 255, 255));
-        BtnSkorBromagePascaAnestesi.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        BtnSkorBromagePascaAnestesi.setMargin(new java.awt.Insets(1, 1, 1, 1));
-        BtnSkorBromagePascaAnestesi.setName("BtnSkorBromagePascaAnestesi"); // NOI18N
-        BtnSkorBromagePascaAnestesi.setPreferredSize(new java.awt.Dimension(190, 23));
-        BtnSkorBromagePascaAnestesi.setRoundRect(false);
-        BtnSkorBromagePascaAnestesi.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnSkorBromagePascaAnestesiActionPerformed(evt);
-            }
-        });
-        FormMenu.add(BtnSkorBromagePascaAnestesi);
-
         BtnPengkajianPaskaOperasi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
         BtnPengkajianPaskaOperasi.setText("Pengkajian Paska Operasi");
         BtnPengkajianPaskaOperasi.setFocusPainted(false);
@@ -1210,40 +1244,6 @@ public class DlgBookingOperasi extends javax.swing.JDialog {
             }
         });
         FormMenu.add(BtnPengkajianPaskaOperasi);
-
-        BtnMonitoringAnes.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
-        BtnMonitoringAnes.setText("Monitoring Intra Anestesi");
-        BtnMonitoringAnes.setFocusPainted(false);
-        BtnMonitoringAnes.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        BtnMonitoringAnes.setGlassColor(new java.awt.Color(255, 255, 255));
-        BtnMonitoringAnes.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        BtnMonitoringAnes.setMargin(new java.awt.Insets(1, 1, 1, 1));
-        BtnMonitoringAnes.setName("BtnMonitoringAnes"); // NOI18N
-        BtnMonitoringAnes.setPreferredSize(new java.awt.Dimension(190, 23));
-        BtnMonitoringAnes.setRoundRect(false);
-        BtnMonitoringAnes.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnMonitoringAnesActionPerformed(evt);
-            }
-        });
-        FormMenu.add(BtnMonitoringAnes);
-
-        BtnMonitoringPascaAnes.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
-        BtnMonitoringPascaAnes.setText("Monitoring Pasca Anestesi");
-        BtnMonitoringPascaAnes.setFocusPainted(false);
-        BtnMonitoringPascaAnes.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        BtnMonitoringPascaAnes.setGlassColor(new java.awt.Color(255, 255, 255));
-        BtnMonitoringPascaAnes.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        BtnMonitoringPascaAnes.setMargin(new java.awt.Insets(1, 1, 1, 1));
-        BtnMonitoringPascaAnes.setName("BtnMonitoringPascaAnes"); // NOI18N
-        BtnMonitoringPascaAnes.setPreferredSize(new java.awt.Dimension(190, 23));
-        BtnMonitoringPascaAnes.setRoundRect(false);
-        BtnMonitoringPascaAnes.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnMonitoringPascaAnesActionPerformed(evt);
-            }
-        });
-        FormMenu.add(BtnMonitoringPascaAnes);
 
         BtnCatatanObservasiRuangOperasi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
         BtnCatatanObservasiRuangOperasi.setText("Observasi Ruang Operasi");

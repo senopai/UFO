@@ -97,7 +97,8 @@ public class frmUtana extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        jTextField2.setText(EnkripsiAES.encrypt(jTextField1.getText()));
+        //jTextField2.setText(EnkripsiAES.encrypt(jTextField1.getText())); enkrip
+        jTextField2.setText(EnkripsiAES.decrypt(jTextField1.getText().trim())); //dekrip
     }//GEN-LAST:event_jButton1ActionPerformed
 
     /**

@@ -1174,12 +1174,16 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(akses.getform().equals("DlgRawatJalan")){
-                    if(soap.getTable().getSelectedRow()!= -1){
-                        TKeluhan.setText(soap.getTable().getValueAt(soap.getTable().getSelectedRow(),1).toString());
-                        TPemeriksaan.setText(soap.getTable().getValueAt(soap.getTable().getSelectedRow(),2).toString());
-                        TPenilaian.setText(soap.getTable().getValueAt(soap.getTable().getSelectedRow(),3).toString());
-                        TInstruksi.setText(soap.getTable().getValueAt(soap.getTable().getSelectedRow(),4).toString());
-                    }  
+                    javax.swing.JTable tabel=soap.getTable();
+                    int baris=tabel.getSelectedRow();
+                    if(baris!=-1){
+                        TKeluhan.setText(ambilTemplate(tabel,baris,"Subjektif"));
+                        TPemeriksaan.setText(ambilTemplate(tabel,baris,"Objektif"));
+                        TPenilaian.setText(ambilTemplate(tabel,baris,"Asesmen"));
+                        TindakLanjut.setText(ambilTemplate(tabel,baris,"Planning"));
+                        TInstruksi.setText(ambilTemplate(tabel,baris,"Instruksi"));
+                        TEvaluasi.setText(ambilTemplate(tabel,baris,"Evaluasi"));
+                    }
                     TindakLanjut.requestFocus();
                 }
             }
@@ -10906,6 +10910,11 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             JOptionPane.showMessageDialog(null,"Template SOAP Sukses di Simpan");
 
         }
+    }
+    
+    private String ambilTemplate(javax.swing.JTable tabel,int baris,String namaKolom){
+        Object nilai=tabel.getValueAt(baris,tabel.getColumn(namaKolom).getModelIndex());
+        return nilai==null?"":nilai.toString();
     }
     
     private void BtnBukaTemplateSoapActionPerformed(java.awt.event.ActionEvent evt) {                                                    

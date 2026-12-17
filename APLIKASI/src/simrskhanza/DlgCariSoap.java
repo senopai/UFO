@@ -11,8 +11,6 @@
 
 package simrskhanza;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable;
 import fungsi.batasInput;
 import fungsi.koneksiDB;
@@ -22,9 +20,6 @@ import fungsi.sekuel;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
-import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -43,16 +38,7 @@ public final class DlgCariSoap extends javax.swing.JDialog {
     private final DefaultTableModel tabMode;
     private validasi Valid=new validasi();
     private Connection koneksi=koneksiDB.condb();
-    private PreparedStatement ps;
-    private ResultSet rs;
-    private File file;
-    private FileWriter fileWriter;
     private sekuel Sequel=new sekuel();
-    private String iyem;
-    private ObjectMapper mapper = new ObjectMapper();
-    private JsonNode root;
-    private JsonNode response;
-    private FileReader myObj;
     /** Creates new form DlgPenyakit
      * @param parent
      * @param modal */
@@ -96,23 +82,11 @@ public final class DlgCariSoap extends javax.swing.JDialog {
         if(koneksiDB.CARICEPAT().equals("aktif")){
             TCari.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
                 @Override
-                public void insertUpdate(DocumentEvent e) {
-                    if(TCari.getText().length()>2){
-                        tampil2();
-                    }
-                }
+            public void insertUpdate(DocumentEvent e) { tampil2(); }
                 @Override
-                public void removeUpdate(DocumentEvent e) {
-                    if(TCari.getText().length()>2){
-                        tampil2();
-                    }
-                }
+            public void removeUpdate(DocumentEvent e) { tampil2(); }
                 @Override
-                public void changedUpdate(DocumentEvent e) {
-                    if(TCari.getText().length()>2){
-                        tampil2();
-                    }
-                }
+            public void changedUpdate(DocumentEvent e) { tampil2(); }
             });
         }
     }
@@ -345,9 +319,13 @@ public final class DlgCariSoap extends javax.swing.JDialog {
     }//GEN-LAST:event_formWindowOpened
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
-            Sequel.meghapus("template_soap","id",tbKamar.getValueAt(tbKamar.getSelectedRow(),0).toString());
+        if(tbKamar.getSelectedRow()==-1){
+            JOptionPane.showMessageDialog(this,"Pilih dulu template yang mau dihapus");
+        }else if(JOptionPane.showConfirmDialog(this,"Hapus template ini?","Konfirmasi",
+                JOptionPane.YES_NO_OPTION)==JOptionPane.YES_OPTION){
+        Sequel.meghapus("template_soap","id",tbKamar.getValueAt(tbKamar.getSelectedRow(),0).toString());
             BtnAllActionPerformed(null);
-            
+        }
     }//GEN-LAST:event_BtnHapusActionPerformed
 
     private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnHapusKeyPressed
@@ -390,41 +368,30 @@ public final class DlgCariSoap extends javax.swing.JDialog {
     // End of variables declaration//GEN-END:variables
 
     private void tampil() {
-        Valid.tabelKosong(tabMode);
-        try {
-            file=new File("./cache/templatesoap.iyem");
-            file.createNewFile();
-            fileWriter = new FileWriter(file);
-            iyem="";
-            ps=koneksi.prepareStatement("select * from template_soap ");
-            try{           
-                rs=ps.executeQuery();
-                while(rs.next()){
-                    tabMode.addRow(new Object[]{rs.getString(1),rs.getString(2),rs.getString(3),rs.getString(4),rs.getString(5),rs.getString(6),rs.getString(7)});
-                    iyem=iyem+"{\"ID\":\""+rs.getString(1)+"\",\"Subjektif\":\""+rs.getString(2).replaceAll("\"","")+"\",\"Objektif\":\""+rs.getString(3).replaceAll("\"","")+"\",\"Asesmen\":\""+rs.getString(4).replaceAll("\"","")+"\",\"Planning\":\""+rs.getString(5).replaceAll("\"","")+"\",\"Instruksi\":\""+rs.getString(6).replaceAll("\"","")+"\",\"Evaluasi\":\""+rs.getString(7).replaceAll("\"","")+"\"},";
-                }
-            }catch(Exception e){
-                System.out.println("Notifikasi : "+e);
-            }finally{
-                if(rs != null){
-                    rs.close();
-                }
-                
-                if(ps != null){
-                    ps.close();
-                }
-            }
+        muatData("");
+    }
 
-            fileWriter.write("{\"templatesoap\":["+iyem.substring(0,iyem.length()-1)+"]}");
-            fileWriter.flush();
-            fileWriter.close();
-            iyem=null;
-        } catch (Exception e) {
-            if(e.toString().contains("begin")){
-                System.out.println("Notifikasi : Data tidak ditemukan..!!");
-            }else{
-                System.out.println("Notifikasi : "+e);
+    private void muatData(String kataKunci) {
+        Valid.tabelKosong(tabMode);
+        String cari=kataKunci.toLowerCase();
+        try (PreparedStatement st=koneksi.prepareStatement("select * from template_soap");
+             ResultSet hasil=st.executeQuery()) {
+            while(hasil.next()){
+                String[] data=new String[7];
+                boolean cocok=cari.isEmpty();
+                for(int i=0;i<7;i++){
+                    data[i]=hasil.getString(i+1)==null?"":hasil.getString(i+1);
+                    // kolom 0 adalah ID, tidak ikut dicari
+                    if(i>0 && data[i].toLowerCase().contains(cari)){
+                        cocok=true;
+                    }
+                }
+                if(cocok){
+                    tabMode.addRow(data);
+                }
             }
+        } catch (Exception e) {
+            System.out.println("Notifikasi : "+e);
         }
         LCount.setText(""+tabMode.getRowCount());
     }
@@ -442,24 +409,6 @@ public final class DlgCariSoap extends javax.swing.JDialog {
     }
     
     private void tampil2() {
-        try {
-            myObj = new FileReader("./cache/templatesoap.iyem");
-            root = mapper.readTree(myObj);
-            Valid.tabelKosong(tabMode);
-            response = root.path("templatesoap");
-            if(response.isArray()){
-                for(JsonNode list:response){
-                    if(list.path("Subjektif").asText().toLowerCase().contains(TCari.getText().toLowerCase())||list.path("Objektif").asText().toLowerCase().contains(TCari.getText().toLowerCase())||list.path("Asesmen").asText().toLowerCase().contains(TCari.getText().toLowerCase())||list.path("Planning").asText().toLowerCase().contains(TCari.getText().toLowerCase())||list.path("Instruksi").asText().toLowerCase().contains(TCari.getText().toLowerCase())||list.path("Evaluasi").asText().toLowerCase().contains(TCari.getText().toLowerCase())){
-                        tabMode.addRow(new Object[]{
-                            list.path("ID").asText(),list.path("Subjektif").asText(),list.path("Objektif").asText(),list.path("Asesmen").asText(),list.path("Planning").asText(),list.path("Instruksi").asText(),list.path("Evaluasi").asText()
-                        
-                        });
-                    }
-                }
-            }
-            myObj.close();
-        } catch (Exception ex) {
-            System.out.println("Notifikasi : Data tidak ditemukan..!!");
-        }
+        muatData(TCari.getText().trim());
     }
 }

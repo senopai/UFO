@@ -255,7 +255,7 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
 
         LoadHTML = new widget.editorpane();
         jPopupMenu1 = new javax.swing.JPopupMenu();
-        MnPenilaianMedis = new widget.MenuItem();
+        MnPenilaianMedis = new javax.swing.JMenuItem();
         internalFrame1 = new widget.InternalFrame();
         panelGlass8 = new widget.panelisi();
         BtnSimpan = new widget.Button();
@@ -406,6 +406,8 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
         jLabel167 = new widget.Label();
         TeknikRegionalHasil = new widget.TextBox();
         jLabel48 = new widget.Label();
+        BtnBukaTemplate = new widget.Button();
+        BtnSimpanTemplate = new widget.Button();
         internalFrame3 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
@@ -587,7 +589,6 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
         internalFrame1.add(panelGlass8, java.awt.BorderLayout.PAGE_END);
 
         TabRawat.setBackground(new java.awt.Color(254, 255, 254));
-        TabRawat.setForeground(new java.awt.Color(50, 50, 50));
         TabRawat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabRawat.setName("TabRawat"); // NOI18N
         TabRawat.setPreferredSize(new java.awt.Dimension(457, 480));
@@ -603,7 +604,7 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
         FormInput.setBackground(new java.awt.Color(255, 255, 255));
         FormInput.setBorder(null);
         FormInput.setName("FormInput"); // NOI18N
-        FormInput.setPreferredSize(new java.awt.Dimension(750, 1023));
+        FormInput.setPreferredSize(new java.awt.Dimension(910, 1023));
         FormInput.setLayout(null);
 
         TNoRw.setHighlighter(null);
@@ -705,10 +706,9 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
         label11.setBounds(538, 40, 52, 23);
 
         TglAsuhan.setForeground(new java.awt.Color(50, 70, 50));
-        TglAsuhan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "06-02-2026 20:53:40" }));
+        TglAsuhan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "03-12-2026 10:40:23" }));
         TglAsuhan.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TglAsuhan.setName("TglAsuhan"); // NOI18N
-        TglAsuhan.setOpaque(false);
         TglAsuhan.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 TglAsuhanKeyPressed(evt);
@@ -1585,6 +1585,32 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
         FormInput.add(jLabel48);
         jLabel48.setBounds(74, 990, 90, 23);
 
+        BtnBukaTemplate.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/PatientFile.png"))); // NOI18N
+        BtnBukaTemplate.setText("Buka Template");
+        BtnBukaTemplate.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        BtnBukaTemplate.setName("BtnBukaTemplate"); // NOI18N
+        BtnBukaTemplate.setPreferredSize(new java.awt.Dimension(130, 30));
+        BtnBukaTemplate.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnBukaTemplateActionPerformed(evt);
+            }
+        });
+        FormInput.add(BtnBukaTemplate);
+        BtnBukaTemplate.setBounds(750, 110, 170, 30);
+
+        BtnSimpanTemplate.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/peminjaman.png"))); // NOI18N
+        BtnSimpanTemplate.setText("Simpan Template");
+        BtnSimpanTemplate.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        BtnSimpanTemplate.setName("BtnSimpanTemplate"); // NOI18N
+        BtnSimpanTemplate.setPreferredSize(new java.awt.Dimension(140, 30));
+        BtnSimpanTemplate.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnSimpanTemplateActionPerformed(evt);
+            }
+        });
+        FormInput.add(BtnSimpanTemplate);
+        BtnSimpanTemplate.setBounds(750, 70, 170, 30);
+
         scrollInput.setViewportView(FormInput);
 
         internalFrame2.add(scrollInput, java.awt.BorderLayout.CENTER);
@@ -1626,10 +1652,9 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "06-02-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "03-12-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
-        DTPCari1.setOpaque(false);
         DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(DTPCari1);
 
@@ -1640,10 +1665,9 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "06-02-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "03-12-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
-        DTPCari2.setOpaque(false);
         DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(DTPCari2);
 
@@ -1707,6 +1731,61 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
             Valid.pindah(evt,TCari,BtnDokter);
         }
 }//GEN-LAST:event_TNoRwKeyPressed
+
+    // Isi template mengikuti field yang diminta; identitas pasien, dokter dan tanggal tidak ikut
+    private java.util.Map<String,javax.swing.JComponent> isianTemplate(){
+        java.util.Map<String,javax.swing.JComponent> isian=new java.util.LinkedHashMap<>();
+        isian.put("TD",TD);
+        isian.put("Nadi",Nadi);
+        isian.put("RR",RR);
+        isian.put("Suhu",Suhu);
+        isian.put("EKG",EKG);
+        isian.put("Lainlain",Lainlain);
+        isian.put("Asesmen",Asesmen);
+        isian.put("Perencanaan",Perencanaan);
+        isian.put("InfusPerifier",InfusPerifier);
+        isian.put("CVC",CVC);
+        isian.put("PosisiInfus",PosisiInfus);
+        isian.put("Premedikasi",Premedikasi);
+        isian.put("KeteranganPremedikasi",KeteranganPremedikasi);
+        isian.put("InfusInduksi",InfusInduksi);
+        isian.put("KeteranganInfusInduksi",KeteranganInfusInduksi);
+        isian.put("FaceMaskNo",FaceMaskNo);
+        isian.put("NasopharingNo",NasopharingNo);
+        isian.put("ETTNo",ETTNo);
+        isian.put("ETTJenis",ETTJenis);
+        isian.put("ETTFiksasi",ETTFiksasi);
+        isian.put("LMANo",LMANo);
+        isian.put("LMAJenis",LMAJenis);
+        isian.put("Tracheostomi",Tracheostomi);
+        isian.put("BronchoscopiFiberoptik",BronchoscopiFiberoptik);
+        isian.put("Glidescopi",Glidescopi);
+        isian.put("TatalaksanaLainlain",TatalaksanaLainlain);
+        isian.put("IntubasiSesudahTidur",IntubasiSesudahTidur);
+        isian.put("IntubasiOral",IntubasiOral);
+        isian.put("IntubasiTracheostomi",IntubasiTracheostomi);
+        isian.put("KeteranganIntubasi",KeteranganIntubasi);
+        isian.put("IntubasiSulitVentilasi",IntubasiSulitVentilasi);
+        isian.put("IntubasiSulitIntubasi",IntubasiSulitIntubasi);
+        isian.put("Ventilasi",Ventilasi);
+        isian.put("TeknikRegionalJenis",TeknikRegionalJenis);
+        isian.put("TeknikRegionalLokasi",TeknikRegionalLokasi);
+        isian.put("TeknikRegionalJenisJarum",TeknikRegionalJenisJarum);
+        isian.put("TeknikRegionalKateter",TeknikRegionalKateter);
+        isian.put("TeknikRegionalKateterFiksasi",TeknikRegionalKateterFiksasi);
+        isian.put("TeknikRegionalObatobatan",TeknikRegionalObatobatan);
+        isian.put("TeknikRegionalKomplikasi",TeknikRegionalKomplikasi);
+        isian.put("TeknikRegionalHasil",TeknikRegionalHasil);
+        return isian;
+    }
+
+    private void BtnSimpanTemplateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanTemplateActionPerformed
+        DlgCariTemplatePreInduksi.simpan(this,isianTemplate());
+    }//GEN-LAST:event_BtnSimpanTemplateActionPerformed
+
+    private void BtnBukaTemplateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBukaTemplateActionPerformed
+        DlgCariTemplatePreInduksi.buka(this,isianTemplate());
+    }//GEN-LAST:event_BtnBukaTemplateActionPerformed
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
         if(TNoRM.getText().trim().equals("")){
@@ -2354,6 +2433,7 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
     private widget.TextBox BronchoscopiFiberoptik;
     private widget.Button BtnAll;
     private widget.Button BtnBatal;
+    private widget.Button BtnBukaTemplate;
     private widget.Button BtnCari;
     private widget.Button BtnDokter;
     private widget.Button BtnEdit;
@@ -2361,6 +2441,7 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
     private widget.Button BtnKeluar;
     private widget.Button BtnPrint;
     private widget.Button BtnSimpan;
+    private widget.Button BtnSimpanTemplate;
     private widget.TextBox CVC;
     private widget.Tanggal DTPCari1;
     private widget.Tanggal DTPCari2;
@@ -2388,7 +2469,7 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
     private widget.TextBox LMANo;
     private widget.TextBox Lainlain;
     private widget.editorpane LoadHTML;
-    private widget.MenuItem MnPenilaianMedis;
+    private javax.swing.JMenuItem MnPenilaianMedis;
     private widget.TextBox Nadi;
     private widget.TextBox NasopharingNo;
     private widget.TextBox NmDokter;
@@ -2738,6 +2819,8 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
     
     public void isCek(){
         BtnSimpan.setEnabled(akses.getpenilaian_pre_induksi());
+        BtnSimpanTemplate.setEnabled(akses.getpenilaian_pre_induksi());
+        BtnBukaTemplate.setEnabled(akses.getpenilaian_pre_induksi());
         BtnHapus.setEnabled(akses.getpenilaian_pre_induksi());
         BtnEdit.setEnabled(akses.getpenilaian_pre_induksi());
         BtnEdit.setEnabled(akses.getpenilaian_pre_induksi());
