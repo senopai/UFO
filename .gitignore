@@ -3,3 +3,4 @@ dist/
 dist/
 *.jar
 node_modules/
+/APLIKASI/KhanzaPengenkripsiTeks/build/

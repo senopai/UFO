@@ -60,7 +60,8 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
 
         tabMode=new DefaultTableModel(null,new Object[]{
             "No.Rawat","No.R.M.","Nama Pasien","Umur","JK","Tgl.Lahir","Tgl.Perawatan","Jam Mulai","Jam Selesai","Nadi(x/menit)",
-            "TD(mmHg)","HR(x/menit)","RR(x/menit)","Suhu(°C)","SpO2(%)","Obat Masuk","Cairan Masuk","Catatan","NIP","Nama Petugas"
+            "Sistol(mmHg)","Diastol(mmHg)","RR(x/menit)","Suhu(°C)","SpO2(%)","Savolurane(x/menit)","Isoflurane(x/menit)","N2O(x/menit)",
+            "O2(x/menit)","Obat Masuk","Cairan Masuk","Catatan","NIP","Nama Petugas"
         }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -70,7 +71,7 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
         tbObat.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 20; i++) {
+        for (i = 0; i < 24; i++) {
             TableColumn column = tbObat.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(105);
@@ -103,14 +104,22 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
             }else if(i==14){
                 column.setPreferredWidth(55);
             }else if(i==15){
-                column.setPreferredWidth(140);
+                column.setPreferredWidth(105);
             }else if(i==16){
-                column.setPreferredWidth(140);
+                column.setPreferredWidth(100);
             }else if(i==17){
-                column.setPreferredWidth(160);
+                column.setPreferredWidth(85);
             }else if(i==18){
-                column.setPreferredWidth(90);
+                column.setPreferredWidth(75);
             }else if(i==19){
+                column.setPreferredWidth(140);
+            }else if(i==20){
+                column.setPreferredWidth(140);
+            }else if(i==21){
+                column.setPreferredWidth(160);
+            }else if(i==22){
+                column.setPreferredWidth(90);
+            }else if(i==23){
                 column.setPreferredWidth(140);
             }
         }
@@ -124,6 +133,10 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
         RR.setDocument(new batasInput((byte)5).getKata(RR));
         Suhu.setDocument(new batasInput((byte)5).getKata(Suhu));
         SPO.setDocument(new batasInput((byte)3).getKata(SPO));
+        Savolurane.setDocument(new batasInput((byte)10).getKata(Savolurane));
+        Isoflurane.setDocument(new batasInput((byte)10).getKata(Isoflurane));
+        N20.setDocument(new batasInput((byte)10).getKata(N20));
+        O2.setDocument(new batasInput((byte)10).getKata(O2));
         ObatMasuk.setDocument(new batasInput((int)200).getKata(ObatMasuk));
         CairanMasuk.setDocument(new batasInput((int)200).getKata(CairanMasuk));
         Catatan.setDocument(new batasInput((int)300).getKata(Catatan));
@@ -1073,7 +1086,7 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
             if(akses.getkode().equals("Admin Utama")){
                 hapus();
             }else{
-                if(NIP.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(),18).toString())){
+                if(NIP.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(),22).toString())){
                     //if(Sequel.cekTanggal48jam(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()+" "+tbObat.getValueAt(tbObat.getSelectedRow(),7).toString(),Sequel.ambiltanggalsekarang())==true){
                         hapus();
                     //}
@@ -1104,7 +1117,7 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
                 if(akses.getkode().equals("Admin Utama")){
                     ganti();
                 }else{
-                    if(NIP.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(),18).toString())){
+                    if(NIP.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(),22).toString())){
                         //if(Sequel.cekTanggal48jam(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()+" "+tbObat.getValueAt(tbObat.getSelectedRow(),7).toString(),Sequel.ambiltanggalsekarang())==true){
                             if(TanggalRegistrasi.getText().equals("")){
                                 TanggalRegistrasi.setText(Sequel.cariIsi("select concat(reg_periksa.tgl_registrasi,' ',reg_periksa.jam_reg) from reg_periksa where reg_periksa.no_rawat=?",TNoRw.getText()));
@@ -1162,7 +1175,9 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
                     "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,reg_periksa.umurdaftar,reg_periksa.sttsumur,"+
                     "pasien.jk,pasien.tgl_lahir,catatan_monitoring_intra_anestesi.tgl_perawatan,catatan_monitoring_intra_anestesi.jam_mulai,catatan_monitoring_intra_anestesi.jam_selesai,"+
                     "catatan_monitoring_intra_anestesi.nadi,catatan_monitoring_intra_anestesi.td,catatan_monitoring_intra_anestesi.hr,catatan_monitoring_intra_anestesi.rr,"+
-                    "catatan_monitoring_intra_anestesi.suhu,catatan_monitoring_intra_anestesi.spo2,catatan_monitoring_intra_anestesi.obat_masuk,catatan_monitoring_intra_anestesi.cairan_masuk,"+
+                    "catatan_monitoring_intra_anestesi.suhu,catatan_monitoring_intra_anestesi.spo2,"+
+                    "catatan_monitoring_intra_anestesi.savolurane,catatan_monitoring_intra_anestesi.isoflurane,catatan_monitoring_intra_anestesi.n2o,catatan_monitoring_intra_anestesi.o2,"+
+                    "catatan_monitoring_intra_anestesi.obat_masuk,catatan_monitoring_intra_anestesi.cairan_masuk,"+
                     "catatan_monitoring_intra_anestesi.catatan,catatan_monitoring_intra_anestesi.nip,petugas.nama from catatan_monitoring_intra_anestesi inner join reg_periksa on catatan_monitoring_intra_anestesi.no_rawat=reg_periksa.no_rawat "+
                     "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                     "inner join petugas on catatan_monitoring_intra_anestesi.nip=petugas.nip where "+
@@ -1172,7 +1187,9 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
                     "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,reg_periksa.umurdaftar,reg_periksa.sttsumur,"+
                     "pasien.jk,pasien.tgl_lahir,catatan_monitoring_intra_anestesi.tgl_perawatan,catatan_monitoring_intra_anestesi.jam_mulai,catatan_monitoring_intra_anestesi.jam_selesai,"+
                     "catatan_monitoring_intra_anestesi.nadi,catatan_monitoring_intra_anestesi.td,catatan_monitoring_intra_anestesi.hr,catatan_monitoring_intra_anestesi.rr,"+
-                    "catatan_monitoring_intra_anestesi.suhu,catatan_monitoring_intra_anestesi.spo2,catatan_monitoring_intra_anestesi.obat_masuk,catatan_monitoring_intra_anestesi.cairan_masuk,"+
+                    "catatan_monitoring_intra_anestesi.suhu,catatan_monitoring_intra_anestesi.spo2,"+
+                    "catatan_monitoring_intra_anestesi.savolurane,catatan_monitoring_intra_anestesi.isoflurane,catatan_monitoring_intra_anestesi.n2o,catatan_monitoring_intra_anestesi.o2,"+
+                    "catatan_monitoring_intra_anestesi.obat_masuk,catatan_monitoring_intra_anestesi.cairan_masuk,"+
                     "catatan_monitoring_intra_anestesi.catatan,catatan_monitoring_intra_anestesi.nip,petugas.nama from catatan_monitoring_intra_anestesi inner join reg_periksa on catatan_monitoring_intra_anestesi.no_rawat=reg_periksa.no_rawat "+
                     "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                     "inner join petugas on catatan_monitoring_intra_anestesi.nip=petugas.nip where "+
@@ -1300,7 +1317,9 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
                     "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,reg_periksa.umurdaftar,reg_periksa.sttsumur,reg_periksa.tgl_registrasi,reg_periksa.jam_reg,"+
                     "pasien.jk,pasien.tgl_lahir,catatan_monitoring_intra_anestesi.tgl_perawatan,catatan_monitoring_intra_anestesi.jam_mulai,catatan_monitoring_intra_anestesi.jam_selesai,"+
                     "catatan_monitoring_intra_anestesi.nadi,catatan_monitoring_intra_anestesi.td,catatan_monitoring_intra_anestesi.hr,catatan_monitoring_intra_anestesi.rr,"+
-                    "catatan_monitoring_intra_anestesi.suhu,catatan_monitoring_intra_anestesi.spo2,catatan_monitoring_intra_anestesi.obat_masuk,catatan_monitoring_intra_anestesi.cairan_masuk,"+
+                    "catatan_monitoring_intra_anestesi.suhu,catatan_monitoring_intra_anestesi.spo2,"+
+                    "catatan_monitoring_intra_anestesi.savolurane,catatan_monitoring_intra_anestesi.isoflurane,catatan_monitoring_intra_anestesi.n2o,catatan_monitoring_intra_anestesi.o2,"+
+                    "catatan_monitoring_intra_anestesi.obat_masuk,catatan_monitoring_intra_anestesi.cairan_masuk,"+
                     "catatan_monitoring_intra_anestesi.catatan,catatan_monitoring_intra_anestesi.nip,"+
                     "petugas.nama from catatan_monitoring_intra_anestesi inner join reg_periksa on catatan_monitoring_intra_anestesi.no_rawat=reg_periksa.no_rawat "+
                     "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
@@ -1330,7 +1349,7 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
     }//GEN-LAST:event_RRKeyPressed
 
     private void SPOKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SPOKeyPressed
-        Valid.pindah(evt,Suhu,ObatMasuk);
+        Valid.pindah(evt,Suhu,Savolurane);
     }//GEN-LAST:event_SPOKeyPressed
 
     private void DTPTglKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DTPTglKeyPressed
@@ -1362,7 +1381,7 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
     }//GEN-LAST:event_DetikSelesaiKeyPressed
 
     private void ObatMasukKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_ObatMasukKeyPressed
-        Valid.pindah(evt,SPO,CairanMasuk);
+        Valid.pindah(evt,O2,CairanMasuk);
     }//GEN-LAST:event_ObatMasukKeyPressed
 
     private void CairanMasukKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_CairanMasukKeyPressed
@@ -1374,19 +1393,19 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
     }//GEN-LAST:event_CatatanKeyPressed
 
     private void SavoluraneKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SavoluraneKeyPressed
-        // TODO add your handling code here:
+        Valid.pindah(evt,SPO,Isoflurane);
     }//GEN-LAST:event_SavoluraneKeyPressed
 
     private void IsofluraneKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_IsofluraneKeyPressed
-        // TODO add your handling code here:
+        Valid.pindah(evt,Savolurane,N20);
     }//GEN-LAST:event_IsofluraneKeyPressed
 
     private void N20KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_N20KeyPressed
-        // TODO add your handling code here:
+        Valid.pindah(evt,Isoflurane,O2);
     }//GEN-LAST:event_N20KeyPressed
 
     private void O2KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_O2KeyPressed
-        // TODO add your handling code here:
+        Valid.pindah(evt,N20,ObatMasuk);
     }//GEN-LAST:event_O2KeyPressed
 
     /**
@@ -1502,7 +1521,9 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
                     "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,reg_periksa.umurdaftar,reg_periksa.sttsumur,"+
                     "pasien.jk,pasien.tgl_lahir,catatan_monitoring_intra_anestesi.tgl_perawatan,catatan_monitoring_intra_anestesi.jam_mulai,catatan_monitoring_intra_anestesi.jam_selesai,"+
                     "catatan_monitoring_intra_anestesi.nadi,catatan_monitoring_intra_anestesi.td,catatan_monitoring_intra_anestesi.hr,catatan_monitoring_intra_anestesi.rr,"+
-                    "catatan_monitoring_intra_anestesi.suhu,catatan_monitoring_intra_anestesi.spo2,catatan_monitoring_intra_anestesi.obat_masuk,catatan_monitoring_intra_anestesi.cairan_masuk,"+
+                    "catatan_monitoring_intra_anestesi.suhu,catatan_monitoring_intra_anestesi.spo2,"+
+                    "catatan_monitoring_intra_anestesi.savolurane,catatan_monitoring_intra_anestesi.isoflurane,catatan_monitoring_intra_anestesi.n2o,catatan_monitoring_intra_anestesi.o2,"+
+                    "catatan_monitoring_intra_anestesi.obat_masuk,catatan_monitoring_intra_anestesi.cairan_masuk,"+
                     "catatan_monitoring_intra_anestesi.catatan,catatan_monitoring_intra_anestesi.nip,petugas.nama from catatan_monitoring_intra_anestesi inner join reg_periksa on catatan_monitoring_intra_anestesi.no_rawat=reg_periksa.no_rawat "+
                     "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                     "inner join petugas on catatan_monitoring_intra_anestesi.nip=petugas.nip where "+
@@ -1512,7 +1533,9 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
                     "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,reg_periksa.umurdaftar,reg_periksa.sttsumur,"+
                     "pasien.jk,pasien.tgl_lahir,catatan_monitoring_intra_anestesi.tgl_perawatan,catatan_monitoring_intra_anestesi.jam_mulai,catatan_monitoring_intra_anestesi.jam_selesai,"+
                     "catatan_monitoring_intra_anestesi.nadi,catatan_monitoring_intra_anestesi.td,catatan_monitoring_intra_anestesi.hr,catatan_monitoring_intra_anestesi.rr,"+
-                    "catatan_monitoring_intra_anestesi.suhu,catatan_monitoring_intra_anestesi.spo2,catatan_monitoring_intra_anestesi.obat_masuk,catatan_monitoring_intra_anestesi.cairan_masuk,"+
+                    "catatan_monitoring_intra_anestesi.suhu,catatan_monitoring_intra_anestesi.spo2,"+
+                    "catatan_monitoring_intra_anestesi.savolurane,catatan_monitoring_intra_anestesi.isoflurane,catatan_monitoring_intra_anestesi.n2o,catatan_monitoring_intra_anestesi.o2,"+
+                    "catatan_monitoring_intra_anestesi.obat_masuk,catatan_monitoring_intra_anestesi.cairan_masuk,"+
                     "catatan_monitoring_intra_anestesi.catatan,catatan_monitoring_intra_anestesi.nip,petugas.nama from catatan_monitoring_intra_anestesi inner join reg_periksa on catatan_monitoring_intra_anestesi.no_rawat=reg_periksa.no_rawat "+
                     "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                     "inner join petugas on catatan_monitoring_intra_anestesi.nip=petugas.nip where "+
@@ -1540,7 +1563,9 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
                         rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),
                         rs.getString("umurdaftar")+" "+rs.getString("sttsumur"),rs.getString("jk"),rs.getDate("tgl_lahir"),
                         rs.getString("tgl_perawatan"),rs.getString("jam_mulai"),rs.getString("jam_selesai"),rs.getString("nadi"),rs.getString("td"),
-                        rs.getString("hr"),rs.getString("rr"),rs.getString("suhu"),rs.getString("spo2"),rs.getString("obat_masuk"),
+                        rs.getString("hr"),rs.getString("rr"),rs.getString("suhu"),rs.getString("spo2"),
+                        rs.getString("savolurane"),rs.getString("isoflurane"),rs.getString("n2o"),rs.getString("o2"),
+                        rs.getString("obat_masuk"),
                         rs.getString("cairan_masuk"),rs.getString("catatan"),rs.getString("nip"),rs.getString("nama")
                     });
                 }
@@ -1567,6 +1592,10 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
         RR.setText("");
         Suhu.setText("");
         SPO.setText("");
+        Savolurane.setText("");
+        Isoflurane.setText("");
+        N20.setText("");
+        O2.setText("");
         ObatMasuk.setText("");
         CairanMasuk.setText("");
         Catatan.setText("");
@@ -1598,9 +1627,13 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
             RR.setText(tbObat.getValueAt(tbObat.getSelectedRow(),12).toString());
             Suhu.setText(tbObat.getValueAt(tbObat.getSelectedRow(),13).toString());
             SPO.setText(tbObat.getValueAt(tbObat.getSelectedRow(),14).toString());
-            ObatMasuk.setText(tbObat.getValueAt(tbObat.getSelectedRow(),15).toString());
-            CairanMasuk.setText(tbObat.getValueAt(tbObat.getSelectedRow(),16).toString());
-            Catatan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),17).toString());
+            Savolurane.setText(tbObat.getValueAt(tbObat.getSelectedRow(),15).toString());
+            Isoflurane.setText(tbObat.getValueAt(tbObat.getSelectedRow(),16).toString());
+            N20.setText(tbObat.getValueAt(tbObat.getSelectedRow(),17).toString());
+            O2.setText(tbObat.getValueAt(tbObat.getSelectedRow(),18).toString());
+            ObatMasuk.setText(tbObat.getValueAt(tbObat.getSelectedRow(),19).toString());
+            CairanMasuk.setText(tbObat.getValueAt(tbObat.getSelectedRow(),20).toString());
+            Catatan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),21).toString());
             Valid.SetTgl(DTPTgl,tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());  
         }
     }
@@ -1701,10 +1734,10 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
     }
 
     private void ganti() {
-        if(Sequel.mengedittf("catatan_monitoring_intra_anestesi","tgl_perawatan=? and jam_mulai=? and no_rawat=?","no_rawat=?,tgl_perawatan=?,jam_mulai=?,jam_selesai=?,nadi=?,td=?,hr=?,rr=?,suhu=?,spo2=?,obat_masuk=?,cairan_masuk=?,catatan=?,nip=?",17,new String[]{
+        if(Sequel.mengedittf("catatan_monitoring_intra_anestesi","tgl_perawatan=? and jam_mulai=? and no_rawat=?","no_rawat=?,tgl_perawatan=?,jam_mulai=?,jam_selesai=?,nadi=?,td=?,hr=?,rr=?,suhu=?,spo2=?,savolurane=?,isoflurane=?,n2o=?,o2=?,obat_masuk=?,cairan_masuk=?,catatan=?,nip=?",21,new String[]{
             TNoRw.getText(),Valid.SetTgl(DTPTgl.getSelectedItem()+""),JamMulai.getSelectedItem()+":"+MenitMulai.getSelectedItem()+":"+DetikMulai.getSelectedItem(),
             JamSelesai.getSelectedItem()+":"+MenitSelesai.getSelectedItem()+":"+DetikSelesai.getSelectedItem(),
-            Nadi.getText(),TD.getText(),HR.getText(),RR.getText(),Suhu.getText(),SPO.getText(),ObatMasuk.getText(),CairanMasuk.getText(),Catatan.getText(),NIP.getText(),
+            Nadi.getText(),TD.getText(),HR.getText(),RR.getText(),Suhu.getText(),SPO.getText(),Savolurane.getText(),Isoflurane.getText(),N20.getText(),O2.getText(),ObatMasuk.getText(),CairanMasuk.getText(),Catatan.getText(),NIP.getText(),
             tbObat.getValueAt(tbObat.getSelectedRow(),6).toString(),tbObat.getValueAt(tbObat.getSelectedRow(),7).toString(),tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
         })==true){
             tbObat.setValueAt(TNoRw.getText(),tbObat.getSelectedRow(),0);
@@ -1722,11 +1755,15 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
             tbObat.setValueAt(RR.getText(),tbObat.getSelectedRow(),12);
             tbObat.setValueAt(Suhu.getText(),tbObat.getSelectedRow(),13);
             tbObat.setValueAt(SPO.getText(),tbObat.getSelectedRow(),14);
-            tbObat.setValueAt(ObatMasuk.getText(),tbObat.getSelectedRow(),15);
-            tbObat.setValueAt(CairanMasuk.getText(),tbObat.getSelectedRow(),16);
-            tbObat.setValueAt(Catatan.getText(),tbObat.getSelectedRow(),17);
-            tbObat.setValueAt(NIP.getText(),tbObat.getSelectedRow(),18);
-            tbObat.setValueAt(NamaPetugas.getText(),tbObat.getSelectedRow(),19);
+            tbObat.setValueAt(Savolurane.getText(),tbObat.getSelectedRow(),15);
+            tbObat.setValueAt(Isoflurane.getText(),tbObat.getSelectedRow(),16);
+            tbObat.setValueAt(N20.getText(),tbObat.getSelectedRow(),17);
+            tbObat.setValueAt(O2.getText(),tbObat.getSelectedRow(),18);
+            tbObat.setValueAt(ObatMasuk.getText(),tbObat.getSelectedRow(),19);
+            tbObat.setValueAt(CairanMasuk.getText(),tbObat.getSelectedRow(),20);
+            tbObat.setValueAt(Catatan.getText(),tbObat.getSelectedRow(),21); 
+            tbObat.setValueAt(NIP.getText(),tbObat.getSelectedRow(),22); 
+            tbObat.setValueAt(NamaPetugas.getText(),tbObat.getSelectedRow(),23);
             emptTeks();
         }
     }
@@ -1744,20 +1781,20 @@ public final class RMDataCatatanMonitoringIntraAnestesi extends javax.swing.JDia
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("catatan_monitoring_intra_anestesi","?,?,?,?,?,?,?,?,?,?,?,?,?,?","Data",14,new String[]{
+        if(Sequel.menyimpantf("catatan_monitoring_intra_anestesi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","Data",18,new String[]{
                 TNoRw.getText(),Valid.SetTgl(DTPTgl.getSelectedItem()+""),JamMulai.getSelectedItem()+":"+MenitMulai.getSelectedItem()+":"+DetikMulai.getSelectedItem(),
                 JamSelesai.getSelectedItem()+":"+MenitSelesai.getSelectedItem()+":"+DetikSelesai.getSelectedItem(),
-                Nadi.getText(),TD.getText(),HR.getText(),RR.getText(),Suhu.getText(),SPO.getText(),ObatMasuk.getText(),CairanMasuk.getText(),Catatan.getText(),NIP.getText()
+                Nadi.getText(),TD.getText(),HR.getText(),RR.getText(),Suhu.getText(),SPO.getText(),Savolurane.getText(),Isoflurane.getText(),N20.getText(),O2.getText(),ObatMasuk.getText(),CairanMasuk.getText(),Catatan.getText(),NIP.getText()
         })==true){
             tabMode.addRow(new Object[]{
                 TNoRw.getText(),TNoRM.getText(),TPasien.getText(),Umur.getText(),JK.getText(),TglLahir.getText(),
                 Valid.SetTgl(DTPTgl.getSelectedItem()+""),JamMulai.getSelectedItem()+":"+MenitMulai.getSelectedItem()+":"+DetikMulai.getSelectedItem(),
                 JamSelesai.getSelectedItem()+":"+MenitSelesai.getSelectedItem()+":"+DetikSelesai.getSelectedItem(),
-                Nadi.getText(),TD.getText(),HR.getText(),RR.getText(),Suhu.getText(),SPO.getText(),ObatMasuk.getText(),CairanMasuk.getText(),Catatan.getText(),NIP.getText(),NamaPetugas.getText()
+                Nadi.getText(),TD.getText(),HR.getText(),RR.getText(),Suhu.getText(),SPO.getText(),Savolurane.getText(),Isoflurane.getText(),N20.getText(),O2.getText(),ObatMasuk.getText(),CairanMasuk.getText(),Catatan.getText(),NIP.getText(),NamaPetugas.getText() // [TAMBAH-GAS] 24 sel
             });
             LCount.setText(""+tabMode.getRowCount());
             emptTeks();
-        } 
+        }
     }
     
     public void setPasien(String norawat) {

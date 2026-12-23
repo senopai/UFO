@@ -250,7 +250,7 @@ public class SatuSehatBridgingTTE extends JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPopupMenu1 = new javax.swing.JPopupMenu();
+        jPopupMenu1 = new widget.PopupMenu();
         ppPilihSemua = new widget.MenuItem();
         ppHapusSemua = new widget.MenuItem();
         internalFrame1 = new widget.InternalFrame();
@@ -296,6 +296,7 @@ public class SatuSehatBridgingTTE extends JDialog {
 
         ppPilihSemua.setText("Pilih Semua");
         ppPilihSemua.setName("ppPilihSemua"); // NOI18N
+        ppPilihSemua.setPreferredSize(new java.awt.Dimension(150, 26));
         ppPilihSemua.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 ppPilihSemuaActionPerformed(evt);
@@ -305,6 +306,7 @@ public class SatuSehatBridgingTTE extends JDialog {
 
         ppHapusSemua.setText("Hapus Semua");
         ppHapusSemua.setName("ppHapusSemua"); // NOI18N
+        ppHapusSemua.setPreferredSize(new java.awt.Dimension(150, 26));
         ppHapusSemua.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 ppHapusSemuaActionPerformed(evt);
@@ -3185,7 +3187,7 @@ public class SatuSehatBridgingTTE extends JDialog {
     private widget.Label jLabel6;
     private widget.Label jLabel7;
     private javax.swing.JPanel jPanel3;
-    private javax.swing.JPopupMenu jPopupMenu1;
+    private widget.PopupMenu jPopupMenu1;
     private widget.Label labelDok;
     private widget.Label labelJmlPasien;
     private widget.panelisi panelFilter;
