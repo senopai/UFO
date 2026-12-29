@@ -258,6 +258,12 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
     private Jurnal jur=new Jurnal();
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    // Alarm pelayanan poli
+    private static final int BATAS_MENIT_LAYANAN = 10;
+    private static final Map<String,Long> mulaiLayanan = new HashMap<>();
+    private Timer alarmLayanan;
+    private widget.Button BtnHitungMundur;
+    private widget.Button BtnLaporanOperasi;
     private DlgPeresepanDokter resepobat;
     private StringBuilder htmlContent;
     public  DlgCariSoap soap=new DlgCariSoap(null,false);
@@ -269,6 +275,17 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
         initRawatJalan();
+
+        // Tombol Laporan Operasi (di bawah Riwayat Laborat)
+        BtnLaporanOperasi = new widget.Button();
+        BtnLaporanOperasi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/DoctorMale.png")));
+        BtnLaporanOperasi.setText("Laporan Operasi");
+        BtnLaporanOperasi.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        BtnLaporanOperasi.setName("BtnLaporanOperasi");
+        BtnLaporanOperasi.setPreferredSize(new java.awt.Dimension(100, 30));
+        BtnLaporanOperasi.addActionListener(evt -> BtnLaporanOperasiActionPerformed(evt));
+        panelGlass12.add(BtnLaporanOperasi);
+        BtnLaporanOperasi.setBounds(910, 220, 200, 30);
 
         this.setLocation(8,1);
         setSize(885,674);
@@ -2605,6 +2622,20 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         });
         panelGlass12.add(BtnBukaTemplateSoap);
         BtnBukaTemplateSoap.setBounds(910, 100, 200, 30);
+        
+        BtnHitungMundur = new widget.Button();
+        BtnHitungMundur.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/clock.png")));
+        BtnHitungMundur.setText("Hitung Mundur");
+        BtnHitungMundur.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        BtnHitungMundur.setName("BtnHitungMundur");
+        BtnHitungMundur.setPreferredSize(new java.awt.Dimension(100, 30));
+        BtnHitungMundur.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnHitungMundurActionPerformed(evt);
+            }
+        });
+        panelGlass12.add(BtnHitungMundur);
+        BtnHitungMundur.setBounds(910, 130, 200, 30);
         
         BtnPemeriksaanRadiologi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/XRay.png")));
         BtnPemeriksaanRadiologi.setMnemonic('S');
@@ -10949,6 +10980,18 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         }
     }
     
+    private void BtnLaporanOperasiActionPerformed(java.awt.event.ActionEvent evt) {
+        if(TNoRM.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Silahkan pilih pasien terlebih dahulu");
+        } else {
+            RMRiwayatPerawatan history = new RMRiwayatPerawatan(null, false);
+            history.setSize(this.getWidth(), this.getHeight());
+            history.setLocationRelativeTo(this);
+            history.setCekOtomatis(TNoRM.getText(), false, false, true);
+            history.setVisible(true);
+        }
+    }
+    
     private void BtnCasmixActionPerformed(java.awt.event.ActionEvent evt) {                                          
         if(TNoRM.getText().trim().equals("")){
             JOptionPane.showMessageDialog(null,"Silahkan pilih pasien terlebih dahulu");
@@ -11600,6 +11643,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         ChkInput3.setSelected(true);
         isForm4();
         TabRawatMouseClicked(null);
+        tampilkanHitungMundur();
     }
     
     private void isForm(){
@@ -15123,8 +15167,64 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         }
     }
     
+    private void BtnHitungMundurActionPerformed(java.awt.event.ActionEvent evt) {
+        String norawat=TNoRw.getText().trim();
+        if(norawat.equals("")){
+            JOptionPane.showMessageDialog(this,"Pilih pasien dulu...!!");
+            return;
+        }
+        // diklik lagi saat masih berjalan = tawarkan stop
+        if(mulaiLayanan.containsKey(norawat)){
+            if(JOptionPane.showConfirmDialog(this,"Stop hitung mundur pasien ini?","Konfirmasi",JOptionPane.YES_NO_OPTION)==JOptionPane.YES_OPTION){
+                mulaiLayanan.remove(norawat);
+                stopAlarmLayanan();
+            }
+            return;
+        }
+        mulaiLayanan.put(norawat,System.currentTimeMillis());
+        tampilkanHitungMundur();
+    }
+    
+    private void tampilkanHitungMundur(){
+        stopAlarmLayanan();
+        final String norawat=TNoRw.getText().trim();
+        if(!mulaiLayanan.containsKey(norawat)){
+            return;
+        }
+        alarmLayanan=new Timer(1000,e->{
+            long sisa=BATAS_MENIT_LAYANAN*60000L-(System.currentTimeMillis()-mulaiLayanan.getOrDefault(norawat,0L));
+            if(sisa>0){
+                long detik=(sisa+999)/1000;
+                BtnHitungMundur.setText(String.format("Sisa %02d:%02d",detik/60,detik%60));
+                return;
+            }
+            stopAlarmLayanan();
+            mulaiLayanan.remove(norawat);
+            try {
+                javax.sound.sampled.Clip clip = javax.sound.sampled.AudioSystem.getClip();
+                clip.open(javax.sound.sampled.AudioSystem.getAudioInputStream(new java.io.File("./suara/alarm.wav")));
+                clip.loop(2); // total bunyi 3 kali
+            } catch (Exception ex) {
+                java.awt.Toolkit.getDefaultToolkit().beep();
+            }
+            JOptionPane.showMessageDialog(this,"Pasien "+Sequel.cariIsi("select pasien.nm_pasien from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis where reg_periksa.no_rawat=?",norawat)+
+                    " sudah "+BATAS_MENIT_LAYANAN+" menit dilayani.","Pengingat Pelayanan Poli",JOptionPane.WARNING_MESSAGE);
+        });
+        alarmLayanan.setInitialDelay(0);
+        alarmLayanan.start();
+    }
+    
+    private void stopAlarmLayanan(){
+        if(alarmLayanan!=null){
+            alarmLayanan.stop();
+            alarmLayanan=null;
+        }
+        BtnHitungMundur.setText("Hitung Mundur");
+    }
+    
     @Override
     public void dispose() {
+        stopAlarmLayanan();
         executor.shutdownNow();
         super.dispose();
     }

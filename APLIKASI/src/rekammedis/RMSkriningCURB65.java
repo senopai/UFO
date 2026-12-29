@@ -180,7 +180,7 @@ public final class RMSkriningCURB65 extends javax.swing.JDialog {
     private void initComponents() {
 
         jPopupMenu1 = new javax.swing.JPopupMenu();
-        MnSkriningInstrumenCURB65 = new widget.MenuItem();
+        MnSkriningInstrumenCURB65 = new javax.swing.JMenuItem();
         buttonGroup1 = new javax.swing.ButtonGroup();
         LoadHTML = new widget.editorpane();
         Jk = new widget.TextBox();
@@ -466,7 +466,6 @@ public final class RMSkriningCURB65 extends javax.swing.JDialog {
         DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "07-02-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
-        DTPCari1.setOpaque(false);
         DTPCari1.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass9.add(DTPCari1);
 
@@ -480,7 +479,6 @@ public final class RMSkriningCURB65 extends javax.swing.JDialog {
         DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "07-02-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
-        DTPCari2.setOpaque(false);
         DTPCari2.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass9.add(DTPCari2);
 
@@ -601,7 +599,6 @@ public final class RMSkriningCURB65 extends javax.swing.JDialog {
         Tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "07-02-2026" }));
         Tanggal.setDisplayFormat("dd-MM-yyyy");
         Tanggal.setName("Tanggal"); // NOI18N
-        Tanggal.setOpaque(false);
         Tanggal.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 TanggalKeyPressed(evt);
@@ -920,7 +917,7 @@ public final class RMSkriningCURB65 extends javax.swing.JDialog {
         jLabel110.setBounds(62, 90, 450, 23);
 
         jLabel111.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel111.setText("U (Urea) : BUN > 20 mg/dL atau Urea > 7 mmol/L ?");
+        jLabel111.setText("U (Ureum) : Ureum > 40 mg/dL ?");
         jLabel111.setName("jLabel111"); // NOI18N
         FormInput.add(jLabel111);
         jLabel111.setBounds(62, 120, 450, 23);
@@ -1340,12 +1337,20 @@ public final class RMSkriningCURB65 extends javax.swing.JDialog {
             param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
             finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
             param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),5).toString():finger)+"\n"+Tanggal.getSelectedItem()); 
+
+            String kdDokterDpjp=Sequel.cariIsi("select reg_periksa.kd_dokter from reg_periksa where reg_periksa.no_rawat=?",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
+            String namaDokterDpjp=Sequel.cariIsi("select dokter.nm_dokter from reg_periksa inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter where reg_periksa.no_rawat=?",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
+            String fingerDpjp=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",kdDokterDpjp);
+            param.put("fingerdpjp","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+namaDokterDpjp+"\nID "+(fingerDpjp.equals("")?kdDokterDpjp:fingerDpjp)+"\n"+Tanggal.getSelectedItem());
+
             Valid.MyReportqry("rptFormulirSkriningCURB65.jasper","report","::[ Formulir Skrining CURB-65 ]::",
                     "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.tgl_lahir,pasien.jk,skrining_curb65.nip,petugas.nama,skrining_curb65.tanggal,reg_periksa.umurdaftar,reg_periksa.sttsumur,"+
+                    "reg_periksa.kd_dokter,dokter.nm_dokter,"+
                     "skrining_curb65.pernyataancurb651,skrining_curb65.nilai_curb651,skrining_curb65.pernyataancurb652,skrining_curb65.nilai_curb652,skrining_curb65.pernyataancurb653,"+
                     "skrining_curb65.nilai_curb653,skrining_curb65.pernyataancurb654,skrining_curb65.nilai_curb654,skrining_curb65.pernyataancurb655,skrining_curb65.nilai_curb655,"+
                     "skrining_curb65.nilai_total_curb65,skrining_curb65.kesimpulan from skrining_curb65 inner join reg_periksa on skrining_curb65.no_rawat=reg_periksa.no_rawat "+
                     "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join petugas on skrining_curb65.nip=petugas.nip "+
+                    "inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter "+
                     "where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param);
         }
     }//GEN-LAST:event_MnSkriningInstrumenCURB65ActionPerformed
@@ -1472,7 +1477,7 @@ public final class RMSkriningCURB65 extends javax.swing.JDialog {
     private widget.Label LCount;
     private widget.editorpane LoadHTML;
     private widget.ComboBox Menit;
-    private widget.MenuItem MnSkriningInstrumenCURB65;
+    private javax.swing.JMenuItem MnSkriningInstrumenCURB65;
     private widget.TextBox NilaiCURB1;
     private widget.TextBox NilaiCURB2;
     private widget.TextBox NilaiCURB3;
@@ -1602,7 +1607,7 @@ public final class RMSkriningCURB65 extends javax.swing.JDialog {
         CURB5.setSelectedIndex(0);
         NilaiCURB5.setText("0");
         TotalNilai.setText("0");
-        Kesimpulan.setText("Risiko Rendah, Tatalaksana Rawat Jalan");
+        Kesimpulan.setText("Risiko Kematian Rendah, Pasien Dapat Berobat Jalan");
         Tanggal.setDate(new Date());
         CURB1.requestFocus();
     } 
@@ -1846,12 +1851,15 @@ public final class RMSkriningCURB65 extends javax.swing.JDialog {
             TotalNilai.setText(""+(
                     Integer.parseInt(NilaiCURB1.getText())+Integer.parseInt(NilaiCURB2.getText())+Integer.parseInt(NilaiCURB3.getText())+Integer.parseInt(NilaiCURB4.getText())+Integer.parseInt(NilaiCURB5.getText())
             ));
-            if((Integer.parseInt(TotalNilai.getText())>=0)&&(Integer.parseInt(TotalNilai.getText())<=1)){
-                Kesimpulan.setText("Risiko Rendah, Tatalaksana Rawat Jalan");
-            }else if((Integer.parseInt(TotalNilai.getText())==2)){
-                Kesimpulan.setText("Risiko Sedang, Tatalaksana Rawat Inap");
-            }else if((Integer.parseInt(TotalNilai.getText())>=3)){
-                Kesimpulan.setText("Risiko Tinggi, Tatalaksana Rawat Inap + Pertimbangkan ICU");
+            int totalCurb65 = Integer.parseInt(TotalNilai.getText());
+            if(totalCurb65>=0 && totalCurb65<=1){
+                Kesimpulan.setText("Risiko Kematian Rendah, Pasien Dapat Berobat Jalan");
+            }else if(totalCurb65==2){
+                Kesimpulan.setText("Risiko Kematian Sedang, Dapat Dipertimbangkan Untuk Dirawat");
+            }else if(totalCurb65==3){
+                Kesimpulan.setText("Risiko Kematian Tinggi, Dirawat dan Harus Ditatalaksana Sebagai Pneumonia Berat");
+            }else if(totalCurb65>=4){
+                Kesimpulan.setText("Harus Dipertimbangkan Perawatan Intensif");
             }
         } catch (Exception e) {
             Kesimpulan.setText("Gangguan Ingatan Berat");

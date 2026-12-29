@@ -67,7 +67,7 @@ public final class RMDataCatatanObservasiRanapKebidanan extends javax.swing.JDia
 
         tabMode=new DefaultTableModel(null,new Object[]{
             "No.Rawat","No.R.M.","Nama Pasien","Umur","JK","Tgl.Lahir","Tgl.Obser","Jam Obser","GCS (E,V,M)","TD(mmHg)",
-            "HR(x/menit)","RR(x/menit)","Suhu(°C)","SpO2(%)","Kontraksi/HIS","BJJ","PPV","VT","NIP","Nama Petugas"
+            "HR(x/menit)","RR(x/menit)","Suhu(°C)","SpO2(%)","Kontraksi/HIS","BJJ","PPV","VT","NIP","Nama Petugas","Ketuban"
         }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -77,7 +77,7 @@ public final class RMDataCatatanObservasiRanapKebidanan extends javax.swing.JDia
         tbObat.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 20; i++) {
+        for (i = 0; i < 21; i++) {
             TableColumn column = tbObat.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(105);
@@ -119,6 +119,8 @@ public final class RMDataCatatanObservasiRanapKebidanan extends javax.swing.JDia
                 column.setPreferredWidth(90);
             }else if(i==19){
                 column.setPreferredWidth(160);
+            }else if(i==20){
+                column.setPreferredWidth(5);
             }
         }
         tbObat.setDefaultRenderer(Object.class, new WarnaTable());
@@ -141,11 +143,11 @@ public final class RMDataCatatanObservasiRanapKebidanan extends javax.swing.JDia
         isForm();
         jam();
         
-        try {
+        /*try {
             TANGGALMUNDUR=koneksiDB.TANGGALMUNDUR();
         } catch (Exception e) {
             TANGGALMUNDUR="yes";
-        }
+        }*/
     }
 
 
@@ -159,7 +161,7 @@ public final class RMDataCatatanObservasiRanapKebidanan extends javax.swing.JDia
     private void initComponents() {
 
         jPopupMenu1 = new javax.swing.JPopupMenu();
-        MnCatatanObservasiRanapKebidanan = new widget.MenuItem();
+        MnCatatanObservasiRanapKebidanan = new javax.swing.JMenuItem();
         JK = new widget.TextBox();
         Umur = new widget.TextBox();
         TanggalRegistrasi = new widget.TextBox();
@@ -228,6 +230,8 @@ public final class RMDataCatatanObservasiRanapKebidanan extends javax.swing.JDia
         jLabel30 = new widget.Label();
         jLabel31 = new widget.Label();
         VT = new widget.TextBox();
+        jLabel32 = new widget.Label();
+        ketuban = new widget.ComboBox();
         ChkInput = new widget.CekBox();
 
         jPopupMenu1.setName("jPopupMenu1"); // NOI18N
@@ -430,10 +434,9 @@ public final class RMDataCatatanObservasiRanapKebidanan extends javax.swing.JDia
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "06-02-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "28-12-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
-        DTPCari1.setOpaque(false);
         DTPCari1.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass9.add(DTPCari1);
 
@@ -444,10 +447,9 @@ public final class RMDataCatatanObservasiRanapKebidanan extends javax.swing.JDia
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "06-02-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "28-12-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
-        DTPCari2.setOpaque(false);
         DTPCari2.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass9.add(DTPCari2);
 
@@ -540,10 +542,9 @@ public final class RMDataCatatanObservasiRanapKebidanan extends javax.swing.JDia
         TPasien.setBounds(336, 10, 285, 23);
 
         Tanggal.setForeground(new java.awt.Color(50, 70, 50));
-        Tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "06-02-2026" }));
+        Tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "28-12-2026" }));
         Tanggal.setDisplayFormat("dd-MM-yyyy");
         Tanggal.setName("Tanggal"); // NOI18N
-        Tanggal.setOpaque(false);
         Tanggal.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 TanggalKeyPressed(evt);
@@ -794,7 +795,7 @@ public final class RMDataCatatanObservasiRanapKebidanan extends javax.swing.JDia
         jLabel24.setText("BJJ :");
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
-        jLabel24.setBounds(267, 100, 40, 23);
+        jLabel24.setBounds(250, 100, 40, 23);
 
         BJJ.setFocusTraversalPolicyProvider(true);
         BJJ.setName("BJJ"); // NOI18N
@@ -804,7 +805,7 @@ public final class RMDataCatatanObservasiRanapKebidanan extends javax.swing.JDia
             }
         });
         FormInput.add(BJJ);
-        BJJ.setBounds(311, 100, 60, 23);
+        BJJ.setBounds(290, 100, 60, 23);
 
         PPV.setFocusTraversalPolicyProvider(true);
         PPV.setName("PPV"); // NOI18N
@@ -814,17 +815,17 @@ public final class RMDataCatatanObservasiRanapKebidanan extends javax.swing.JDia
             }
         });
         FormInput.add(PPV);
-        PPV.setBounds(430, 100, 100, 23);
+        PPV.setBounds(390, 100, 100, 23);
 
         jLabel30.setText("PPV :");
         jLabel30.setName("jLabel30"); // NOI18N
         FormInput.add(jLabel30);
-        jLabel30.setBounds(386, 100, 40, 23);
+        jLabel30.setBounds(350, 100, 40, 23);
 
         jLabel31.setText("VT :");
         jLabel31.setName("jLabel31"); // NOI18N
         FormInput.add(jLabel31);
-        jLabel31.setBounds(536, 100, 40, 23);
+        jLabel31.setBounds(490, 100, 40, 23);
 
         VT.setFocusTraversalPolicyProvider(true);
         VT.setName("VT"); // NOI18N
@@ -834,7 +835,22 @@ public final class RMDataCatatanObservasiRanapKebidanan extends javax.swing.JDia
             }
         });
         FormInput.add(VT);
-        VT.setBounds(580, 100, 209, 23);
+        VT.setBounds(540, 100, 110, 23);
+
+        jLabel32.setText("Ketuban :");
+        jLabel32.setName("jLabel32"); // NOI18N
+        FormInput.add(jLabel32);
+        jLabel32.setBounds(670, 100, 50, 23);
+
+        ketuban.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "+", "-" }));
+        ketuban.setName("ketuban"); // NOI18N
+        ketuban.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ketubanActionPerformed(evt);
+            }
+        });
+        FormInput.add(ketuban);
+        ketuban.setBounds(730, 100, 50, 22);
 
         PanelInput.add(FormInput, java.awt.BorderLayout.CENTER);
 
@@ -1189,7 +1205,7 @@ public final class RMDataCatatanObservasiRanapKebidanan extends javax.swing.JDia
                     "pasien.jk,pasien.tgl_lahir,catatan_observasi_ranap_kebidanan.tgl_perawatan,catatan_observasi_ranap_kebidanan.jam_rawat,catatan_observasi_ranap_kebidanan.gcs,"+
                     "catatan_observasi_ranap_kebidanan.td,catatan_observasi_ranap_kebidanan.hr,catatan_observasi_ranap_kebidanan.rr,catatan_observasi_ranap_kebidanan.suhu,catatan_observasi_ranap_kebidanan.spo2,"+
                     "catatan_observasi_ranap_kebidanan.kontraksi,catatan_observasi_ranap_kebidanan.bjj,catatan_observasi_ranap_kebidanan.ppv,catatan_observasi_ranap_kebidanan.vt,"+
-                    "catatan_observasi_ranap_kebidanan.nip,petugas.nama from catatan_observasi_ranap_kebidanan inner join reg_periksa on catatan_observasi_ranap_kebidanan.no_rawat=reg_periksa.no_rawat "+
+                    "catatan_observasi_ranap_kebidanan.nip,catatan_observasi_ranap_kebidanan.ketuban,petugas.nama,catatan_observasi_ranap_kebidanan.ketuban from catatan_observasi_ranap_kebidanan inner join reg_periksa on catatan_observasi_ranap_kebidanan.no_rawat=reg_periksa.no_rawat "+
                     "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                     "inner join petugas on catatan_observasi_ranap_kebidanan.nip=petugas.nip where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"' "+
                     "order by catatan_observasi_ranap_kebidanan.tgl_perawatan,catatan_observasi_ranap_kebidanan.jam_rawat",param);
@@ -1261,6 +1277,10 @@ public final class RMDataCatatanObservasiRanapKebidanan extends javax.swing.JDia
         }
     }//GEN-LAST:event_formWindowOpened
 
+    private void ketubanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ketubanActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ketubanActionPerformed
+
     /**
     * @param args the command line arguments
     */
@@ -1301,7 +1321,7 @@ public final class RMDataCatatanObservasiRanapKebidanan extends javax.swing.JDia
     private widget.TextBox Kontraksi;
     private widget.Label LCount;
     private widget.ComboBox Menit;
-    private widget.MenuItem MnCatatanObservasiRanapKebidanan;
+    private javax.swing.JMenuItem MnCatatanObservasiRanapKebidanan;
     private widget.TextBox NmPetugas;
     private widget.TextBox PPV;
     private javax.swing.JPanel PanelInput;
@@ -1339,6 +1359,7 @@ public final class RMDataCatatanObservasiRanapKebidanan extends javax.swing.JDia
     private widget.Label jLabel29;
     private widget.Label jLabel30;
     private widget.Label jLabel31;
+    private widget.Label jLabel32;
     private widget.Label jLabel35;
     private widget.Label jLabel4;
     private widget.Label jLabel6;
@@ -1346,6 +1367,7 @@ public final class RMDataCatatanObservasiRanapKebidanan extends javax.swing.JDia
     private widget.Label jLabel8;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPopupMenu jPopupMenu1;
+    private javax.swing.JComboBox<String> ketuban;
     private widget.panelisi panelGlass8;
     private widget.panelisi panelGlass9;
     private widget.Table tbObat;
@@ -1360,7 +1382,7 @@ public final class RMDataCatatanObservasiRanapKebidanan extends javax.swing.JDia
                     "pasien.jk,pasien.tgl_lahir,catatan_observasi_ranap_kebidanan.tgl_perawatan,catatan_observasi_ranap_kebidanan.jam_rawat,catatan_observasi_ranap_kebidanan.gcs,"+
                     "catatan_observasi_ranap_kebidanan.td,catatan_observasi_ranap_kebidanan.hr,catatan_observasi_ranap_kebidanan.rr,catatan_observasi_ranap_kebidanan.suhu,catatan_observasi_ranap_kebidanan.spo2,"+
                     "catatan_observasi_ranap_kebidanan.kontraksi,catatan_observasi_ranap_kebidanan.bjj,catatan_observasi_ranap_kebidanan.ppv,catatan_observasi_ranap_kebidanan.vt,"+
-                    "catatan_observasi_ranap_kebidanan.nip,petugas.nama from catatan_observasi_ranap_kebidanan inner join reg_periksa on catatan_observasi_ranap_kebidanan.no_rawat=reg_periksa.no_rawat "+
+                    "catatan_observasi_ranap_kebidanan.nip,petugas.nama,catatan_observasi_ranap_kebidanan.ketuban from catatan_observasi_ranap_kebidanan inner join reg_periksa on catatan_observasi_ranap_kebidanan.no_rawat=reg_periksa.no_rawat "+
                     "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                     "inner join petugas on catatan_observasi_ranap_kebidanan.nip=petugas.nip where "+
                     "catatan_observasi_ranap_kebidanan.tgl_perawatan between ? and ? order by catatan_observasi_ranap_kebidanan.tgl_perawatan,catatan_observasi_ranap_kebidanan.jam_rawat");
@@ -1370,7 +1392,7 @@ public final class RMDataCatatanObservasiRanapKebidanan extends javax.swing.JDia
                     "pasien.jk,pasien.tgl_lahir,catatan_observasi_ranap_kebidanan.tgl_perawatan,catatan_observasi_ranap_kebidanan.jam_rawat,catatan_observasi_ranap_kebidanan.gcs,"+
                     "catatan_observasi_ranap_kebidanan.td,catatan_observasi_ranap_kebidanan.hr,catatan_observasi_ranap_kebidanan.rr,catatan_observasi_ranap_kebidanan.suhu,catatan_observasi_ranap_kebidanan.spo2,"+
                     "catatan_observasi_ranap_kebidanan.kontraksi,catatan_observasi_ranap_kebidanan.bjj,catatan_observasi_ranap_kebidanan.ppv,catatan_observasi_ranap_kebidanan.vt,"+
-                    "catatan_observasi_ranap_kebidanan.nip,petugas.nama from catatan_observasi_ranap_kebidanan inner join reg_periksa on catatan_observasi_ranap_kebidanan.no_rawat=reg_periksa.no_rawat "+
+                    "catatan_observasi_ranap_kebidanan.nip,petugas.nama,catatan_observasi_ranap_kebidanan.ketuban from catatan_observasi_ranap_kebidanan inner join reg_periksa on catatan_observasi_ranap_kebidanan.no_rawat=reg_periksa.no_rawat "+
                     "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                     "inner join petugas on catatan_observasi_ranap_kebidanan.nip=petugas.nip where "+
                     "catatan_observasi_ranap_kebidanan.tgl_perawatan between ? and ? and (reg_periksa.no_rawat like ? or pasien.no_rkm_medis like ? or pasien.nm_pasien like ? or catatan_observasi_ranap_kebidanan.nip like ? or petugas.nama like ?) "+
@@ -1398,7 +1420,7 @@ public final class RMDataCatatanObservasiRanapKebidanan extends javax.swing.JDia
                         rs.getString("umurdaftar")+" "+rs.getString("sttsumur"),rs.getString("jk"),rs.getDate("tgl_lahir"),
                         rs.getString("tgl_perawatan"),rs.getString("jam_rawat"),rs.getString("gcs"),rs.getString("td"),
                         rs.getString("hr"),rs.getString("rr"),rs.getString("suhu"),rs.getString("spo2"),rs.getString("kontraksi"),
-                        rs.getString("bjj"),rs.getString("ppv"),rs.getString("vt"),rs.getString("nip"),rs.getString("nama")
+                        rs.getString("bjj"),rs.getString("ppv"),rs.getString("vt"),rs.getString("nip"),rs.getString("nama"),rs.getString("ketuban")
                     });
                 }
             } catch (Exception e) {
@@ -1428,6 +1450,7 @@ public final class RMDataCatatanObservasiRanapKebidanan extends javax.swing.JDia
         BJJ.setText("");
         PPV.setText("");
         VT.setText("");
+        ketuban.setSelectedIndex(0);
         Tanggal.setDate(new Date());
         GCS.requestFocus();
     } 
@@ -1453,6 +1476,7 @@ public final class RMDataCatatanObservasiRanapKebidanan extends javax.swing.JDia
             BJJ.setText(tbObat.getValueAt(tbObat.getSelectedRow(),15).toString());
             PPV.setText(tbObat.getValueAt(tbObat.getSelectedRow(),16).toString());
             VT.setText(tbObat.getValueAt(tbObat.getSelectedRow(),17).toString());
+            ketuban.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),20).toString());
             Valid.SetTgl(Tanggal,tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());  
         }
     }
@@ -1596,9 +1620,10 @@ public final class RMDataCatatanObservasiRanapKebidanan extends javax.swing.JDia
 
     private void ganti() {
         if(Sequel.mengedittf("catatan_observasi_ranap_kebidanan","tgl_perawatan=? and jam_rawat=? and no_rawat=?","no_rawat=?,tgl_perawatan=?,jam_rawat=?,gcs=?,td=?,"+
-            "hr=?,rr=?,suhu=?,spo2=?,kontraksi=?,bjj=?,ppv=?,vt=?,nip=?",17,new String[]{
+            "hr=?,rr=?,suhu=?,spo2=?,kontraksi=?,bjj=?,ppv=?,vt=?,nip=?,ketuban=?",18,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+""),Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),GCS.getText(),
             TD.getText(),HR.getText(),RR.getText(),Suhu.getText(),SPO.getText(),Kontraksi.getText(),BJJ.getText(),PPV.getText(),VT.getText(),KdPetugas.getText(),
+            ketuban.getSelectedItem().toString(),
             tbObat.getValueAt(tbObat.getSelectedRow(),6).toString(),tbObat.getValueAt(tbObat.getSelectedRow(),7).toString(),tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
         })==true){
             tbObat.setValueAt(TNoRw.getText(),tbObat.getSelectedRow(),0);
@@ -1621,6 +1646,7 @@ public final class RMDataCatatanObservasiRanapKebidanan extends javax.swing.JDia
             tbObat.setValueAt(VT.getText(),tbObat.getSelectedRow(),17);
             tbObat.setValueAt(KdPetugas.getText(),tbObat.getSelectedRow(),18);
             tbObat.setValueAt(NmPetugas.getText(),tbObat.getSelectedRow(),19);
+            tbObat.setValueAt(ketuban.getSelectedItem().toString(),tbObat.getSelectedRow(),20);
             emptTeks();
         }
     }
@@ -1638,9 +1664,10 @@ public final class RMDataCatatanObservasiRanapKebidanan extends javax.swing.JDia
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("catatan_observasi_ranap_kebidanan","?,?,?,?,?,?,?,?,?,?,?,?,?,?","Data",14,new String[]{
+        if(Sequel.menyimpantf("catatan_observasi_ranap_kebidanan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","Data",15,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+""),Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),GCS.getText(),
-            TD.getText(),HR.getText(),RR.getText(),Suhu.getText(),SPO.getText(),Kontraksi.getText(),BJJ.getText(),PPV.getText(),VT.getText(),KdPetugas.getText()
+            TD.getText(),HR.getText(),RR.getText(),Suhu.getText(),SPO.getText(),Kontraksi.getText(),BJJ.getText(),PPV.getText(),VT.getText(),KdPetugas.getText(),
+            ketuban.getSelectedItem().toString()
         })==true){
             tabMode.addRow(new Object[]{
                 TNoRw.getText(),TNoRM.getText(),TPasien.getText(),Umur.getText(),JK.getText(),TglLahir.getText(),

@@ -19,9 +19,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowAdapter;
-import java.util.concurrent.RejectedExecutionException;
-import javax.swing.SwingUtilities;
+import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -35,10 +33,11 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.RejectedExecutionException;
+import javax.swing.SwingUtilities;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.Timer;
-import javax.swing.WindowConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -60,7 +59,7 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
     private PreparedStatement ps;
     private ResultSet rs;
     private int i=0;    
-    private DlgCariPetugas petugas;
+    private DlgCariPetugas petugas=new DlgCariPetugas(null,false);
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private String finger="";
@@ -133,9 +132,55 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         tbObat.setDefaultRenderer(Object.class, new WarnaTable());
 
         TNoRw.setDocument(new batasInput((byte)17).getKata(TNoRw));
-        KdPetugas.setDocument(new batasInput((byte)20).getKata(KdPetugas));
-        FaktorPencegahan.setDocument(new batasInput((int)500).getKata(FaktorPencegahan));
+        NIP.setDocument(new batasInput((byte)20).getKata(NIP));
+        ParafPetugas.setDocument(new batasInput((byte)60).getKata(ParafPetugas));
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
+        
+        if(koneksiDB.CARICEPAT().equals("aktif")){
+            TCari.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
+                @Override
+                public void insertUpdate(DocumentEvent e) {
+                    if(TCari.getText().length()>2){
+                        runBackground(() ->tampil());
+                    }
+                }
+                @Override
+                public void removeUpdate(DocumentEvent e) {
+                    if(TCari.getText().length()>2){
+                        runBackground(() ->tampil());
+                    }
+                }
+                @Override
+                public void changedUpdate(DocumentEvent e) {
+                    if(TCari.getText().length()>2){
+                        runBackground(() ->tampil());
+                    }
+                }
+            });
+        }
+        
+        petugas.addWindowListener(new WindowListener() {
+            @Override
+            public void windowOpened(WindowEvent e) {}
+            @Override
+            public void windowClosing(WindowEvent e) {}
+            @Override
+            public void windowClosed(WindowEvent e) {
+                if(petugas.getTable().getSelectedRow()!= -1){                   
+                    NIP.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),0).toString());
+                    NamaPetugas.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),1).toString());
+                }  
+                NIP.requestFocus();
+            }
+            @Override
+            public void windowIconified(WindowEvent e) {}
+            @Override
+            public void windowDeiconified(WindowEvent e) {}
+            @Override
+            public void windowActivated(WindowEvent e) {}
+            @Override
+            public void windowDeactivated(WindowEvent e) {}
+        }); 
         
         ChkInput.setSelected(false);
         isForm();
@@ -173,6 +218,7 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
 
         jPopupMenu1 = new javax.swing.JPopupMenu();
         MnPenilaianTambahanBunuhDiri = new javax.swing.JMenuItem();
+        MnRiwayatBunuhDiri = new javax.swing.JMenuItem();
         JK = new widget.TextBox();
         LoadHTML = new widget.editorpane();
         internalFrame1 = new widget.InternalFrame();
@@ -212,84 +258,36 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         Detik = new widget.ComboBox();
         ChkKejadian = new widget.CekBox();
         jLabel18 = new widget.Label();
-        KdPetugas = new widget.TextBox();
-        NmPetugas = new widget.TextBox();
-        BtnPetugas = new widget.Button();
+        NIP = new widget.TextBox();
+        NamaPetugas = new widget.TextBox();
+        btnPetugas = new widget.Button();
         jLabel8 = new widget.Label();
         TglLahir = new widget.TextBox();
-        jLabel57 = new widget.Label();
-        jLabel217 = new widget.Label();
-        FaktorStatik1 = new widget.ComboBox();
-        jLabel218 = new widget.Label();
-        SkorStatik1 = new widget.TextBox();
-        jLabel220 = new widget.Label();
-        FaktorStatik2 = new widget.ComboBox();
-        jLabel222 = new widget.Label();
-        SkorStatik2 = new widget.TextBox();
-        jLabel223 = new widget.Label();
-        FaktorStatik3 = new widget.ComboBox();
-        jLabel225 = new widget.Label();
-        SkorStatik3 = new widget.TextBox();
-        jLabel226 = new widget.Label();
-        FaktorStatik4 = new widget.ComboBox();
-        jLabel228 = new widget.Label();
-        SkorStatik4 = new widget.TextBox();
-        jLabel229 = new widget.Label();
-        FaktorStatik5 = new widget.ComboBox();
-        jLabel231 = new widget.Label();
-        SkorStatik5 = new widget.TextBox();
-        jLabel232 = new widget.Label();
-        FaktorStatik6 = new widget.ComboBox();
-        jLabel234 = new widget.Label();
-        SkorStatik6 = new widget.TextBox();
-        jLabel235 = new widget.Label();
-        TotalDinamis = new widget.TextBox();
-        jLabel30 = new widget.Label();
-        scrollPane1 = new widget.ScrollPane();
-        FaktorPencegahan = new widget.TextArea();
-        jSeparator2 = new javax.swing.JSeparator();
-        jSeparator3 = new javax.swing.JSeparator();
-        jLabel236 = new widget.Label();
-        FaktorStatik7 = new widget.ComboBox();
-        jLabel238 = new widget.Label();
-        SkorStatik7 = new widget.TextBox();
-        SkorDinamis7 = new widget.TextBox();
-        jLabel239 = new widget.Label();
-        SkorDinamis6 = new widget.TextBox();
-        jLabel237 = new widget.Label();
-        jLabel233 = new widget.Label();
-        SkorDinamis5 = new widget.TextBox();
-        SkorDinamis4 = new widget.TextBox();
-        jLabel230 = new widget.Label();
-        jLabel227 = new widget.Label();
-        SkorDinamis3 = new widget.TextBox();
-        SkorDinamis2 = new widget.TextBox();
-        jLabel224 = new widget.Label();
-        SkorDinamis1 = new widget.TextBox();
-        jLabel219 = new widget.Label();
-        FaktorDinamis1 = new widget.ComboBox();
-        FaktorDinamis2 = new widget.ComboBox();
-        FaktorDinamis3 = new widget.ComboBox();
-        FaktorDinamis4 = new widget.ComboBox();
-        FaktorDinamis5 = new widget.ComboBox();
-        FaktorDinamis6 = new widget.ComboBox();
-        FaktorDinamis7 = new widget.ComboBox();
-        jLabel240 = new widget.Label();
-        jLabel241 = new widget.Label();
-        jLabel242 = new widget.Label();
-        jLabel243 = new widget.Label();
-        jLabel244 = new widget.Label();
-        jLabel221 = new widget.Label();
-        jLabel245 = new widget.Label();
-        jLabel58 = new widget.Label();
-        TotalStatik = new widget.TextBox();
-        jLabel246 = new widget.Label();
-        jSeparator4 = new javax.swing.JSeparator();
-        jLabel31 = new widget.Label();
-        SkorTotal = new widget.Label();
-        Level = new widget.Label();
-        jLabel34 = new widget.Label();
-        jLabel35 = new widget.Label();
+        lblJudulSkala = new widget.Label();
+        lblRowKomitmen = new widget.Label();
+        Komitmen = new widget.ComboBox();
+        lblRowRencana = new widget.Label();
+        Rencana = new widget.ComboBox();
+        lblRowLetalitas = new widget.Label();
+        Letalitas = new widget.ComboBox();
+        lblRowRiwayat = new widget.Label();
+        Riwayat = new widget.ComboBox();
+        lblRowIde = new widget.Label();
+        Ide = new widget.ComboBox();
+        lblRowGejala = new widget.Label();
+        Gejala = new widget.ComboBox();
+        lblRowPikiran = new widget.Label();
+        Pikiran = new widget.ComboBox();
+        lblRowValiditas = new widget.Label();
+        Validitas = new widget.ComboBox();
+        lblTotalSkorRow = new widget.Label();
+        TotalSkor = new widget.TextBox();
+        lblIntervalRow = new widget.Label();
+        LevelSkor = new widget.TextBox();
+        lblParafRow = new widget.Label();
+        ParafPetugas = new widget.TextBox();
+        lblFooter1 = new widget.Label();
+        lblFooter2 = new widget.Label();
 
         jPopupMenu1.setName("jPopupMenu1"); // NOI18N
 
@@ -307,6 +305,20 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         });
         jPopupMenu1.add(MnPenilaianTambahanBunuhDiri);
 
+        MnRiwayatBunuhDiri.setBackground(new java.awt.Color(255, 255, 254));
+        MnRiwayatBunuhDiri.setFont(new java.awt.Font("Tahoma", 0, 11));
+        MnRiwayatBunuhDiri.setForeground(new java.awt.Color(50, 50, 50));
+        MnRiwayatBunuhDiri.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png")));
+        MnRiwayatBunuhDiri.setText("Cetak Riwayat (Sesuai Filter Tanggal & Kata Kunci)");
+        MnRiwayatBunuhDiri.setName("MnRiwayatBunuhDiri");
+        MnRiwayatBunuhDiri.setPreferredSize(new java.awt.Dimension(290, 26));
+        MnRiwayatBunuhDiri.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnRiwayatBunuhDiriActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(MnRiwayatBunuhDiri);
+
         JK.setHighlighter(null);
         JK.setName("JK"); // NOI18N
 
@@ -316,11 +328,6 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
         setResizable(false);
-        addWindowListener(new java.awt.event.WindowAdapter() {
-            public void windowOpened(java.awt.event.WindowEvent evt) {
-                formWindowOpened(evt);
-            }
-        });
 
         internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Pengkajian Tambahan Bunuh Diri ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
         internalFrame1.setFont(new java.awt.Font("Tahoma", 2, 12)); // NOI18N
@@ -488,9 +495,10 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "26-10-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "13-04-2023" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
+        DTPCari1.setOpaque(false);
         DTPCari1.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass9.add(DTPCari1);
 
@@ -501,9 +509,10 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "26-10-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "13-04-2023" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
+        DTPCari2.setOpaque(false);
         DTPCari2.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass9.add(DTPCari2);
 
@@ -561,7 +570,7 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
 
         PanelInput.setName("PanelInput"); // NOI18N
         PanelInput.setOpaque(false);
-        PanelInput.setPreferredSize(new java.awt.Dimension(192, 456));
+        PanelInput.setPreferredSize(new java.awt.Dimension(720, 480));
         PanelInput.setLayout(new java.awt.BorderLayout(1, 1));
 
         ChkInput.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/143.png"))); // NOI18N
@@ -591,7 +600,7 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         FormInput.setBackground(new java.awt.Color(250, 255, 245));
         FormInput.setBorder(null);
         FormInput.setName("FormInput"); // NOI18N
-        FormInput.setPreferredSize(new java.awt.Dimension(100, 413));
+        FormInput.setPreferredSize(new java.awt.Dimension(720, 470));
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
@@ -621,9 +630,10 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         TPasien.setBounds(336, 10, 285, 23);
 
         Tanggal.setForeground(new java.awt.Color(50, 70, 50));
-        Tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "26-10-2026" }));
+        Tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "13-04-2023" }));
         Tanggal.setDisplayFormat("dd-MM-yyyy");
         Tanggal.setName("Tanggal"); // NOI18N
+        Tanggal.setOpaque(false);
         Tanggal.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 TanggalKeyPressed(evt);
@@ -693,33 +703,33 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
 
-        KdPetugas.setEditable(false);
-        KdPetugas.setHighlighter(null);
-        KdPetugas.setName("KdPetugas"); // NOI18N
-        FormInput.add(KdPetugas);
-        KdPetugas.setBounds(474, 40, 94, 23);
+        NIP.setEditable(false);
+        NIP.setHighlighter(null);
+        NIP.setName("NIP"); // NOI18N
+        FormInput.add(NIP);
+        NIP.setBounds(474, 40, 94, 23);
 
-        NmPetugas.setEditable(false);
-        NmPetugas.setName("NmPetugas"); // NOI18N
-        FormInput.add(NmPetugas);
-        NmPetugas.setBounds(570, 40, 187, 23);
+        NamaPetugas.setEditable(false);
+        NamaPetugas.setName("NamaPetugas"); // NOI18N
+        FormInput.add(NamaPetugas);
+        NamaPetugas.setBounds(570, 40, 187, 23);
 
-        BtnPetugas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnPetugas.setMnemonic('2');
-        BtnPetugas.setToolTipText("ALt+2");
-        BtnPetugas.setName("BtnPetugas"); // NOI18N
-        BtnPetugas.addActionListener(new java.awt.event.ActionListener() {
+        btnPetugas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        btnPetugas.setMnemonic('2');
+        btnPetugas.setToolTipText("ALt+2");
+        btnPetugas.setName("btnPetugas"); // NOI18N
+        btnPetugas.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnPetugasActionPerformed(evt);
+                btnPetugasActionPerformed(evt);
             }
         });
-        BtnPetugas.addKeyListener(new java.awt.event.KeyAdapter() {
+        btnPetugas.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
-                BtnPetugasKeyPressed(evt);
+                btnPetugasKeyPressed(evt);
             }
         });
-        FormInput.add(BtnPetugas);
-        BtnPetugas.setBounds(761, 40, 28, 23);
+        FormInput.add(btnPetugas);
+        btnPetugas.setBounds(761, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
         jLabel8.setName("jLabel8"); // NOI18N
@@ -731,591 +741,207 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         FormInput.add(TglLahir);
         TglLahir.setBounds(689, 10, 100, 23);
 
-        jLabel57.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel57.setText("Faktor Statik :");
-        jLabel57.setName("jLabel57"); // NOI18N
-        FormInput.add(jLabel57);
-        jLabel57.setBounds(14, 70, 80, 23);
-
-        jLabel217.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel217.setText("Tinggal Hidup Sendiri");
-        jLabel217.setName("jLabel217"); // NOI18N
-        FormInput.add(jLabel217);
-        jLabel217.setBounds(24, 90, 190, 23);
-
-        FaktorStatik1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya", "Tidak Tahu" }));
-        FaktorStatik1.setName("FaktorStatik1"); // NOI18N
-        FaktorStatik1.addItemListener(new java.awt.event.ItemListener() {
+        lblJudulSkala.setFont(new java.awt.Font("Tahoma", 1, 11));
+        lblJudulSkala.setText("RIWAYAT PENILAIAN RISIKO BUNUH DIRI & MELUKAI DIRI");
+        lblJudulSkala.setName("lblJudulSkala"); // NOI18N
+        FormInput.add(lblJudulSkala);
+        lblJudulSkala.setBounds(5, 70, 700, 18);
+        lblRowKomitmen.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblRowKomitmen.setText("Komitmen Keselamatan");
+        lblRowKomitmen.setName("lblRowKomitmen"); // NOI18N
+        FormInput.add(lblRowKomitmen);
+        lblRowKomitmen.setBounds(5, 96, 290, 23);
+        Komitmen.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Mampu membuat komitmen dengan jelas", "Mampu membuat komitmen tapi ragu-ragu", "Menolak/tidak mampu membuat komitmen (tidak mampu menilai: demensia, halusinasi, delusi, delirium, disorientasi)" }));
+        Komitmen.setName("Komitmen"); // NOI18N
+        Komitmen.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                FaktorStatik1ItemStateChanged(evt);
+                KomitmenItemStateChanged(evt);
             }
         });
-        FaktorStatik1.addKeyListener(new java.awt.event.KeyAdapter() {
+        Komitmen.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
-                FaktorStatik1KeyPressed(evt);
+                KomitmenKeyPressed(evt);
             }
         });
-        FormInput.add(FaktorStatik1);
-        FaktorStatik1.setBounds(208, 90, 105, 23);
-
-        jLabel218.setText("Skor :");
-        jLabel218.setName("jLabel218"); // NOI18N
-        FormInput.add(jLabel218);
-        jLabel218.setBounds(315, 90, 40, 23);
-
-        SkorStatik1.setEditable(false);
-        SkorStatik1.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        SkorStatik1.setText("0");
-        SkorStatik1.setFocusTraversalPolicyProvider(true);
-        SkorStatik1.setName("SkorStatik1"); // NOI18N
-        FormInput.add(SkorStatik1);
-        SkorStatik1.setBounds(359, 90, 35, 23);
-
-        jLabel220.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel220.setText("Riwayat Upaya Suicide");
-        jLabel220.setName("jLabel220"); // NOI18N
-        FormInput.add(jLabel220);
-        jLabel220.setBounds(24, 120, 190, 23);
-
-        FaktorStatik2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya", "Tidak Tahu" }));
-        FaktorStatik2.setName("FaktorStatik2"); // NOI18N
-        FaktorStatik2.addItemListener(new java.awt.event.ItemListener() {
+        FormInput.add(Komitmen);
+        Komitmen.setBounds(305, 96, 390, 23);
+        lblRowRencana.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblRowRencana.setText("Rencana Bunuh Diri");
+        lblRowRencana.setName("lblRowRencana"); // NOI18N
+        FormInput.add(lblRowRencana);
+        lblRowRencana.setBounds(5, 124, 290, 23);
+        Rencana.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak ada rencana", "Merencanakan ide bunuh diri, belum ada cara", "Merencanakan ide bunuh diri dan sudah ada metode/cara" }));
+        Rencana.setName("Rencana"); // NOI18N
+        Rencana.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                FaktorStatik2ItemStateChanged(evt);
+                RencanaItemStateChanged(evt);
             }
         });
-        FaktorStatik2.addKeyListener(new java.awt.event.KeyAdapter() {
+        Rencana.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
-                FaktorStatik2KeyPressed(evt);
+                RencanaKeyPressed(evt);
             }
         });
-        FormInput.add(FaktorStatik2);
-        FaktorStatik2.setBounds(208, 120, 105, 23);
-
-        jLabel222.setText("Skor :");
-        jLabel222.setName("jLabel222"); // NOI18N
-        FormInput.add(jLabel222);
-        jLabel222.setBounds(315, 120, 40, 23);
-
-        SkorStatik2.setEditable(false);
-        SkorStatik2.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        SkorStatik2.setText("0");
-        SkorStatik2.setFocusTraversalPolicyProvider(true);
-        SkorStatik2.setName("SkorStatik2"); // NOI18N
-        FormInput.add(SkorStatik2);
-        SkorStatik2.setBounds(359, 120, 35, 23);
-
-        jLabel223.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel223.setText("Riwayat Keluarga Suicide");
-        jLabel223.setName("jLabel223"); // NOI18N
-        FormInput.add(jLabel223);
-        jLabel223.setBounds(24, 150, 190, 23);
-
-        FaktorStatik3.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya", "Tidak Tahu" }));
-        FaktorStatik3.setName("FaktorStatik3"); // NOI18N
-        FaktorStatik3.addItemListener(new java.awt.event.ItemListener() {
+        FormInput.add(Rencana);
+        Rencana.setBounds(305, 124, 390, 23);
+        lblRowLetalitas.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblRowLetalitas.setText("Letalitas Rencana");
+        lblRowLetalitas.setName("lblRowLetalitas"); // NOI18N
+        FormInput.add(lblRowLetalitas);
+        lblRowLetalitas.setBounds(5, 152, 290, 23);
+        Letalitas.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Letalitas rendah (benturkan kepala, mencakar diri, minum deterjen)", "Letalitas sedang (overdosis obat, cairan pembersih, sayat pergelangan tangan)", "Letalitas tinggi (senapan, gantung diri, lompat dari ketinggian, bensin/insektisida)" }));
+        Letalitas.setName("Letalitas"); // NOI18N
+        Letalitas.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                FaktorStatik3ItemStateChanged(evt);
+                LetalitasItemStateChanged(evt);
             }
         });
-        FaktorStatik3.addKeyListener(new java.awt.event.KeyAdapter() {
+        Letalitas.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
-                FaktorStatik3KeyPressed(evt);
+                LetalitasKeyPressed(evt);
             }
         });
-        FormInput.add(FaktorStatik3);
-        FaktorStatik3.setBounds(208, 150, 105, 23);
-
-        jLabel225.setText("Skor :");
-        jLabel225.setName("jLabel225"); // NOI18N
-        FormInput.add(jLabel225);
-        jLabel225.setBounds(315, 150, 40, 23);
-
-        SkorStatik3.setEditable(false);
-        SkorStatik3.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        SkorStatik3.setText("0");
-        SkorStatik3.setFocusTraversalPolicyProvider(true);
-        SkorStatik3.setName("SkorStatik3"); // NOI18N
-        FormInput.add(SkorStatik3);
-        SkorStatik3.setBounds(359, 150, 35, 23);
-
-        jLabel226.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel226.setText("Adanya Diagnosa Gangguang Jiwa");
-        jLabel226.setName("jLabel226"); // NOI18N
-        FormInput.add(jLabel226);
-        jLabel226.setBounds(24, 180, 190, 23);
-
-        FaktorStatik4.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya", "Tidak Tahu" }));
-        FaktorStatik4.setName("FaktorStatik4"); // NOI18N
-        FaktorStatik4.addItemListener(new java.awt.event.ItemListener() {
+        FormInput.add(Letalitas);
+        Letalitas.setBounds(305, 152, 390, 23);
+        lblRowRiwayat.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblRowRiwayat.setText("Riwayat Percobaan Bunuh Diri");
+        lblRowRiwayat.setName("lblRowRiwayat"); // NOI18N
+        FormInput.add(lblRowRiwayat);
+        lblRowRiwayat.setBounds(5, 180, 290, 23);
+        Riwayat.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak ada riwayat percobaan", "Riwayat percobaan dengan letalitas sedang", "Riwayat percobaan dengan letalitas tinggi" }));
+        Riwayat.setName("Riwayat"); // NOI18N
+        Riwayat.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                FaktorStatik4ItemStateChanged(evt);
+                RiwayatItemStateChanged(evt);
             }
         });
-        FaktorStatik4.addKeyListener(new java.awt.event.KeyAdapter() {
+        Riwayat.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
-                FaktorStatik4KeyPressed(evt);
+                RiwayatKeyPressed(evt);
             }
         });
-        FormInput.add(FaktorStatik4);
-        FaktorStatik4.setBounds(208, 180, 105, 23);
-
-        jLabel228.setText("Skor :");
-        jLabel228.setName("jLabel228"); // NOI18N
-        FormInput.add(jLabel228);
-        jLabel228.setBounds(315, 180, 40, 23);
-
-        SkorStatik4.setEditable(false);
-        SkorStatik4.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        SkorStatik4.setText("0");
-        SkorStatik4.setFocusTraversalPolicyProvider(true);
-        SkorStatik4.setName("SkorStatik4"); // NOI18N
-        FormInput.add(SkorStatik4);
-        SkorStatik4.setBounds(359, 180, 35, 23);
-
-        jLabel229.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel229.setText("Penyakit/Disabilitas Berat");
-        jLabel229.setName("jLabel229"); // NOI18N
-        FormInput.add(jLabel229);
-        jLabel229.setBounds(24, 210, 190, 23);
-
-        FaktorStatik5.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya", "Tidak Tahu" }));
-        FaktorStatik5.setName("FaktorStatik5"); // NOI18N
-        FaktorStatik5.addItemListener(new java.awt.event.ItemListener() {
+        FormInput.add(Riwayat);
+        Riwayat.setBounds(305, 180, 390, 23);
+        lblRowIde.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblRowIde.setText("Ide Bunuh Diri");
+        lblRowIde.setName("lblRowIde"); // NOI18N
+        FormInput.add(lblRowIde);
+        lblRowIde.setBounds(5, 208, 290, 23);
+        Ide.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak ada pikiran bunuh diri", "Pikiran bunuh diri sesekali/singkat", "Pikiran bunuh diri terus menerus" }));
+        Ide.setName("Ide"); // NOI18N
+        Ide.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                FaktorStatik5ItemStateChanged(evt);
+                IdeItemStateChanged(evt);
             }
         });
-        FaktorStatik5.addKeyListener(new java.awt.event.KeyAdapter() {
+        Ide.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
-                FaktorStatik5KeyPressed(evt);
+                IdeKeyPressed(evt);
             }
         });
-        FormInput.add(FaktorStatik5);
-        FaktorStatik5.setBounds(208, 210, 105, 23);
-
-        jLabel231.setText("Skor :");
-        jLabel231.setName("jLabel231"); // NOI18N
-        FormInput.add(jLabel231);
-        jLabel231.setBounds(315, 210, 40, 23);
-
-        SkorStatik5.setEditable(false);
-        SkorStatik5.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        SkorStatik5.setText("0");
-        SkorStatik5.setFocusTraversalPolicyProvider(true);
-        SkorStatik5.setName("SkorStatik5"); // NOI18N
-        FormInput.add(SkorStatik5);
-        SkorStatik5.setBounds(359, 210, 35, 23);
-
-        jLabel232.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel232.setText("Berpisah/Duda/Cerai");
-        jLabel232.setName("jLabel232"); // NOI18N
-        FormInput.add(jLabel232);
-        jLabel232.setBounds(24, 240, 190, 23);
-
-        FaktorStatik6.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya", "Tidak Tahu" }));
-        FaktorStatik6.setName("FaktorStatik6"); // NOI18N
-        FaktorStatik6.addItemListener(new java.awt.event.ItemListener() {
+        FormInput.add(Ide);
+        Ide.setBounds(305, 208, 390, 23);
+        lblRowGejala.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblRowGejala.setText("Gejala (a-f)*");
+        lblRowGejala.setName("lblRowGejala"); // NOI18N
+        FormInput.add(lblRowGejala);
+        lblRowGejala.setBounds(5, 236, 290, 23);
+        Gejala.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Terdapat 0-2 gejala", "Terdapat 3-4 gejala", "Terdapat 5-6 gejala" }));
+        Gejala.setName("Gejala"); // NOI18N
+        Gejala.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                FaktorStatik6ItemStateChanged(evt);
+                GejalaItemStateChanged(evt);
             }
         });
-        FaktorStatik6.addKeyListener(new java.awt.event.KeyAdapter() {
+        Gejala.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
-                FaktorStatik6KeyPressed(evt);
+                GejalaKeyPressed(evt);
             }
         });
-        FormInput.add(FaktorStatik6);
-        FaktorStatik6.setBounds(208, 240, 105, 23);
-
-        jLabel234.setText("Skor :");
-        jLabel234.setName("jLabel234"); // NOI18N
-        FormInput.add(jLabel234);
-        jLabel234.setBounds(315, 240, 40, 23);
-
-        SkorStatik6.setEditable(false);
-        SkorStatik6.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        SkorStatik6.setText("0");
-        SkorStatik6.setFocusTraversalPolicyProvider(true);
-        SkorStatik6.setName("SkorStatik6"); // NOI18N
-        FormInput.add(SkorStatik6);
-        SkorStatik6.setBounds(359, 240, 35, 23);
-
-        jLabel235.setText("Jumlah Skor :");
-        jLabel235.setName("jLabel235"); // NOI18N
-        FormInput.add(jLabel235);
-        jLabel235.setBounds(675, 300, 70, 23);
-
-        TotalDinamis.setEditable(false);
-        TotalDinamis.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        TotalDinamis.setText("0");
-        TotalDinamis.setFocusTraversalPolicyProvider(true);
-        TotalDinamis.setName("TotalDinamis"); // NOI18N
-        FormInput.add(TotalDinamis);
-        TotalDinamis.setBounds(749, 300, 40, 23);
-
-        jLabel30.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel30.setText("Faktor-faktor Pencegahan :");
-        jLabel30.setName("jLabel30"); // NOI18N
-        FormInput.add(jLabel30);
-        jLabel30.setBounds(14, 330, 310, 23);
-
-        scrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        scrollPane1.setName("scrollPane1"); // NOI18N
-
-        FaktorPencegahan.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        FaktorPencegahan.setColumns(20);
-        FaktorPencegahan.setRows(5);
-        FaktorPencegahan.setName("FaktorPencegahan"); // NOI18N
-        FaktorPencegahan.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                FaktorPencegahanKeyPressed(evt);
-            }
-        });
-        scrollPane1.setViewportView(FaktorPencegahan);
-
-        FormInput.add(scrollPane1);
-        scrollPane1.setBounds(24, 350, 765, 43);
-
-        jSeparator2.setBackground(new java.awt.Color(239, 244, 234));
-        jSeparator2.setForeground(new java.awt.Color(239, 244, 234));
-        jSeparator2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
-        jSeparator2.setName("jSeparator2"); // NOI18N
-        FormInput.add(jSeparator2);
-        jSeparator2.setBounds(0, 70, 810, 1);
-
-        jSeparator3.setBackground(new java.awt.Color(239, 244, 234));
-        jSeparator3.setForeground(new java.awt.Color(239, 244, 234));
-        jSeparator3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
-        jSeparator3.setName("jSeparator3"); // NOI18N
-        FormInput.add(jSeparator3);
-        jSeparator3.setBounds(0, 330, 810, 1);
-
-        jLabel236.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel236.setText("Kehilangan Pekerjaan/Tidak Bekerja");
-        jLabel236.setName("jLabel236"); // NOI18N
-        FormInput.add(jLabel236);
-        jLabel236.setBounds(24, 270, 190, 23);
-
-        FaktorStatik7.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya", "Tidak Tahu" }));
-        FaktorStatik7.setName("FaktorStatik7"); // NOI18N
-        FaktorStatik7.addItemListener(new java.awt.event.ItemListener() {
+        FormInput.add(Gejala);
+        Gejala.setBounds(305, 236, 390, 23);
+        lblRowPikiran.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblRowPikiran.setText("Pikiran Kematian Saat Ini");
+        lblRowPikiran.setName("lblRowPikiran"); // NOI18N
+        FormInput.add(lblRowPikiran);
+        lblRowPikiran.setBounds(5, 264, 290, 23);
+        Pikiran.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Jarang", "Sering", "Terus menerus" }));
+        Pikiran.setName("Pikiran"); // NOI18N
+        Pikiran.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                FaktorStatik7ItemStateChanged(evt);
+                PikiranItemStateChanged(evt);
             }
         });
-        FaktorStatik7.addKeyListener(new java.awt.event.KeyAdapter() {
+        Pikiran.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
-                FaktorStatik7KeyPressed(evt);
+                PikiranKeyPressed(evt);
             }
         });
-        FormInput.add(FaktorStatik7);
-        FaktorStatik7.setBounds(208, 270, 105, 23);
-
-        jLabel238.setText("Skor :");
-        jLabel238.setName("jLabel238"); // NOI18N
-        FormInput.add(jLabel238);
-        jLabel238.setBounds(315, 270, 40, 23);
-
-        SkorStatik7.setEditable(false);
-        SkorStatik7.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        SkorStatik7.setText("0");
-        SkorStatik7.setFocusTraversalPolicyProvider(true);
-        SkorStatik7.setName("SkorStatik7"); // NOI18N
-        FormInput.add(SkorStatik7);
-        SkorStatik7.setBounds(359, 270, 35, 23);
-
-        SkorDinamis7.setEditable(false);
-        SkorDinamis7.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        SkorDinamis7.setText("0");
-        SkorDinamis7.setFocusTraversalPolicyProvider(true);
-        SkorDinamis7.setName("SkorDinamis7"); // NOI18N
-        FormInput.add(SkorDinamis7);
-        SkorDinamis7.setBounds(754, 270, 35, 23);
-
-        jLabel239.setText("Skor :");
-        jLabel239.setName("jLabel239"); // NOI18N
-        FormInput.add(jLabel239);
-        jLabel239.setBounds(710, 270, 40, 23);
-
-        SkorDinamis6.setEditable(false);
-        SkorDinamis6.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        SkorDinamis6.setText("0");
-        SkorDinamis6.setFocusTraversalPolicyProvider(true);
-        SkorDinamis6.setName("SkorDinamis6"); // NOI18N
-        FormInput.add(SkorDinamis6);
-        SkorDinamis6.setBounds(754, 240, 35, 23);
-
-        jLabel237.setText("Skor :");
-        jLabel237.setName("jLabel237"); // NOI18N
-        FormInput.add(jLabel237);
-        jLabel237.setBounds(710, 240, 40, 23);
-
-        jLabel233.setText("Skor :");
-        jLabel233.setName("jLabel233"); // NOI18N
-        FormInput.add(jLabel233);
-        jLabel233.setBounds(710, 210, 40, 23);
-
-        SkorDinamis5.setEditable(false);
-        SkorDinamis5.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        SkorDinamis5.setText("0");
-        SkorDinamis5.setFocusTraversalPolicyProvider(true);
-        SkorDinamis5.setName("SkorDinamis5"); // NOI18N
-        FormInput.add(SkorDinamis5);
-        SkorDinamis5.setBounds(754, 210, 35, 23);
-
-        SkorDinamis4.setEditable(false);
-        SkorDinamis4.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        SkorDinamis4.setText("0");
-        SkorDinamis4.setFocusTraversalPolicyProvider(true);
-        SkorDinamis4.setName("SkorDinamis4"); // NOI18N
-        FormInput.add(SkorDinamis4);
-        SkorDinamis4.setBounds(754, 180, 35, 23);
-
-        jLabel230.setText("Skor :");
-        jLabel230.setName("jLabel230"); // NOI18N
-        FormInput.add(jLabel230);
-        jLabel230.setBounds(710, 180, 40, 23);
-
-        jLabel227.setText("Skor :");
-        jLabel227.setName("jLabel227"); // NOI18N
-        FormInput.add(jLabel227);
-        jLabel227.setBounds(710, 150, 40, 23);
-
-        SkorDinamis3.setEditable(false);
-        SkorDinamis3.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        SkorDinamis3.setText("0");
-        SkorDinamis3.setFocusTraversalPolicyProvider(true);
-        SkorDinamis3.setName("SkorDinamis3"); // NOI18N
-        FormInput.add(SkorDinamis3);
-        SkorDinamis3.setBounds(754, 150, 35, 23);
-
-        SkorDinamis2.setEditable(false);
-        SkorDinamis2.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        SkorDinamis2.setText("0");
-        SkorDinamis2.setFocusTraversalPolicyProvider(true);
-        SkorDinamis2.setName("SkorDinamis2"); // NOI18N
-        FormInput.add(SkorDinamis2);
-        SkorDinamis2.setBounds(754, 120, 35, 23);
-
-        jLabel224.setText("Skor :");
-        jLabel224.setName("jLabel224"); // NOI18N
-        FormInput.add(jLabel224);
-        jLabel224.setBounds(710, 120, 40, 23);
-
-        SkorDinamis1.setEditable(false);
-        SkorDinamis1.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        SkorDinamis1.setText("0");
-        SkorDinamis1.setFocusTraversalPolicyProvider(true);
-        SkorDinamis1.setName("SkorDinamis1"); // NOI18N
-        FormInput.add(SkorDinamis1);
-        SkorDinamis1.setBounds(754, 90, 35, 23);
-
-        jLabel219.setText("Skor :");
-        jLabel219.setName("jLabel219"); // NOI18N
-        FormInput.add(jLabel219);
-        jLabel219.setBounds(710, 90, 40, 23);
-
-        FaktorDinamis1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya", "Tidak Tahu" }));
-        FaktorDinamis1.setName("FaktorDinamis1"); // NOI18N
-        FaktorDinamis1.addItemListener(new java.awt.event.ItemListener() {
+        FormInput.add(Pikiran);
+        Pikiran.setBounds(305, 264, 390, 23);
+        lblRowValiditas.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblRowValiditas.setText("Validitas Jawaban Pasien");
+        lblRowValiditas.setName("lblRowValiditas"); // NOI18N
+        FormInput.add(lblRowValiditas);
+        lblRowValiditas.setBounds(5, 292, 290, 23);
+        Validitas.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Jawaban pasien bisa dipercaya", "Bisa dipercaya, sedikit isyarat bunuh diri", "Tidak dapat dipercaya, ada isyarat risiko bunuh diri" }));
+        Validitas.setName("Validitas"); // NOI18N
+        Validitas.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                FaktorDinamis1ItemStateChanged(evt);
+                ValiditasItemStateChanged(evt);
             }
         });
-        FaktorDinamis1.addKeyListener(new java.awt.event.KeyAdapter() {
+        Validitas.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
-                FaktorDinamis1KeyPressed(evt);
+                ValiditasKeyPressed(evt);
             }
         });
-        FormInput.add(FaktorDinamis1);
-        FaktorDinamis1.setBounds(605, 90, 105, 23);
-
-        FaktorDinamis2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya", "Tidak Tahu" }));
-        FaktorDinamis2.setName("FaktorDinamis2"); // NOI18N
-        FaktorDinamis2.addItemListener(new java.awt.event.ItemListener() {
-            public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                FaktorDinamis2ItemStateChanged(evt);
-            }
-        });
-        FaktorDinamis2.addKeyListener(new java.awt.event.KeyAdapter() {
+        FormInput.add(Validitas);
+        Validitas.setBounds(305, 292, 390, 23);
+        lblTotalSkorRow.setFont(new java.awt.Font("Tahoma", 1, 11));
+        lblTotalSkorRow.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblTotalSkorRow.setText("Total Skor");
+        lblTotalSkorRow.setName("lblTotalSkorRow"); // NOI18N
+        FormInput.add(lblTotalSkorRow);
+        lblTotalSkorRow.setBounds(5, 320, 290, 23);
+        TotalSkor.setEditable(false);
+        TotalSkor.setText("0");
+        TotalSkor.setName("TotalSkor"); // NOI18N
+        FormInput.add(TotalSkor);
+        TotalSkor.setBounds(305, 320, 390, 23);
+        lblIntervalRow.setFont(new java.awt.Font("Tahoma", 1, 11));
+        lblIntervalRow.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblIntervalRow.setText("Interval Monitoring");
+        lblIntervalRow.setName("lblIntervalRow"); // NOI18N
+        FormInput.add(lblIntervalRow);
+        lblIntervalRow.setBounds(5, 348, 290, 23);
+        LevelSkor.setEditable(false);
+        LevelSkor.setText("Rendah (monitor tiap hari)");
+        LevelSkor.setName("LevelSkor"); // NOI18N
+        FormInput.add(LevelSkor);
+        LevelSkor.setBounds(305, 348, 390, 23);
+        lblParafRow.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblParafRow.setText("Nama dan Paraf");
+        lblParafRow.setName("lblParafRow"); // NOI18N
+        FormInput.add(lblParafRow);
+        lblParafRow.setBounds(5, 376, 290, 23);
+        ParafPetugas.setName("ParafPetugas"); // NOI18N
+        ParafPetugas.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
-                FaktorDinamis2KeyPressed(evt);
+                ParafPetugasKeyPressed(evt);
             }
         });
-        FormInput.add(FaktorDinamis2);
-        FaktorDinamis2.setBounds(605, 120, 105, 23);
-
-        FaktorDinamis3.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya", "Tidak Tahu" }));
-        FaktorDinamis3.setName("FaktorDinamis3"); // NOI18N
-        FaktorDinamis3.addItemListener(new java.awt.event.ItemListener() {
-            public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                FaktorDinamis3ItemStateChanged(evt);
-            }
-        });
-        FaktorDinamis3.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                FaktorDinamis3KeyPressed(evt);
-            }
-        });
-        FormInput.add(FaktorDinamis3);
-        FaktorDinamis3.setBounds(605, 150, 105, 23);
-
-        FaktorDinamis4.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya", "Tidak Tahu" }));
-        FaktorDinamis4.setName("FaktorDinamis4"); // NOI18N
-        FaktorDinamis4.addItemListener(new java.awt.event.ItemListener() {
-            public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                FaktorDinamis4ItemStateChanged(evt);
-            }
-        });
-        FaktorDinamis4.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                FaktorDinamis4KeyPressed(evt);
-            }
-        });
-        FormInput.add(FaktorDinamis4);
-        FaktorDinamis4.setBounds(605, 180, 105, 23);
-
-        FaktorDinamis5.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya", "Tidak Tahu" }));
-        FaktorDinamis5.setName("FaktorDinamis5"); // NOI18N
-        FaktorDinamis5.addItemListener(new java.awt.event.ItemListener() {
-            public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                FaktorDinamis5ItemStateChanged(evt);
-            }
-        });
-        FaktorDinamis5.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                FaktorDinamis5KeyPressed(evt);
-            }
-        });
-        FormInput.add(FaktorDinamis5);
-        FaktorDinamis5.setBounds(605, 210, 105, 23);
-
-        FaktorDinamis6.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya", "Tidak Tahu" }));
-        FaktorDinamis6.setName("FaktorDinamis6"); // NOI18N
-        FaktorDinamis6.addItemListener(new java.awt.event.ItemListener() {
-            public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                FaktorDinamis6ItemStateChanged(evt);
-            }
-        });
-        FaktorDinamis6.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                FaktorDinamis6KeyPressed(evt);
-            }
-        });
-        FormInput.add(FaktorDinamis6);
-        FaktorDinamis6.setBounds(605, 240, 105, 23);
-
-        FaktorDinamis7.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya", "Tidak Tahu" }));
-        FaktorDinamis7.setName("FaktorDinamis7"); // NOI18N
-        FaktorDinamis7.addItemListener(new java.awt.event.ItemListener() {
-            public void itemStateChanged(java.awt.event.ItemEvent evt) {
-                FaktorDinamis7ItemStateChanged(evt);
-            }
-        });
-        FaktorDinamis7.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                FaktorDinamis7KeyPressed(evt);
-            }
-        });
-        FormInput.add(FaktorDinamis7);
-        FaktorDinamis7.setBounds(605, 270, 105, 23);
-
-        jLabel240.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel240.setText("Penggunaan Napza");
-        jLabel240.setName("jLabel240"); // NOI18N
-        FormInput.add(jLabel240);
-        jLabel240.setBounds(415, 270, 194, 23);
-
-        jLabel241.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel241.setText("Berkurangnya/Kehilangan Kontrol Diri");
-        jLabel241.setName("jLabel241"); // NOI18N
-        FormInput.add(jLabel241);
-        jLabel241.setBounds(415, 240, 194, 23);
-
-        jLabel242.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel242.setText("Kejadian Signifikan Akhir-akhir Ini");
-        jLabel242.setName("jLabel242"); // NOI18N
-        FormInput.add(jLabel242);
-        jLabel242.setBounds(415, 210, 194, 23);
-
-        jLabel243.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel243.setText("Keputusasaan");
-        jLabel243.setName("jLabel243"); // NOI18N
-        FormInput.add(jLabel243);
-        jLabel243.setBounds(415, 180, 194, 23);
-
-        jLabel244.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel244.setText("Mengungkapkan Stress Yang Berat");
-        jLabel244.setName("jLabel244"); // NOI18N
-        FormInput.add(jLabel244);
-        jLabel244.setBounds(415, 150, 194, 23);
-
-        jLabel221.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel221.setText("Memiliki Rencana Maksud Suicide");
-        jLabel221.setName("jLabel221"); // NOI18N
-        FormInput.add(jLabel221);
-        jLabel221.setBounds(415, 120, 194, 23);
-
-        jLabel245.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel245.setText("Mengungkapkan Ide Bunuh Diri");
-        jLabel245.setName("jLabel245"); // NOI18N
-        FormInput.add(jLabel245);
-        jLabel245.setBounds(415, 90, 194, 23);
-
-        jLabel58.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel58.setText("Faktor Dinamis :");
-        jLabel58.setName("jLabel58"); // NOI18N
-        FormInput.add(jLabel58);
-        jLabel58.setBounds(405, 70, 80, 23);
-
-        TotalStatik.setEditable(false);
-        TotalStatik.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        TotalStatik.setText("0");
-        TotalStatik.setFocusTraversalPolicyProvider(true);
-        TotalStatik.setName("TotalStatik"); // NOI18N
-        FormInput.add(TotalStatik);
-        TotalStatik.setBounds(354, 300, 40, 23);
-
-        jLabel246.setText("Jumlah Skor :");
-        jLabel246.setName("jLabel246"); // NOI18N
-        FormInput.add(jLabel246);
-        jLabel246.setBounds(280, 300, 70, 23);
-
-        jSeparator4.setBackground(new java.awt.Color(239, 244, 234));
-        jSeparator4.setForeground(new java.awt.Color(239, 244, 234));
-        jSeparator4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
-        jSeparator4.setName("jSeparator4"); // NOI18N
-        FormInput.add(jSeparator4);
-        jSeparator4.setBounds(0, 400, 810, 1);
-
-        jLabel31.setText(":");
-        jLabel31.setName("jLabel31"); // NOI18N
-        FormInput.add(jLabel31);
-        jLabel31.setBounds(0, 400, 155, 23);
-
-        SkorTotal.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        SkorTotal.setText("0");
-        SkorTotal.setName("SkorTotal"); // NOI18N
-        FormInput.add(SkorTotal);
-        SkorTotal.setBounds(160, 400, 130, 23);
-
-        Level.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        Level.setText("Level");
-        Level.setName("Level"); // NOI18N
-        FormInput.add(Level);
-        Level.setBounds(350, 400, 160, 23);
-
-        jLabel34.setText("Level :");
-        jLabel34.setName("jLabel34"); // NOI18N
-        FormInput.add(jLabel34);
-        jLabel34.setBounds(285, 400, 60, 23);
-
-        jLabel35.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel35.setText("Total Skor Risiko Bunuh Diri");
-        jLabel35.setName("jLabel35"); // NOI18N
-        FormInput.add(jLabel35);
-        jLabel35.setBounds(14, 400, 150, 23);
+        FormInput.add(ParafPetugas);
+        ParafPetugas.setBounds(305, 376, 390, 23);
+        lblFooter1.setText("Keterangan Gejala: a.putus asa b.tidak berdaya c.anhedonia d.rasa bersalah/malu e.kemarahan f.impulsivitas");
+        lblFooter1.setName("lblFooter1"); // NOI18N
+        FormInput.add(lblFooter1);
+        lblFooter1.setBounds(5, 408, 700, 16);
+        lblFooter2.setFont(new java.awt.Font("Tahoma", 1, 11));
+        lblFooter2.setText("Skor Total : \u226510 = Risiko Tinggi (monitoring tiap jam)   |   4-9 = Risiko Sedang (tiap shift)   |   0-3 = Risiko Rendah (tiap hari)");
+        lblFooter2.setName("lblFooter2"); // NOI18N
+        FormInput.add(lblFooter2);
+        lblFooter2.setBounds(5, 426, 700, 16);
 
         scrollInput.setViewportView(FormInput);
 
@@ -1344,26 +970,14 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
         if(TNoRw.getText().trim().equals("")||TPasien.getText().trim().equals("")){
             Valid.textKosong(TNoRw,"pasien");
-        }else if(KdPetugas.getText().trim().equals("")||NmPetugas.getText().trim().equals("")){
-            Valid.textKosong(KdPetugas,"Petugas");
+        }else if(NIP.getText().trim().equals("")||NamaPetugas.getText().trim().equals("")){
+            Valid.textKosong(NIP,"Petugas");
         }else{
-            if(Sequel.menyimpantf("penilaian_tambahan_bunuh_diri","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","Data",36,new String[]{
-                TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),KdPetugas.getText(),
-                FaktorStatik1.getSelectedItem().toString(),SkorStatik1.getText(),FaktorStatik2.getSelectedItem().toString(),SkorStatik2.getText(),FaktorStatik3.getSelectedItem().toString(),SkorStatik3.getText(),
-                FaktorStatik4.getSelectedItem().toString(),SkorStatik4.getText(),FaktorStatik5.getSelectedItem().toString(),SkorStatik5.getText(),FaktorStatik6.getSelectedItem().toString(),SkorStatik6.getText(), 
-                FaktorStatik7.getSelectedItem().toString(),SkorStatik7.getText(),TotalStatik.getText(),FaktorDinamis1.getSelectedItem().toString(),SkorDinamis1.getText(), 
-                FaktorDinamis2.getSelectedItem().toString(),SkorDinamis2.getText(),FaktorDinamis3.getSelectedItem().toString(),SkorDinamis3.getText(),FaktorDinamis4.getSelectedItem().toString(),SkorDinamis4.getText(), 
-                FaktorDinamis5.getSelectedItem().toString(),SkorDinamis5.getText(),FaktorDinamis6.getSelectedItem().toString(),SkorDinamis6.getText(),FaktorDinamis7.getSelectedItem().toString(),SkorDinamis7.getText(), 
-                TotalDinamis.getText(),FaktorPencegahan.getText(),SkorTotal.getText(),Level.getText()
+            if(Sequel.menyimpantf("penilaian_tambahan_bunuh_diri","?,?,?,?,?,?,?,?,?,?,?,?,?,?","Data",14,new String[]{
+                TNoRw.getText(), Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(), NIP.getText(), ""+Komitmen.getSelectedIndex(), ""+Rencana.getSelectedIndex(), ""+Letalitas.getSelectedIndex(), ""+Riwayat.getSelectedIndex(), ""+Ide.getSelectedIndex(), ""+Gejala.getSelectedIndex(), ""+Pikiran.getSelectedIndex(), ""+Validitas.getSelectedIndex(), TotalSkor.getText(), LevelSkor.getText(), ParafPetugas.getText()
             })==true){
                 tabMode.addRow(new Object[]{
-                    TNoRw.getText(),TNoRM.getText(),TPasien.getText(),TglLahir.getText(),JK.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
-                    FaktorStatik1.getSelectedItem().toString(),SkorStatik1.getText(),FaktorStatik2.getSelectedItem().toString(),SkorStatik2.getText(),FaktorStatik3.getSelectedItem().toString(),SkorStatik3.getText(),
-                    FaktorStatik4.getSelectedItem().toString(),SkorStatik4.getText(),FaktorStatik5.getSelectedItem().toString(),SkorStatik5.getText(),FaktorStatik6.getSelectedItem().toString(),SkorStatik6.getText(), 
-                    FaktorStatik7.getSelectedItem().toString(),SkorStatik7.getText(),TotalStatik.getText(),FaktorDinamis1.getSelectedItem().toString(),SkorDinamis1.getText(), 
-                    FaktorDinamis2.getSelectedItem().toString(),SkorDinamis2.getText(),FaktorDinamis3.getSelectedItem().toString(),SkorDinamis3.getText(),FaktorDinamis4.getSelectedItem().toString(),SkorDinamis4.getText(), 
-                    FaktorDinamis5.getSelectedItem().toString(),SkorDinamis5.getText(),FaktorDinamis6.getSelectedItem().toString(),SkorDinamis6.getText(),FaktorDinamis7.getSelectedItem().toString(),SkorDinamis7.getText(), 
-                    TotalDinamis.getText(),FaktorPencegahan.getText(),SkorTotal.getText(),Level.getText(),KdPetugas.getText(),NmPetugas.getText()
+                    TNoRw.getText(), TNoRM.getText(), TPasien.getText(), TglLahir.getText(), JK.getText(), Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(), ""+Komitmen.getSelectedIndex(), ""+Rencana.getSelectedIndex(), ""+Letalitas.getSelectedIndex(), ""+Riwayat.getSelectedIndex(), ""+Ide.getSelectedIndex(), ""+Gejala.getSelectedIndex(), ""+Pikiran.getSelectedIndex(), ""+Validitas.getSelectedIndex(), TotalSkor.getText(), LevelSkor.getText(), ParafPetugas.getText(), NIP.getText(), NamaPetugas.getText()
                 });
                 emptTeks();
                 LCount.setText(""+tabMode.getRowCount());
@@ -1375,7 +989,7 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
             BtnSimpanActionPerformed(null);
         }else{
-            Valid.pindah(evt,FaktorPencegahan,BtnBatal);
+            Valid.pindah(evt,ParafPetugas,BtnBatal);
         }
 }//GEN-LAST:event_BtnSimpanKeyPressed
 
@@ -1396,7 +1010,7 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
             if(akses.getkode().equals("Admin Utama")){
                 hapus();
             }else{
-                if(KdPetugas.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(),39).toString())){
+                if(NIP.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(),39).toString())){
                     hapus();
                 }else{
                     JOptionPane.showMessageDialog(null,"Hanya bisa dihapus oleh petugas yang bersangkutan..!!");
@@ -1418,14 +1032,15 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
     private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnEditActionPerformed
         if(TNoRw.getText().trim().equals("")||TPasien.getText().trim().equals("")){
             Valid.textKosong(TNoRw,"pasien");
-        }else if(KdPetugas.getText().trim().equals("")||NmPetugas.getText().trim().equals("")){
-            Valid.textKosong(KdPetugas,"Petugas");
+        }else if(NIP.getText().trim().equals("")||NamaPetugas.getText().trim().equals("")){
+            Valid.textKosong(NIP,"Petugas");
         }else{
             if(tbObat.getSelectedRow()>-1){
                 if(akses.getkode().equals("Admin Utama")){
                     ganti();
                 }else{
-                    if(KdPetugas.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(),39).toString())){
+                    // Perbaikan: Ubah angka 39 menjadi 17 yang merupakan indeks kolom NIP
+                    if(NIP.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(),17).toString())){
                         ganti();
                     }else{
                         JOptionPane.showMessageDialog(null,"Hanya bisa diganti oleh petugas yang bersangkutan..!!");
@@ -1446,6 +1061,7 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
 }//GEN-LAST:event_BtnEditKeyPressed
 
     private void BtnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKeluarActionPerformed
+        petugas.dispose();
         dispose();
 }//GEN-LAST:event_BtnKeluarActionPerformed
 
@@ -1471,39 +1087,17 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
                         "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tgl.Lahir</b></td>"+
                         "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>JK</b></td>"+
                         "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Tanggal</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Faktor Statik 1</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Skor Statik 1</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Faktor Statik 2</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Skor Statik 2</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Faktor Statik 3</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Skor Statik 3</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Faktor Statik 4</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Skor Statik 4</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Faktor Statik 5</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Skor Statik 5</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Faktor Statik 6</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Skor Statik 6</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Faktor Statik 7</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Skor Statik 7</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Jml Skor Statik</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Faktor Dinamis 1</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Skor Dinamis 1</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Faktor Dinamis 2</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Skor Dinamis 2</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Faktor Dinamis 3</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Skor Dinamis 3</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Faktor Dinamis 4</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Skor Dinamis 4</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Faktor Dinamis 5</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Skor Dinamis 5</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Faktor Dinamis 6</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Skor Dinamis 6</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Faktor Dinamis 7</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Skor Dinamis 7</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Jml Skor Dinamis</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Faktor-faktor Pencegahan</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Komitmen</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Rencana</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Letalitas</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Riwayat</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Ide</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Gejala</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Pikiran</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Validitas</b></td>"+
                         "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Total Skor</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Level Skor</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Interval Monitoring</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Nama & Paraf</b></td>"+
                         "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>NIP</b></td>"+
                         "<td valign='middle' bgcolor='#FFFAF8' align='center'><b>Petugas</b></td>"+
                     "</tr>"
@@ -1511,7 +1105,7 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
                 for (i = 0; i < tabMode.getRowCount(); i++) {
                     htmlContent.append(
                         "<tr class='isi'>"+
-                           "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
                             "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
                             "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
                             "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
@@ -1530,28 +1124,6 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
                             "<td valign='top'>"+tbObat.getValueAt(i,16).toString()+"</td>"+
                             "<td valign='top'>"+tbObat.getValueAt(i,17).toString()+"</td>"+
                             "<td valign='top'>"+tbObat.getValueAt(i,18).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,19).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,20).toString()+"</td>"+ 
-                            "<td valign='top'>"+tbObat.getValueAt(i,21).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,22).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,23).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,24).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,25).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,26).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,27).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,28).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,29).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,30).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,31).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,32).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,33).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,34).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,35).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,36).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,37).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,38).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,39).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,40).toString()+"</td>"+
                         "</tr>");
                 }
                 LoadHTML.setText(
@@ -1686,44 +1258,20 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
     }//GEN-LAST:event_MenitKeyPressed
 
     private void DetikKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DetikKeyPressed
-        Valid.pindah(evt,Menit,BtnPetugas);
+        Valid.pindah(evt,Menit,btnPetugas);
     }//GEN-LAST:event_DetikKeyPressed
 
-    private void BtnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPetugasActionPerformed
-        if (petugas == null || !petugas.isDisplayable()) {
-            petugas=new DlgCariPetugas(null,false);
-            petugas.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-            petugas.addWindowListener(new WindowAdapter() {
-                @Override
-                public void windowClosed(WindowEvent e) {
-                    if(petugas.getTable().getSelectedRow()!= -1){                   
-                        KdPetugas.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),0).toString());
-                        NmPetugas.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),1).toString());
-                    }  
-                    BtnPetugas.requestFocus();
-                    petugas=null;
-                }
-            });
+    private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPetugasActionPerformed
+        petugas.emptTeks();
+        petugas.isCek();
+        petugas.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+        petugas.setLocationRelativeTo(internalFrame1);
+        petugas.setVisible(true);
+    }//GEN-LAST:event_btnPetugasActionPerformed
 
-            petugas.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-            petugas.setLocationRelativeTo(internalFrame1);
-        }
-        if (petugas == null) return;
-        if (!petugas.isVisible()) {
-            petugas.isCek();    
-            petugas.emptTeks();
-        }
-        
-        if (petugas.isVisible()) {
-            petugas.toFront();
-            return;
-        }
-        petugas.setVisible(true); 
-    }//GEN-LAST:event_BtnPetugasActionPerformed
-
-    private void BtnPetugasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnPetugasKeyPressed
-        Valid.pindah(evt,Detik,FaktorStatik1);
-    }//GEN-LAST:event_BtnPetugasKeyPressed
+    private void btnPetugasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_btnPetugasKeyPressed
+        Valid.pindah(evt,Detik,Komitmen);
+    }//GEN-LAST:event_btnPetugasKeyPressed
 
     private void MnPenilaianTambahanBunuhDiriActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnPenilaianTambahanBunuhDiriActionPerformed
         if(tbObat.getSelectedRow()>-1){
@@ -1735,22 +1283,14 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());   
             param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
-            finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),39).toString());
-            param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),40).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),39).toString():finger)+"\n"+Tanggal.getSelectedItem());
+            finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),17).toString());
+            param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),18).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),17).toString():finger)+"\n"+Tanggal.getSelectedItem());
             Valid.MyReportqry("rptFormulirPenilaianTambahanBunuhDiri.jasper","report","::[ Formulir Pengkajian Tambahan Bunuh Diri ]::",
                     "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,penilaian_tambahan_bunuh_diri.tanggal,date_format(reg_periksa.tgl_registrasi,'%d-%m-%Y')as tgl_registrasi,reg_periksa.jam_reg,"+
-                    "penilaian_tambahan_bunuh_diri.statik_hidup_sendiri,penilaian_tambahan_bunuh_diri.statik_skorhidup_sendiri,penilaian_tambahan_bunuh_diri.statik_upaya_suicide,"+
-                    "penilaian_tambahan_bunuh_diri.statik_skorupaya_suicide,penilaian_tambahan_bunuh_diri.statik_keluarga_suicide,penilaian_tambahan_bunuh_diri.statik_skorkeluarga_suicide,"+
-                    "penilaian_tambahan_bunuh_diri.statik_diagnosa_gangguan_jiwa,penilaian_tambahan_bunuh_diri.statik_skordiagnosa_gangguan_jiwa,reg_periksa.umurdaftar,reg_periksa.sttsumur,"+
-                    "penilaian_tambahan_bunuh_diri.statik_disabilitas_berat,penilaian_tambahan_bunuh_diri.statik_skordisabilitas_berat,penilaian_tambahan_bunuh_diri.statik_berpisah,"+
-                    "penilaian_tambahan_bunuh_diri.statik_skorberpisah,penilaian_tambahan_bunuh_diri.statik_kehilangan_kerja,penilaian_tambahan_bunuh_diri.statik_skorkehilangan_kerja,"+
-                    "penilaian_tambahan_bunuh_diri.statik_skortotal,penilaian_tambahan_bunuh_diri.dinamis_ide_bunuh_diri,penilaian_tambahan_bunuh_diri.dinamis_skoride_bunuh_diri,"+
-                    "penilaian_tambahan_bunuh_diri.dinamis_maksud_suicide,penilaian_tambahan_bunuh_diri.dinamis_skormaksud_suicide,penilaian_tambahan_bunuh_diri.dinamis_stress_berat,"+
-                    "penilaian_tambahan_bunuh_diri.dinamis_skorstress_berat,penilaian_tambahan_bunuh_diri.dinamis_keputusasaan,penilaian_tambahan_bunuh_diri.dinamis_skorkeputusasaan,"+
-                    "penilaian_tambahan_bunuh_diri.dinamis_kejadian_signifikan,penilaian_tambahan_bunuh_diri.dinamis_skorkejadian_signifikan,penilaian_tambahan_bunuh_diri.dinamis_kehilangan_kontrol,"+
-                    "penilaian_tambahan_bunuh_diri.dinamis_skorkehilangan_kontrol,penilaian_tambahan_bunuh_diri.dinamis_penggunaan_napza,penilaian_tambahan_bunuh_diri.dinamis_skorpenggunaan_napza,"+
-                    "penilaian_tambahan_bunuh_diri.dinamis_skortotal,penilaian_tambahan_bunuh_diri.faktor_faktor_pencegahan,penilaian_tambahan_bunuh_diri.total_skor,"+
-                    "penilaian_tambahan_bunuh_diri.level_skor,penilaian_tambahan_bunuh_diri.nip,petugas.nama,dokter.nm_dokter,poliklinik.nm_poli "+
+                    "penilaian_tambahan_bunuh_diri.komitmen,penilaian_tambahan_bunuh_diri.rencana,penilaian_tambahan_bunuh_diri.letalitas,penilaian_tambahan_bunuh_diri.riwayat,"+
+                    "penilaian_tambahan_bunuh_diri.ide,penilaian_tambahan_bunuh_diri.gejala,penilaian_tambahan_bunuh_diri.pikiran,penilaian_tambahan_bunuh_diri.validitas,"+
+                    "penilaian_tambahan_bunuh_diri.total_skor,penilaian_tambahan_bunuh_diri.level_skor,penilaian_tambahan_bunuh_diri.paraf"+
+                    ",penilaian_tambahan_bunuh_diri.nip,petugas.nama,dokter.nm_dokter,poliklinik.nm_poli "+
                     "from penilaian_tambahan_bunuh_diri inner join reg_periksa on penilaian_tambahan_bunuh_diri.no_rawat=reg_periksa.no_rawat "+
                     "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter "+
                     "inner join petugas on penilaian_tambahan_bunuh_diri.nip=petugas.nip inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli "+
@@ -1758,216 +1298,106 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_MnPenilaianTambahanBunuhDiriActionPerformed
 
-    private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
-        if(koneksiDB.CARICEPAT().equals("aktif")){
-            TCari.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
-                @Override
-                public void insertUpdate(DocumentEvent e) {
-                    if(TCari.getText().length()>2){
-                        runBackground(() ->tampil());
-                    }
-                }
-                @Override
-                public void removeUpdate(DocumentEvent e) {
-                    if(TCari.getText().length()>2){
-                        runBackground(() ->tampil());
-                    }
-                }
-                @Override
-                public void changedUpdate(DocumentEvent e) {
-                    if(TCari.getText().length()>2){
-                        runBackground(() ->tampil());
-                    }
-                }
-            });
-        }
-    }//GEN-LAST:event_formWindowOpened
-
-    private void FaktorDinamis7KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_FaktorDinamis7KeyPressed
-        Valid.pindah(evt,FaktorDinamis6,FaktorPencegahan);
-    }//GEN-LAST:event_FaktorDinamis7KeyPressed
-
-    private void FaktorDinamis7ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorDinamis7ItemStateChanged
-        if(FaktorDinamis7.getSelectedIndex()==1){
-            SkorDinamis7.setText("2");
+    private void MnRiwayatBunuhDiriActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnRiwayatBunuhDiriActionPerformed
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Tidak ada data pada rentang tanggal/kata kunci yang dipilih. Silakan cari data terlebih dahulu.");
         }else{
-            SkorDinamis7.setText("0");
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            param.put("tglAwal",Valid.SetTgl(DTPCari1.getSelectedItem()+""));
+            param.put("tglAkhir",Valid.SetTgl(DTPCari2.getSelectedItem()+""));
+            param.put("katakunci",TCari.getText().trim().equals("")?"Semua Data":TCari.getText());
+            String qry = "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,penilaian_tambahan_bunuh_diri.tanggal,"+
+                    "penilaian_tambahan_bunuh_diri.komitmen,penilaian_tambahan_bunuh_diri.rencana,penilaian_tambahan_bunuh_diri.letalitas,penilaian_tambahan_bunuh_diri.riwayat,"+
+                    "penilaian_tambahan_bunuh_diri.ide,penilaian_tambahan_bunuh_diri.gejala,penilaian_tambahan_bunuh_diri.pikiran,penilaian_tambahan_bunuh_diri.validitas,"+
+                    "penilaian_tambahan_bunuh_diri.total_skor,penilaian_tambahan_bunuh_diri.level_skor,penilaian_tambahan_bunuh_diri.paraf,"+
+                    "penilaian_tambahan_bunuh_diri.nip,petugas.nama "+
+                    "from penilaian_tambahan_bunuh_diri inner join reg_periksa on penilaian_tambahan_bunuh_diri.no_rawat=reg_periksa.no_rawat "+
+                    "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                    "inner join petugas on penilaian_tambahan_bunuh_diri.nip=petugas.nip "+
+                    "where penilaian_tambahan_bunuh_diri.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59'";
+            if(!TCari.getText().trim().equals("")){
+                qry += " and (reg_periksa.no_rawat like '%"+TCari.getText()+"%' or pasien.no_rkm_medis like '%"+TCari.getText()+"%' or pasien.nm_pasien like '%"+TCari.getText()+"%' or penilaian_tambahan_bunuh_diri.nip like '%"+TCari.getText()+"%' or petugas.nama like '%"+TCari.getText()+"%')";
+            }
+            qry += " order by pasien.nm_pasien,penilaian_tambahan_bunuh_diri.tanggal";
+            Valid.MyReportqry("rptRiwayatPenilaianTambahanBunuhDiri.jasper","report","::[ Riwayat Penilaian Tambahan Bunuh Diri ]::",qry,param);
         }
-        isTotalSkor();
-    }//GEN-LAST:event_FaktorDinamis7ItemStateChanged
+    }//GEN-LAST:event_MnRiwayatBunuhDiriActionPerformed
 
-    private void FaktorDinamis6KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_FaktorDinamis6KeyPressed
-        Valid.pindah(evt,FaktorDinamis5,FaktorDinamis7);
-    }//GEN-LAST:event_FaktorDinamis6KeyPressed
+    private void KomitmenKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KomitmenKeyPressed
+        Valid.pindah(evt,btnPetugas,Rencana);
+    }//GEN-LAST:event_KomitmenKeyPressed
 
-    private void FaktorDinamis6ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorDinamis6ItemStateChanged
-        if(FaktorDinamis6.getSelectedIndex()==1){
-            SkorDinamis6.setText("2");
-        }else{
-            SkorDinamis6.setText("0");
-        }
-        isTotalSkor();
-    }//GEN-LAST:event_FaktorDinamis6ItemStateChanged
+    private void RencanaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_RencanaKeyPressed
+        Valid.pindah(evt,Komitmen,Letalitas);
+    }//GEN-LAST:event_RencanaKeyPressed
 
-    private void FaktorDinamis5KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_FaktorDinamis5KeyPressed
-        Valid.pindah(evt,FaktorDinamis4,FaktorDinamis6);
-    }//GEN-LAST:event_FaktorDinamis5KeyPressed
+    private void LetalitasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_LetalitasKeyPressed
+        Valid.pindah(evt,Rencana,Riwayat);
+    }//GEN-LAST:event_LetalitasKeyPressed
 
-    private void FaktorDinamis5ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorDinamis5ItemStateChanged
-        if(FaktorDinamis5.getSelectedIndex()==1){
-            SkorDinamis5.setText("2");
-        }else{
-            SkorDinamis5.setText("0");
-        }
-        isTotalSkor();
-    }//GEN-LAST:event_FaktorDinamis5ItemStateChanged
+    private void RiwayatKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_RiwayatKeyPressed
+        Valid.pindah(evt,Letalitas,Ide);
+    }//GEN-LAST:event_RiwayatKeyPressed
 
-    private void FaktorDinamis4KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_FaktorDinamis4KeyPressed
-        Valid.pindah(evt,FaktorDinamis3,FaktorDinamis5);
-    }//GEN-LAST:event_FaktorDinamis4KeyPressed
+    private void IdeKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_IdeKeyPressed
+        Valid.pindah(evt,Riwayat,Gejala);
+    }//GEN-LAST:event_IdeKeyPressed
 
-    private void FaktorDinamis4ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorDinamis4ItemStateChanged
-        if(FaktorDinamis4.getSelectedIndex()==1){
-            SkorDinamis4.setText("2");
-        }else{
-            SkorDinamis4.setText("0");
-        }
-        isTotalSkor();
-    }//GEN-LAST:event_FaktorDinamis4ItemStateChanged
+    private void GejalaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_GejalaKeyPressed
+        Valid.pindah(evt,Ide,Pikiran);
+    }//GEN-LAST:event_GejalaKeyPressed
 
-    private void FaktorDinamis3KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_FaktorDinamis3KeyPressed
-        Valid.pindah(evt,FaktorDinamis2,FaktorDinamis4);
-    }//GEN-LAST:event_FaktorDinamis3KeyPressed
+    private void PikiranKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_PikiranKeyPressed
+        Valid.pindah(evt,Gejala,Validitas);
+    }//GEN-LAST:event_PikiranKeyPressed
 
-    private void FaktorDinamis3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorDinamis3ItemStateChanged
-        if(FaktorDinamis3.getSelectedIndex()==1){
-            SkorDinamis3.setText("2");
-        }else{
-            SkorDinamis3.setText("0");
-        }
-        isTotalSkor();
-    }//GEN-LAST:event_FaktorDinamis3ItemStateChanged
+    private void ValiditasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_ValiditasKeyPressed
+        Valid.pindah(evt,Pikiran,ParafPetugas);
+    }//GEN-LAST:event_ValiditasKeyPressed
 
-    private void FaktorDinamis2KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_FaktorDinamis2KeyPressed
-        Valid.pindah(evt,FaktorDinamis1,FaktorDinamis3);
-    }//GEN-LAST:event_FaktorDinamis2KeyPressed
+    private void ParafPetugasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_ParafPetugasKeyPressed
+        Valid.pindah(evt,Validitas,BtnSimpan);
+    }//GEN-LAST:event_ParafPetugasKeyPressed
 
-    private void FaktorDinamis2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorDinamis2ItemStateChanged
-        if(FaktorDinamis2.getSelectedIndex()==1){
-            SkorDinamis2.setText("2");
-        }else{
-            SkorDinamis2.setText("0");
-        }
-        isTotalSkor();
-    }//GEN-LAST:event_FaktorDinamis2ItemStateChanged
+    private void KomitmenItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KomitmenItemStateChanged
+        hitungTotal();
+    }//GEN-LAST:event_KomitmenItemStateChanged
 
-    private void FaktorDinamis1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_FaktorDinamis1KeyPressed
-        Valid.pindah(evt,FaktorStatik7,FaktorDinamis2);
-    }//GEN-LAST:event_FaktorDinamis1KeyPressed
+    private void RencanaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_RencanaItemStateChanged
+        hitungTotal();
+    }//GEN-LAST:event_RencanaItemStateChanged
 
-    private void FaktorDinamis1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorDinamis1ItemStateChanged
-        if(FaktorDinamis1.getSelectedIndex()==1){
-            SkorDinamis1.setText("2");
-        }else{
-            SkorDinamis1.setText("0");
-        }
-        isTotalSkor();
-    }//GEN-LAST:event_FaktorDinamis1ItemStateChanged
+    private void LetalitasItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_LetalitasItemStateChanged
+        hitungTotal();
+    }//GEN-LAST:event_LetalitasItemStateChanged
 
-    private void FaktorStatik7KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_FaktorStatik7KeyPressed
-        Valid.pindah(evt,FaktorStatik6,FaktorDinamis1);
-    }//GEN-LAST:event_FaktorStatik7KeyPressed
+    private void RiwayatItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_RiwayatItemStateChanged
+        hitungTotal();
+    }//GEN-LAST:event_RiwayatItemStateChanged
 
-    private void FaktorStatik7ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorStatik7ItemStateChanged
-        if(FaktorStatik7.getSelectedIndex()==1){
-            SkorStatik7.setText("1");
-        }else{
-            SkorStatik7.setText("0");
-        }
-        isTotalSkor();
-    }//GEN-LAST:event_FaktorStatik7ItemStateChanged
+    private void IdeItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_IdeItemStateChanged
+        hitungTotal();
+    }//GEN-LAST:event_IdeItemStateChanged
 
-    private void FaktorPencegahanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_FaktorPencegahanKeyPressed
-        Valid.pindah2(evt,FaktorDinamis7,BtnSimpan);
-    }//GEN-LAST:event_FaktorPencegahanKeyPressed
+    private void GejalaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_GejalaItemStateChanged
+        hitungTotal();
+    }//GEN-LAST:event_GejalaItemStateChanged
 
-    private void FaktorStatik6KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_FaktorStatik6KeyPressed
-        Valid.pindah(evt,FaktorStatik5,FaktorStatik7);
-    }//GEN-LAST:event_FaktorStatik6KeyPressed
+    private void PikiranItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_PikiranItemStateChanged
+        hitungTotal();
+    }//GEN-LAST:event_PikiranItemStateChanged
 
-    private void FaktorStatik6ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorStatik6ItemStateChanged
-        if(FaktorStatik6.getSelectedIndex()==1){
-            SkorStatik6.setText("1");
-        }else{
-            SkorStatik6.setText("0");
-        }
-        isTotalSkor();
-    }//GEN-LAST:event_FaktorStatik6ItemStateChanged
+    private void ValiditasItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ValiditasItemStateChanged
+        hitungTotal();
+    }//GEN-LAST:event_ValiditasItemStateChanged
 
-    private void FaktorStatik5KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_FaktorStatik5KeyPressed
-        Valid.pindah(evt,FaktorStatik4,FaktorStatik6);
-    }//GEN-LAST:event_FaktorStatik5KeyPressed
-
-    private void FaktorStatik5ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorStatik5ItemStateChanged
-        if(FaktorStatik5.getSelectedIndex()==1){
-            SkorStatik5.setText("1");
-        }else{
-            SkorStatik5.setText("0");
-        }
-        isTotalSkor();
-    }//GEN-LAST:event_FaktorStatik5ItemStateChanged
-
-    private void FaktorStatik4KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_FaktorStatik4KeyPressed
-        Valid.pindah(evt,FaktorStatik3,FaktorStatik5);
-    }//GEN-LAST:event_FaktorStatik4KeyPressed
-
-    private void FaktorStatik4ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorStatik4ItemStateChanged
-        if(FaktorStatik4.getSelectedIndex()==1){
-            SkorStatik4.setText("1");
-        }else{
-            SkorStatik4.setText("0");
-        }
-        isTotalSkor();
-    }//GEN-LAST:event_FaktorStatik4ItemStateChanged
-
-    private void FaktorStatik3KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_FaktorStatik3KeyPressed
-        Valid.pindah(evt,FaktorStatik2,FaktorStatik4);
-    }//GEN-LAST:event_FaktorStatik3KeyPressed
-
-    private void FaktorStatik3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorStatik3ItemStateChanged
-        if(FaktorStatik3.getSelectedIndex()==1){
-            SkorStatik3.setText("1");
-        }else{
-            SkorStatik3.setText("0");
-        }
-        isTotalSkor();
-    }//GEN-LAST:event_FaktorStatik3ItemStateChanged
-
-    private void FaktorStatik2KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_FaktorStatik2KeyPressed
-        Valid.pindah(evt,FaktorStatik1,FaktorStatik3);
-    }//GEN-LAST:event_FaktorStatik2KeyPressed
-
-    private void FaktorStatik2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorStatik2ItemStateChanged
-        if(FaktorStatik2.getSelectedIndex()==1){
-            SkorStatik2.setText("1");
-        }else{
-            SkorStatik2.setText("0");
-        }
-        isTotalSkor();
-    }//GEN-LAST:event_FaktorStatik2ItemStateChanged
-
-    private void FaktorStatik1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_FaktorStatik1KeyPressed
-        Valid.pindah(evt,BtnPetugas,FaktorStatik2);
-    }//GEN-LAST:event_FaktorStatik1KeyPressed
-
-    private void FaktorStatik1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorStatik1ItemStateChanged
-        if(FaktorStatik1.getSelectedIndex()==1){
-            SkorStatik1.setText("1");
-        }else{
-            SkorStatik1.setText("0");
-        }
-        isTotalSkor();
-    }//GEN-LAST:event_FaktorStatik1ItemStateChanged
 
     /**
     * @param args the command line arguments
@@ -1992,7 +1422,6 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
     private widget.Button BtnEdit;
     private widget.Button BtnHapus;
     private widget.Button BtnKeluar;
-    private widget.Button BtnPetugas;
     private widget.Button BtnPrint;
     private widget.Button BtnSimpan;
     private widget.CekBox ChkInput;
@@ -2000,131 +1429,74 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
     private widget.Tanggal DTPCari1;
     private widget.Tanggal DTPCari2;
     private widget.ComboBox Detik;
-    private widget.ComboBox FaktorDinamis1;
-    private widget.ComboBox FaktorDinamis2;
-    private widget.ComboBox FaktorDinamis3;
-    private widget.ComboBox FaktorDinamis4;
-    private widget.ComboBox FaktorDinamis5;
-    private widget.ComboBox FaktorDinamis6;
-    private widget.ComboBox FaktorDinamis7;
-    private widget.TextArea FaktorPencegahan;
-    private widget.ComboBox FaktorStatik1;
-    private widget.ComboBox FaktorStatik2;
-    private widget.ComboBox FaktorStatik3;
-    private widget.ComboBox FaktorStatik4;
-    private widget.ComboBox FaktorStatik5;
-    private widget.ComboBox FaktorStatik6;
-    private widget.ComboBox FaktorStatik7;
+    private widget.Label lblJudulSkala;
+    private widget.ComboBox Komitmen;
+    private widget.ComboBox Rencana;
+    private widget.ComboBox Letalitas;
+    private widget.ComboBox Riwayat;
+    private widget.ComboBox Ide;
+    private widget.ComboBox Gejala;
+    private widget.ComboBox Pikiran;
+    private widget.ComboBox Validitas;
+    private widget.TextBox TotalSkor;
+    private widget.TextBox LevelSkor;
+    private widget.TextBox ParafPetugas;
+    private widget.Label lblRowKomitmen;
+    private widget.Label lblRowRencana;
+    private widget.Label lblRowLetalitas;
+    private widget.Label lblRowRiwayat;
+    private widget.Label lblRowIde;
+    private widget.Label lblRowGejala;
+    private widget.Label lblRowPikiran;
+    private widget.Label lblRowValiditas;
+    private widget.Label lblTotalSkorRow;
+    private widget.Label lblIntervalRow;
+    private widget.Label lblParafRow;
+    private widget.Label lblFooter1;
+    private widget.Label lblFooter2;
     private widget.PanelBiasa FormInput;
     private widget.TextBox JK;
     private widget.ComboBox Jam;
-    private widget.TextBox KdPetugas;
     private widget.Label LCount;
-    private widget.Label Level;
     private widget.editorpane LoadHTML;
     private widget.ComboBox Menit;
     private javax.swing.JMenuItem MnPenilaianTambahanBunuhDiri;
-    private widget.TextBox NmPetugas;
+    private javax.swing.JMenuItem MnRiwayatBunuhDiri;
+    private widget.TextBox NIP;
+    private widget.TextBox NamaPetugas;
     private javax.swing.JPanel PanelInput;
     private widget.ScrollPane Scroll;
-    private widget.TextBox SkorDinamis1;
-    private widget.TextBox SkorDinamis2;
-    private widget.TextBox SkorDinamis3;
-    private widget.TextBox SkorDinamis4;
-    private widget.TextBox SkorDinamis5;
-    private widget.TextBox SkorDinamis6;
-    private widget.TextBox SkorDinamis7;
-    private widget.TextBox SkorStatik1;
-    private widget.TextBox SkorStatik2;
-    private widget.TextBox SkorStatik3;
-    private widget.TextBox SkorStatik4;
-    private widget.TextBox SkorStatik5;
-    private widget.TextBox SkorStatik6;
-    private widget.TextBox SkorStatik7;
-    private widget.Label SkorTotal;
     private widget.TextBox TCari;
     private widget.TextBox TNoRM;
     private widget.TextBox TNoRw;
     private widget.TextBox TPasien;
     private widget.Tanggal Tanggal;
     private widget.TextBox TglLahir;
-    private widget.TextBox TotalDinamis;
-    private widget.TextBox TotalStatik;
+    private widget.Button btnPetugas;
     private widget.InternalFrame internalFrame1;
     private widget.Label jLabel16;
     private widget.Label jLabel18;
     private widget.Label jLabel19;
     private widget.Label jLabel21;
-    private widget.Label jLabel217;
-    private widget.Label jLabel218;
-    private widget.Label jLabel219;
-    private widget.Label jLabel220;
-    private widget.Label jLabel221;
-    private widget.Label jLabel222;
-    private widget.Label jLabel223;
-    private widget.Label jLabel224;
-    private widget.Label jLabel225;
-    private widget.Label jLabel226;
-    private widget.Label jLabel227;
-    private widget.Label jLabel228;
-    private widget.Label jLabel229;
-    private widget.Label jLabel230;
-    private widget.Label jLabel231;
-    private widget.Label jLabel232;
-    private widget.Label jLabel233;
-    private widget.Label jLabel234;
-    private widget.Label jLabel235;
-    private widget.Label jLabel236;
-    private widget.Label jLabel237;
-    private widget.Label jLabel238;
-    private widget.Label jLabel239;
-    private widget.Label jLabel240;
-    private widget.Label jLabel241;
-    private widget.Label jLabel242;
-    private widget.Label jLabel243;
-    private widget.Label jLabel244;
-    private widget.Label jLabel245;
-    private widget.Label jLabel246;
-    private widget.Label jLabel30;
-    private widget.Label jLabel31;
-    private widget.Label jLabel34;
-    private widget.Label jLabel35;
     private widget.Label jLabel4;
-    private widget.Label jLabel57;
-    private widget.Label jLabel58;
     private widget.Label jLabel6;
     private widget.Label jLabel7;
     private widget.Label jLabel8;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPopupMenu jPopupMenu1;
-    private javax.swing.JSeparator jSeparator2;
-    private javax.swing.JSeparator jSeparator3;
-    private javax.swing.JSeparator jSeparator4;
     private widget.panelisi panelGlass8;
     private widget.panelisi panelGlass9;
     private widget.ScrollPane scrollInput;
-    private widget.ScrollPane scrollPane1;
     private widget.Table tbObat;
     // End of variables declaration//GEN-END:variables
     
-    private void tampil() {
+    public void tampil() {
         Valid.tabelKosong(tabMode);
         try{
-            if(TCari.getText().trim().equals("")){
+            if(TCari.getText().toString().trim().equals("")){
                 ps=koneksi.prepareStatement(
                     "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,penilaian_tambahan_bunuh_diri.tanggal,"+
-                    "penilaian_tambahan_bunuh_diri.statik_hidup_sendiri,penilaian_tambahan_bunuh_diri.statik_skorhidup_sendiri,penilaian_tambahan_bunuh_diri.statik_upaya_suicide,"+
-                    "penilaian_tambahan_bunuh_diri.statik_skorupaya_suicide,penilaian_tambahan_bunuh_diri.statik_keluarga_suicide,penilaian_tambahan_bunuh_diri.statik_skorkeluarga_suicide,"+
-                    "penilaian_tambahan_bunuh_diri.statik_diagnosa_gangguan_jiwa,penilaian_tambahan_bunuh_diri.statik_skordiagnosa_gangguan_jiwa,"+
-                    "penilaian_tambahan_bunuh_diri.statik_disabilitas_berat,penilaian_tambahan_bunuh_diri.statik_skordisabilitas_berat,penilaian_tambahan_bunuh_diri.statik_berpisah,"+
-                    "penilaian_tambahan_bunuh_diri.statik_skorberpisah,penilaian_tambahan_bunuh_diri.statik_kehilangan_kerja,penilaian_tambahan_bunuh_diri.statik_skorkehilangan_kerja,"+
-                    "penilaian_tambahan_bunuh_diri.statik_skortotal,penilaian_tambahan_bunuh_diri.dinamis_ide_bunuh_diri,penilaian_tambahan_bunuh_diri.dinamis_skoride_bunuh_diri,"+
-                    "penilaian_tambahan_bunuh_diri.dinamis_maksud_suicide,penilaian_tambahan_bunuh_diri.dinamis_skormaksud_suicide,penilaian_tambahan_bunuh_diri.dinamis_stress_berat,"+
-                    "penilaian_tambahan_bunuh_diri.dinamis_skorstress_berat,penilaian_tambahan_bunuh_diri.dinamis_keputusasaan,penilaian_tambahan_bunuh_diri.dinamis_skorkeputusasaan,"+
-                    "penilaian_tambahan_bunuh_diri.dinamis_kejadian_signifikan,penilaian_tambahan_bunuh_diri.dinamis_skorkejadian_signifikan,penilaian_tambahan_bunuh_diri.dinamis_kehilangan_kontrol,"+
-                    "penilaian_tambahan_bunuh_diri.dinamis_skorkehilangan_kontrol,penilaian_tambahan_bunuh_diri.dinamis_penggunaan_napza,penilaian_tambahan_bunuh_diri.dinamis_skorpenggunaan_napza,"+
-                    "penilaian_tambahan_bunuh_diri.dinamis_skortotal,penilaian_tambahan_bunuh_diri.faktor_faktor_pencegahan,penilaian_tambahan_bunuh_diri.total_skor,"+
-                    "penilaian_tambahan_bunuh_diri.level_skor,penilaian_tambahan_bunuh_diri.nip,petugas.nama "+
+                    "penilaian_tambahan_bunuh_diri.komitmen,penilaian_tambahan_bunuh_diri.rencana,penilaian_tambahan_bunuh_diri.letalitas,penilaian_tambahan_bunuh_diri.riwayat,penilaian_tambahan_bunuh_diri.ide,penilaian_tambahan_bunuh_diri.gejala,penilaian_tambahan_bunuh_diri.pikiran,penilaian_tambahan_bunuh_diri.validitas,penilaian_tambahan_bunuh_diri.total_skor,penilaian_tambahan_bunuh_diri.level_skor,penilaian_tambahan_bunuh_diri.paraf,penilaian_tambahan_bunuh_diri.nip,petugas.nama "+
                     "from penilaian_tambahan_bunuh_diri inner join reg_periksa on penilaian_tambahan_bunuh_diri.no_rawat=reg_periksa.no_rawat "+
                     "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                     "inner join petugas on penilaian_tambahan_bunuh_diri.nip=petugas.nip where "+
@@ -2132,18 +1504,7 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
             }else{
                 ps=koneksi.prepareStatement(
                     "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,penilaian_tambahan_bunuh_diri.tanggal,"+
-                    "penilaian_tambahan_bunuh_diri.statik_hidup_sendiri,penilaian_tambahan_bunuh_diri.statik_skorhidup_sendiri,penilaian_tambahan_bunuh_diri.statik_upaya_suicide,"+
-                    "penilaian_tambahan_bunuh_diri.statik_skorupaya_suicide,penilaian_tambahan_bunuh_diri.statik_keluarga_suicide,penilaian_tambahan_bunuh_diri.statik_skorkeluarga_suicide,"+
-                    "penilaian_tambahan_bunuh_diri.statik_diagnosa_gangguan_jiwa,penilaian_tambahan_bunuh_diri.statik_skordiagnosa_gangguan_jiwa,"+
-                    "penilaian_tambahan_bunuh_diri.statik_disabilitas_berat,penilaian_tambahan_bunuh_diri.statik_skordisabilitas_berat,penilaian_tambahan_bunuh_diri.statik_berpisah,"+
-                    "penilaian_tambahan_bunuh_diri.statik_skorberpisah,penilaian_tambahan_bunuh_diri.statik_kehilangan_kerja,penilaian_tambahan_bunuh_diri.statik_skorkehilangan_kerja,"+
-                    "penilaian_tambahan_bunuh_diri.statik_skortotal,penilaian_tambahan_bunuh_diri.dinamis_ide_bunuh_diri,penilaian_tambahan_bunuh_diri.dinamis_skoride_bunuh_diri,"+
-                    "penilaian_tambahan_bunuh_diri.dinamis_maksud_suicide,penilaian_tambahan_bunuh_diri.dinamis_skormaksud_suicide,penilaian_tambahan_bunuh_diri.dinamis_stress_berat,"+
-                    "penilaian_tambahan_bunuh_diri.dinamis_skorstress_berat,penilaian_tambahan_bunuh_diri.dinamis_keputusasaan,penilaian_tambahan_bunuh_diri.dinamis_skorkeputusasaan,"+
-                    "penilaian_tambahan_bunuh_diri.dinamis_kejadian_signifikan,penilaian_tambahan_bunuh_diri.dinamis_skorkejadian_signifikan,penilaian_tambahan_bunuh_diri.dinamis_kehilangan_kontrol,"+
-                    "penilaian_tambahan_bunuh_diri.dinamis_skorkehilangan_kontrol,penilaian_tambahan_bunuh_diri.dinamis_penggunaan_napza,penilaian_tambahan_bunuh_diri.dinamis_skorpenggunaan_napza,"+
-                    "penilaian_tambahan_bunuh_diri.dinamis_skortotal,penilaian_tambahan_bunuh_diri.faktor_faktor_pencegahan,penilaian_tambahan_bunuh_diri.total_skor,"+
-                    "penilaian_tambahan_bunuh_diri.level_skor,penilaian_tambahan_bunuh_diri.nip,petugas.nama "+
+                    "penilaian_tambahan_bunuh_diri.komitmen,penilaian_tambahan_bunuh_diri.rencana,penilaian_tambahan_bunuh_diri.letalitas,penilaian_tambahan_bunuh_diri.riwayat,penilaian_tambahan_bunuh_diri.ide,penilaian_tambahan_bunuh_diri.gejala,penilaian_tambahan_bunuh_diri.pikiran,penilaian_tambahan_bunuh_diri.validitas,penilaian_tambahan_bunuh_diri.total_skor,penilaian_tambahan_bunuh_diri.level_skor,penilaian_tambahan_bunuh_diri.paraf,penilaian_tambahan_bunuh_diri.nip,petugas.nama "+
                     "from penilaian_tambahan_bunuh_diri inner join reg_periksa on penilaian_tambahan_bunuh_diri.no_rawat=reg_periksa.no_rawat "+
                     "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                     "inner join petugas on penilaian_tambahan_bunuh_diri.nip=petugas.nip where "+
@@ -2152,7 +1513,7 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
             }
                 
             try {
-                if(TCari.getText().trim().equals("")){
+                if(TCari.getText().toString().trim().equals("")){
                     ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00");
                     ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59");
                 }else{
@@ -2169,16 +1530,9 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
                 while(rs.next()){
                     tabMode.addRow(new Object[]{
                         rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getDate("tgl_lahir"),rs.getString("jk"),rs.getString("tanggal"),
-                        rs.getString("statik_hidup_sendiri"),rs.getString("statik_skorhidup_sendiri"),rs.getString("statik_upaya_suicide"),rs.getString("statik_skorupaya_suicide"),
-                        rs.getString("statik_keluarga_suicide"),rs.getString("statik_skorkeluarga_suicide"),rs.getString("statik_diagnosa_gangguan_jiwa"),
-                        rs.getString("statik_skordiagnosa_gangguan_jiwa"),rs.getString("statik_disabilitas_berat"),rs.getString("statik_skordisabilitas_berat"),
-                        rs.getString("statik_berpisah"),rs.getString("statik_skorberpisah"),rs.getString("statik_kehilangan_kerja"),rs.getString("statik_skorkehilangan_kerja"),
-                        rs.getString("statik_skortotal"),rs.getString("dinamis_ide_bunuh_diri"),rs.getString("dinamis_skoride_bunuh_diri"),rs.getString("dinamis_maksud_suicide"),
-                        rs.getString("dinamis_skormaksud_suicide"),rs.getString("dinamis_stress_berat"),rs.getString("dinamis_skorstress_berat"),rs.getString("dinamis_keputusasaan"),
-                        rs.getString("dinamis_skorkeputusasaan"),rs.getString("dinamis_kejadian_signifikan"),rs.getString("dinamis_skorkejadian_signifikan"),
-                        rs.getString("dinamis_kehilangan_kontrol"),rs.getString("dinamis_skorkehilangan_kontrol"),rs.getString("dinamis_penggunaan_napza"),
-                        rs.getString("dinamis_skorpenggunaan_napza"),rs.getString("dinamis_skortotal"),rs.getString("faktor_faktor_pencegahan"),rs.getString("total_skor"),
-                        rs.getString("level_skor"),rs.getString("nip"),rs.getString("nama")
+                        rs.getString("komitmen"),rs.getString("rencana"),rs.getString("letalitas"),rs.getString("riwayat"),rs.getString("ide"),
+                        rs.getString("gejala"),rs.getString("pikiran"),rs.getString("validitas"),rs.getString("total_skor"),rs.getString("level_skor"),
+                        rs.getString("paraf"),rs.getString("nip"),rs.getString("nama")
                     });
                 }
             } catch (Exception e) {
@@ -2199,41 +1553,20 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
     
     public void emptTeks() {
         Tanggal.setDate(new Date());
-        FaktorStatik1.setSelectedIndex(0);
-        SkorStatik1.setText("0");
-        FaktorStatik2.setSelectedIndex(0);
-        SkorStatik2.setText("0");
-        FaktorStatik3.setSelectedIndex(0);
-        SkorStatik3.setText("0");
-        FaktorStatik4.setSelectedIndex(0);
-        SkorStatik4.setText("0");
-        FaktorStatik5.setSelectedIndex(0);
-        SkorStatik5.setText("0");
-        FaktorStatik6.setSelectedIndex(0);
-        SkorStatik6.setText("0");
-        FaktorStatik7.setSelectedIndex(0);
-        SkorStatik7.setText("0");
-        TotalStatik.setText("0");
-        FaktorDinamis1.setSelectedIndex(0);
-        SkorDinamis1.setText("0");
-        FaktorDinamis2.setSelectedIndex(0);
-        SkorDinamis2.setText("0");
-        FaktorDinamis3.setSelectedIndex(0);
-        SkorDinamis3.setText("0");
-        FaktorDinamis4.setSelectedIndex(0);
-        SkorDinamis4.setText("0");
-        FaktorDinamis5.setSelectedIndex(0);
-        SkorDinamis5.setText("0");
-        FaktorDinamis6.setSelectedIndex(0);
-        SkorDinamis6.setText("0");
-        FaktorDinamis7.setSelectedIndex(0);
-        SkorDinamis7.setText("0");
-        TotalDinamis.setText("0");
-        SkorTotal.setText("0");
-        Level.setText("Rendah(<7)");
-        FaktorPencegahan.setText("");
-        FaktorStatik1.requestFocus();
+        Komitmen.setSelectedIndex(0);
+        Rencana.setSelectedIndex(0);
+        Letalitas.setSelectedIndex(0);
+        Riwayat.setSelectedIndex(0);
+        Ide.setSelectedIndex(0);
+        Gejala.setSelectedIndex(0);
+        Pikiran.setSelectedIndex(0);
+        Validitas.setSelectedIndex(0);
+        TotalSkor.setText("0");
+        LevelSkor.setText("Rendah (monitor tiap hari)");
+        ParafPetugas.setText("");
+        Komitmen.requestFocus();
     } 
+
 
     private void getData() {
         if(tbObat.getSelectedRow()!= -1){
@@ -2243,39 +1576,17 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
             TglLahir.setText(tbObat.getValueAt(tbObat.getSelectedRow(),3).toString());
             JK.setText(tbObat.getValueAt(tbObat.getSelectedRow(),4).toString());
             
-            FaktorStatik1.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
-            SkorStatik1.setText(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString());
-            FaktorStatik2.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
-            SkorStatik2.setText(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString());
-            FaktorStatik3.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),10).toString());
-            SkorStatik3.setText(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString());
-            FaktorStatik4.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),12).toString());
-            SkorStatik4.setText(tbObat.getValueAt(tbObat.getSelectedRow(),13).toString());
-            FaktorStatik5.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),14).toString());
-            SkorStatik5.setText(tbObat.getValueAt(tbObat.getSelectedRow(),15).toString());
-            FaktorStatik6.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),16).toString());
-            SkorStatik6.setText(tbObat.getValueAt(tbObat.getSelectedRow(),17).toString());
-            FaktorStatik7.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),18).toString());
-            SkorStatik7.setText(tbObat.getValueAt(tbObat.getSelectedRow(),19).toString());
-            TotalStatik.setText(tbObat.getValueAt(tbObat.getSelectedRow(),20).toString());
-            FaktorDinamis1.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),21).toString());
-            SkorDinamis1.setText(tbObat.getValueAt(tbObat.getSelectedRow(),22).toString());
-            FaktorDinamis2.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),23).toString());
-            SkorDinamis2.setText(tbObat.getValueAt(tbObat.getSelectedRow(),24).toString());
-            FaktorDinamis3.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),25).toString());
-            SkorDinamis3.setText(tbObat.getValueAt(tbObat.getSelectedRow(),26).toString());
-            FaktorDinamis4.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),27).toString());
-            SkorDinamis4.setText(tbObat.getValueAt(tbObat.getSelectedRow(),28).toString());
-            FaktorDinamis5.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),29).toString());
-            SkorDinamis5.setText(tbObat.getValueAt(tbObat.getSelectedRow(),30).toString());
-            FaktorDinamis6.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),31).toString());
-            SkorDinamis6.setText(tbObat.getValueAt(tbObat.getSelectedRow(),32).toString());
-            FaktorDinamis7.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),33).toString());
-            SkorDinamis7.setText(tbObat.getValueAt(tbObat.getSelectedRow(),34).toString());
-            TotalDinamis.setText(tbObat.getValueAt(tbObat.getSelectedRow(),35).toString());
-            FaktorPencegahan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),36).toString());
-            SkorTotal.setText(tbObat.getValueAt(tbObat.getSelectedRow(),37).toString());
-            Level.setText(tbObat.getValueAt(tbObat.getSelectedRow(),38).toString());
+            Komitmen.setSelectedIndex(Integer.parseInt(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()));
+            Rencana.setSelectedIndex(Integer.parseInt(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString()));
+            Letalitas.setSelectedIndex(Integer.parseInt(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString()));
+            Riwayat.setSelectedIndex(Integer.parseInt(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString()));
+            Ide.setSelectedIndex(Integer.parseInt(tbObat.getValueAt(tbObat.getSelectedRow(),10).toString()));
+            Gejala.setSelectedIndex(Integer.parseInt(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString()));
+            Pikiran.setSelectedIndex(Integer.parseInt(tbObat.getValueAt(tbObat.getSelectedRow(),12).toString()));
+            Validitas.setSelectedIndex(Integer.parseInt(tbObat.getValueAt(tbObat.getSelectedRow(),13).toString()));
+            TotalSkor.setText(tbObat.getValueAt(tbObat.getSelectedRow(),14).toString());
+            LevelSkor.setText(tbObat.getValueAt(tbObat.getSelectedRow(),15).toString());
+            ParafPetugas.setText(tbObat.getValueAt(tbObat.getSelectedRow(),16).toString());
             
             Jam.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString().substring(11,13));
             Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString().substring(14,16));
@@ -2329,7 +1640,7 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         if(ChkInput.isSelected()==true){
             if(internalFrame1.getHeight()>628){
                 ChkInput.setVisible(false);
-                PanelInput.setPreferredSize(new Dimension(WIDTH,456));
+                PanelInput.setPreferredSize(new Dimension(WIDTH,480));
                 FormInput.setVisible(true);      
                 ChkInput.setVisible(true);
             }else{
@@ -2352,12 +1663,12 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         BtnEdit.setEnabled(akses.getpenilaian_tambahan_bunuh_diri());
         BtnPrint.setEnabled(akses.getpenilaian_tambahan_bunuh_diri()); 
         if(akses.getjml2()>=1){
-            KdPetugas.setEditable(false);
-            BtnPetugas.setEnabled(false);
-            KdPetugas.setText(akses.getkode());
-            NmPetugas.setText(Sequel.CariPetugas(KdPetugas.getText()));
-            if(NmPetugas.getText().equals("")){
-                KdPetugas.setText("");
+            NIP.setEditable(false);
+            btnPetugas.setEnabled(false);
+            NIP.setText(akses.getkode());
+            NamaPetugas.setText(petugas.tampil3(NIP.getText()));
+            if(NamaPetugas.getText().equals("")){
+                NIP.setText("");
                 JOptionPane.showMessageDialog(null,"User login bukan petugas...!!");
             }
         }            
@@ -2417,19 +1728,8 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
     }
 
     private void ganti() {
-        if(Sequel.mengedittf("penilaian_tambahan_bunuh_diri","no_rawat=?","no_rawat=?,tanggal=?,nip=?,statik_hidup_sendiri=?,statik_skorhidup_sendiri=?,statik_upaya_suicide=?,"+
-                "statik_skorupaya_suicide=?,statik_keluarga_suicide=?,statik_skorkeluarga_suicide=?,statik_diagnosa_gangguan_jiwa=?,statik_skordiagnosa_gangguan_jiwa=?,statik_disabilitas_berat=?,"+
-                "statik_skordisabilitas_berat=?,statik_berpisah=?,statik_skorberpisah=?,statik_kehilangan_kerja=?,statik_skorkehilangan_kerja=?,statik_skortotal=?,dinamis_ide_bunuh_diri=?,"+
-                "dinamis_skoride_bunuh_diri=?,dinamis_maksud_suicide=?,dinamis_skormaksud_suicide=?,dinamis_stress_berat=?,dinamis_skorstress_berat=?,dinamis_keputusasaan=?,dinamis_skorkeputusasaan=?,"+
-                "dinamis_kejadian_signifikan=?,dinamis_skorkejadian_signifikan=?,dinamis_kehilangan_kontrol=?,dinamis_skorkehilangan_kontrol=?,dinamis_penggunaan_napza=?,dinamis_skorpenggunaan_napza=?,"+
-                "dinamis_skortotal=?,faktor_faktor_pencegahan=?,total_skor=?,level_skor=?",37,new String[]{
-                TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),KdPetugas.getText(),
-                FaktorStatik1.getSelectedItem().toString(),SkorStatik1.getText(),FaktorStatik2.getSelectedItem().toString(),SkorStatik2.getText(),FaktorStatik3.getSelectedItem().toString(),SkorStatik3.getText(),
-                FaktorStatik4.getSelectedItem().toString(),SkorStatik4.getText(),FaktorStatik5.getSelectedItem().toString(),SkorStatik5.getText(),FaktorStatik6.getSelectedItem().toString(),SkorStatik6.getText(), 
-                FaktorStatik7.getSelectedItem().toString(),SkorStatik7.getText(),TotalStatik.getText(),FaktorDinamis1.getSelectedItem().toString(),SkorDinamis1.getText(), 
-                FaktorDinamis2.getSelectedItem().toString(),SkorDinamis2.getText(),FaktorDinamis3.getSelectedItem().toString(),SkorDinamis3.getText(),FaktorDinamis4.getSelectedItem().toString(),SkorDinamis4.getText(), 
-                FaktorDinamis5.getSelectedItem().toString(),SkorDinamis5.getText(),FaktorDinamis6.getSelectedItem().toString(),SkorDinamis6.getText(),FaktorDinamis7.getSelectedItem().toString(),SkorDinamis7.getText(), 
-                TotalDinamis.getText(),FaktorPencegahan.getText(),SkorTotal.getText(),Level.getText(),tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
+        if(Sequel.mengedittf("penilaian_tambahan_bunuh_diri","no_rawat=?","no_rawat=?,tanggal=?,nip=?,komitmen=?,rencana=?,letalitas=?,riwayat=?,ide=?,gejala=?,pikiran=?,validitas=?,total_skor=?,level_skor=?,paraf=?",15,new String[]{
+                TNoRw.getText(), Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(), NIP.getText(), ""+Komitmen.getSelectedIndex(), ""+Rencana.getSelectedIndex(), ""+Letalitas.getSelectedIndex(), ""+Riwayat.getSelectedIndex(), ""+Ide.getSelectedIndex(), ""+Gejala.getSelectedIndex(), ""+Pikiran.getSelectedIndex(), ""+Validitas.getSelectedIndex(), TotalSkor.getText(), LevelSkor.getText(), ParafPetugas.getText(), tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
             })==true){
             tbObat.setValueAt(TNoRw.getText(),tbObat.getSelectedRow(),0);
             tbObat.setValueAt(TNoRM.getText(),tbObat.getSelectedRow(),1);
@@ -2437,41 +1737,19 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
             tbObat.setValueAt(TglLahir.getText(),tbObat.getSelectedRow(),3);
             tbObat.setValueAt(JK.getText(),tbObat.getSelectedRow(),4);
             tbObat.setValueAt(Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),tbObat.getSelectedRow(),5);
-            tbObat.setValueAt(FaktorStatik1.getSelectedItem().toString(),tbObat.getSelectedRow(),6);
-            tbObat.setValueAt(SkorStatik1.getText(),tbObat.getSelectedRow(),7);
-            tbObat.setValueAt(FaktorStatik2.getSelectedItem().toString(),tbObat.getSelectedRow(),8);
-            tbObat.setValueAt(SkorStatik2.getText(),tbObat.getSelectedRow(),9);
-            tbObat.setValueAt(FaktorStatik3.getSelectedItem().toString(),tbObat.getSelectedRow(),10);
-            tbObat.setValueAt(SkorStatik3.getText(),tbObat.getSelectedRow(),11);
-            tbObat.setValueAt(FaktorStatik4.getSelectedItem().toString(),tbObat.getSelectedRow(),12);
-            tbObat.setValueAt(SkorStatik4.getText(),tbObat.getSelectedRow(),13);
-            tbObat.setValueAt(FaktorStatik5.getSelectedItem().toString(),tbObat.getSelectedRow(),14);
-            tbObat.setValueAt(SkorStatik5.getText(),tbObat.getSelectedRow(),15);
-            tbObat.setValueAt(FaktorStatik6.getSelectedItem().toString(),tbObat.getSelectedRow(),16);
-            tbObat.setValueAt(SkorStatik6.getText(),tbObat.getSelectedRow(),17);
-            tbObat.setValueAt(FaktorStatik7.getSelectedItem().toString(),tbObat.getSelectedRow(),18);
-            tbObat.setValueAt(SkorStatik7.getText(),tbObat.getSelectedRow(),19);
-            tbObat.setValueAt(TotalStatik.getText(),tbObat.getSelectedRow(),20);
-            tbObat.setValueAt(FaktorDinamis1.getSelectedItem().toString(),tbObat.getSelectedRow(),21);
-            tbObat.setValueAt(SkorDinamis1.getText(),tbObat.getSelectedRow(),22);
-            tbObat.setValueAt(FaktorDinamis2.getSelectedItem().toString(),tbObat.getSelectedRow(),23);
-            tbObat.setValueAt(SkorDinamis2.getText(),tbObat.getSelectedRow(),24);
-            tbObat.setValueAt(FaktorDinamis3.getSelectedItem().toString(),tbObat.getSelectedRow(),25);
-            tbObat.setValueAt(SkorDinamis3.getText(),tbObat.getSelectedRow(),26);
-            tbObat.setValueAt(FaktorDinamis4.getSelectedItem().toString(),tbObat.getSelectedRow(),27);
-            tbObat.setValueAt(SkorDinamis4.getText(),tbObat.getSelectedRow(),28);
-            tbObat.setValueAt(FaktorDinamis5.getSelectedItem().toString(),tbObat.getSelectedRow(),29);
-            tbObat.setValueAt(SkorDinamis5.getText(),tbObat.getSelectedRow(),30);
-            tbObat.setValueAt(FaktorDinamis6.getSelectedItem().toString(),tbObat.getSelectedRow(),31);
-            tbObat.setValueAt(SkorDinamis6.getText(),tbObat.getSelectedRow(),32);
-            tbObat.setValueAt(FaktorDinamis7.getSelectedItem().toString(),tbObat.getSelectedRow(),33);
-            tbObat.setValueAt(SkorDinamis7.getText(),tbObat.getSelectedRow(),34);
-            tbObat.setValueAt(TotalDinamis.getText(),tbObat.getSelectedRow(),35);
-            tbObat.setValueAt(FaktorPencegahan.getText(),tbObat.getSelectedRow(),36);
-            tbObat.setValueAt(SkorTotal.getText(),tbObat.getSelectedRow(),37);
-            tbObat.setValueAt(Level.getText(),tbObat.getSelectedRow(),38);
-            tbObat.setValueAt(KdPetugas.getText(),tbObat.getSelectedRow(),39);
-            tbObat.setValueAt(NmPetugas.getText(),tbObat.getSelectedRow(),40);
+            tbObat.setValueAt(""+Komitmen.getSelectedIndex(),tbObat.getSelectedRow(),6);
+            tbObat.setValueAt(""+Rencana.getSelectedIndex(),tbObat.getSelectedRow(),7);
+            tbObat.setValueAt(""+Letalitas.getSelectedIndex(),tbObat.getSelectedRow(),8);
+            tbObat.setValueAt(""+Riwayat.getSelectedIndex(),tbObat.getSelectedRow(),9);
+            tbObat.setValueAt(""+Ide.getSelectedIndex(),tbObat.getSelectedRow(),10);
+            tbObat.setValueAt(""+Gejala.getSelectedIndex(),tbObat.getSelectedRow(),11);
+            tbObat.setValueAt(""+Pikiran.getSelectedIndex(),tbObat.getSelectedRow(),12);
+            tbObat.setValueAt(""+Validitas.getSelectedIndex(),tbObat.getSelectedRow(),13);
+            tbObat.setValueAt(TotalSkor.getText(),tbObat.getSelectedRow(),14);
+            tbObat.setValueAt(LevelSkor.getText(),tbObat.getSelectedRow(),15);
+            tbObat.setValueAt(ParafPetugas.getText(),tbObat.getSelectedRow(),16);
+            tbObat.setValueAt(NIP.getText(),tbObat.getSelectedRow(),17);
+            tbObat.setValueAt(NamaPetugas.getText(),tbObat.getSelectedRow(),18);
             emptTeks();
         }
     }
@@ -2488,24 +1766,32 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         }
     }
     
-    private void isTotalSkor(){
-        try {
-            TotalStatik.setText((Integer.parseInt(SkorStatik1.getText())+Integer.parseInt(SkorStatik2.getText())+Integer.parseInt(SkorStatik3.getText())+Integer.parseInt(SkorStatik4.getText())+Integer.parseInt(SkorStatik5.getText())+Integer.parseInt(SkorStatik6.getText())+Integer.parseInt(SkorStatik7.getText()))+"");
-            TotalDinamis.setText((Integer.parseInt(SkorDinamis1.getText())+Integer.parseInt(SkorDinamis2.getText())+Integer.parseInt(SkorDinamis3.getText())+Integer.parseInt(SkorDinamis4.getText())+Integer.parseInt(SkorDinamis5.getText())+Integer.parseInt(SkorDinamis6.getText())+Integer.parseInt(SkorDinamis7.getText()))+"");
-            SkorTotal.setText((Integer.parseInt(TotalStatik.getText())+Integer.parseInt(TotalDinamis.getText()))+"");
-            if(Integer.parseInt(SkorTotal.getText())<7){
-                Level.setText("Rendah(<7)");
-            }else if(Integer.parseInt(SkorTotal.getText())<=14){
-                Level.setText("Sedang(7-14)");
-            }else if(Integer.parseInt(SkorTotal.getText())>14){
-                Level.setText("Tinggi(>14)");
-            }
-        } catch (Exception e) {
-            SkorTotal.setText("0");
-            Level.setText("Rendah(<7)");
+    private int validitasSkor(int idx){
+        if(idx==1) return 3;
+        if(idx==2) return 4;
+        return 0;
+    }
+
+    private String levelText(int total){
+        if(total>=10){
+            return "Tinggi (monitor tiap jam)";
+        }else if(total>=4){
+            return "Sedang (monitor tiap shift)";
+        }else{
+            return "Rendah (monitor tiap hari)";
         }
     }
-    
+
+    private void hitungTotal(){
+        try {
+            int total = Komitmen.getSelectedIndex()+Rencana.getSelectedIndex()+Letalitas.getSelectedIndex()+Riwayat.getSelectedIndex()+Ide.getSelectedIndex()+Gejala.getSelectedIndex()+Pikiran.getSelectedIndex()+validitasSkor(Validitas.getSelectedIndex());
+            TotalSkor.setText(""+total);
+            LevelSkor.setText(levelText(total));
+        } catch (Exception e) {
+            TotalSkor.setText("0");
+            LevelSkor.setText("Rendah (monitor tiap hari)");
+        }
+    }
     private void runBackground(Runnable task) {
         if (ceksukses) return;
         if (executor.isShutdown() || executor.isTerminated()) return;
@@ -2537,4 +1823,6 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         executor.shutdownNow();
         super.dispose();
     }
+
 }
+

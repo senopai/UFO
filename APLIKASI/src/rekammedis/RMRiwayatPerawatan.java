@@ -37875,12 +37875,17 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
         super.dispose();
     }
     
-    public void setCekOtomatis(String norm, boolean radiologi, boolean laborat) {
+        public void setCekOtomatis(String norm, boolean radiologi, boolean laborat) {
+        setCekOtomatis(norm, radiologi, laborat, false);
+    }
+
+    public void setCekOtomatis(String norm, boolean radiologi, boolean laborat, boolean operasi) {
         NoRM.setText(norm);
         isPasien(); 
         chkSemua.setSelected(false);
         chkPemeriksaanRadiologi.setSelected(radiologi);
         chkPemeriksaanLaborat.setSelected(laborat);
+        chkOperasiVK.setSelected(operasi);
         TabRawat.setSelectedIndex(2);
         BtnCari1ActionPerformed(null);
     }
